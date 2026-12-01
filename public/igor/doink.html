@@ -2,7 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Igor + DOINK setup guide · Ryan Beck</title>
-<meta name="description" content="Igor + DOINK setup guide: the Igor Discord bot.">
+<meta name="description" content="How to set up DOINK so Igor posts your WoW Forever level-ups, loot, deaths and boss kills in Discord as they happen.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ryan Beck">
+<meta property="og:title" content="Igor + DOINK setup guide"><meta property="og:description" content="How to set up DOINK so Igor posts your WoW Forever level-ups, loot, deaths and boss kills in Discord as they happen.">
+<meta property="og:url" content="https://ryanrobertbeck.com/igor/doink.html">
+<meta property="og:image" content="https://ryanrobertbeck.com/igor/home/igor-card.jpg"><meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://ryanrobertbeck.com/igor/doink.html">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head><body>
@@ -17,11 +21,13 @@
   .igor-guide pre { background: var(--void); color: var(--parchment); padding: 12px 14px; border-radius: 3px; overflow-x: auto; font-size: .9rem; }
   .igor-guide code { font-size: .92em; }
   .igor-guide .btn-row { margin-top: 12px; }
+  /* Darker faint ink than the site's own, for contrast on parchment (2026-12-01 review: WCAG AA). */
+  .igor-guide { --ink-faint: #5c4d3d; }
   .igor-small { color: var(--ink-faint); font-size: .9rem; }
 </style>
 <div class="igor-guide">
 <h1>Live WoW events in Discord, with Igor and DOINK</h1>
-<p>Igor posts your WoW Forever level-ups, deaths, loot, new mounts and boss kills (the first time each character beats a boss; repeat kills are a <code>/wow doink</code> option) in Discord a few seconds after they happen, in its lab-assistant voice. That takes two pieces from <a href="https://github.com/ryan-flan/DOINK">DOINK</a>, a free WoW addon:</p>
+<p>Igor posts your WoW Forever level-ups, deaths, loot, new mounts, battlegrounds and boss kills (the first time each character beats a boss; repeat kills are a <code>/wow doink</code> option) in Discord a few seconds after they happen, in his lab-assistant voice. That takes two pieces from <a href="https://github.com/ryan-flan/DOINK">DOINK</a>, a free WoW addon:</p>
 <ul>
   <li><strong>The DOINK addon</strong> notices what happens in the game.</li>
   <li><strong>The DOINK companion</strong>, a small program on your PC, does the posting. WoW addons aren't allowed to use the internet, so something outside the game has to send the events. It runs on <strong>Windows</strong>, or <strong>Linux</strong> (Proton, Wine or Lutris). There's no Mac version.</li>
@@ -43,28 +49,28 @@
     <p><strong>Easiest (Windows):</strong> press <strong>Download DOINK</strong> under Igor's <code>/wow doink</code> reply. Igor sends you, privately, DOINK's companion with your link already inside (taken from DOINK's own release and checked against its published checksum). Unzip it, open <code>DOINK\Companion</code>, run <code>doink.exe</code>, and skip step 4.</p>
     <p><strong>Or download it yourself.</strong> The companion isn't on the addon sites, and DOINK's newest release doesn't always include it (sometimes only the addon is updated). These buttons point at the newest release that does:</p>
     <div class="btn-row">
-      <a class="btn" id="dl-win" href="https://github.com/ryan-flan/DOINK/releases/download/v0.19.0/DOINK-v0.19.0.zip">Companion for Windows (v0.19.0)</a>
-      <a class="btn ghost" id="dl-linux" href="https://github.com/ryan-flan/DOINK/releases/download/v0.19.0/DOINK-v0.19.0-linux-amd64.tar.gz">Linux (v0.19.0)</a>
+      <a class="btn" id="dl-win" href="https://github.com/ryan-flan/DOINK/releases/download/v0.20.0/DOINK-v0.20.0.zip">Companion for Windows (v0.20.0)</a>
+      <a class="btn ghost" id="dl-linux" href="https://github.com/ryan-flan/DOINK/releases/download/v0.20.0/DOINK-v0.20.0-linux-amd64.tar.gz">Linux (v0.20.0)</a>
     </div>
     <p class="igor-small" id="dl-status">Or browse <a href="https://github.com/ryan-flan/DOINK/releases">all DOINK releases</a>: the companion is in the larger <code>DOINK-v…zip</code> (about 3.5 MB), not the small <code>-forever.zip</code>, which is the addon alone.</p>
-    <p>Unzip it, move the <code>Companion</code> folder somewhere permanent, like <code>Documents\DOINK</code>, and run <code>doink.exe</code>. A gold <strong>D</strong> appears in your system tray (click <code>^</code> by the clock if it's hidden). If Windows warns about an unrecognized app, choose <strong>More info → Run anyway</strong>.</p>
+    <p><strong>Either way:</strong> unzip it, move the <code>Companion</code> folder somewhere permanent, like <code>Documents\DOINK</code>, and run <code>doink.exe</code> from there. A gold <strong>D</strong> appears in your system tray (click <code>^</code> by the clock if it's hidden). If Windows warns about an unrecognized app, choose <strong>More info → Run anyway</strong>.</p>
     <p class="igor-note"><strong>Recommended:</strong> right-click the gold <strong>D</strong> and tick <strong>Start with Windows</strong>. The companion doesn't start with WoW, and nothing posts while it's closed.</p>
   </li>
   <li>
     <h2>Give the companion your link (if you downloaded it yourself)</h2>
     <p>Right-click the gold <strong>D</strong> → <strong>Settings</strong>, paste your link into the webhook box, and press <strong>Send test</strong>. A test post appears in Discord.</p>
-    <p class="igor-small">Or set it in game with <code>/doink webhook &lt;your link&gt;</code> followed by <code>/reload</code>. The companion only sees a link set in game after a reload or logout.</p>
   </li>
   <li>
     <h2>Choose what to post</h2>
     <p>Every event type starts off. In game, type <code>/doink config</code> (or <strong>Esc → Options → AddOns → DOINK</strong>):</p>
     <ul>
-      <li>Under <strong>Discord, via the companion app</strong>, tick <strong>Level-ups</strong>, <strong>Deaths</strong>, <strong>Loot</strong>, <strong>Boss kills</strong> and <strong>New mounts</strong> (or whatever <code>/wow doink</code> lists for you). These are per character: tick them on each character you play.</li>
-      <li>Tick <strong>Add time played to events</strong>. With it, Igor measures your WoW playtime exactly (needs DOINK 0.19 or later, and the companion from <code>/wow doink</code>'s download, which sends your events to Igor).</li>
+      <li>Under <strong>Discord, via the companion app</strong>, tick <strong>Level-ups</strong>, <strong>Deaths</strong>, <strong>Loot</strong>, <strong>Boss kills</strong>, <strong>New mounts</strong> and <strong>Battlegrounds</strong> (or whatever <code>/wow doink</code> lists for you). These are per character: tick them on each character you play.</li>
+      <li>Untick <strong>Loot: rares only if Bind on Equip</strong>, so blue boss drops (which bind on pickup) post too, and <strong>Battlegrounds: wins only</strong>, so losses post too and each match gets its wrap-up. Also per character.</li>
+      <li>Tick <strong>Add time played to events</strong> on each character, so Igor measures your WoW playtime exactly (DOINK 0.19 or later).</li>
       <li>Under <strong>Realtime posting</strong>, tick <strong>Post to Discord instantly</strong>. Leave <strong>Attach the screenshot to instant posts</strong> unticked unless you want screenshots (below).</li>
     </ul>
     <p>Changes apply right away; no reload needed.</p>
-    <p><strong>Or copy and paste a macro:</strong> press <strong>Esc → Macros → New</strong>, paste this, and click the macro once. It sets the same things, and also clears any Discord link pasted into DOINK in game before (that would override the companion's link, so use the macro if posts don't show up):</p>
+    <p><strong>Or copy and paste a macro:</strong> press <strong>Esc → Macros → New</strong>, paste this, and click the macro once. It ticks the same boxes (save it under <strong>General Macros</strong> and it's there on every character; the two unticks above still need <code>/doink set loot rares_boe_only off</code> and <code>/doink set battleground wins_only off</code>, typed once on each character), and also clears any Discord link pasted into DOINK in game before (that would override the companion's link, so use the macro if posts don't show up):</p>
 <pre>/doink webhook clear
 /doink webhook here clear
 /doink enable level_up
@@ -72,12 +78,13 @@
 /doink enable loot
 /doink enable boss_kill
 /doink enable mount
+/doink enable battleground
 /doink played on
 /doink realtime on
 /doink realtime image off
 /reload</pre>
     <p><code>realtime on</code> posts within seconds; you'll see the game's "Screen captured" message, which is how DOINK hands events to the companion.</p>
-    <p><strong>More events or screenshots:</strong> in Discord, <code>/wow doink</code>'s first menu picks what shows in that server: quests, skill-ups, duels and battlegrounds too, and <strong>📸 Screenshots</strong>. When a pick needs DOINK to send something new, Igor tells you which boxes to tick in <code>/doink config</code> (or gives you an updated macro). Unticking a box there stops that event in every server. Screenshots are off by default: each post then includes a picture of your screen at that moment, showing whatever is on it, <strong>including chat, whispers, party and guild chat</strong>. They show only in servers where you tick them.</p>
+    <p><strong>More events or screenshots:</strong> in Discord, <code>/wow doink</code>'s first menu picks what shows in that server: quests, skill-ups and duels too, and <strong>📸 Screenshots</strong>. When a pick needs DOINK to send something new, Igor tells you which boxes to tick in <code>/doink config</code> (or gives you an updated macro). Unticking a box there stops that event in every server. Screenshots are off by default: each post then includes a picture of your screen at that moment, showing whatever is on it, <strong>including chat, whispers, party and guild chat</strong>. They show only in servers where you tick them.</p>
     <p>Check it: <code>/doink test levelup</code>, then <code>/doink flush</code>. A test post appears in Igor's voice.</p>
   </li>
   <li>
@@ -88,7 +95,7 @@
 
 <h2>Something not working?</h2>
 <ul>
-  <li><strong>Nothing posts:</strong> is the gold D in your tray? Did <strong>Send test</strong> post? If you set the link in game, did you <code>/reload</code>?</li>
+  <li><strong>Nothing posts:</strong> is the gold D in your tray? Did <strong>Send test</strong> post? Did you tick the boxes on <em>this</em> character? (They're per character.)</li>
   <li><strong>Posts only when you log out:</strong> type <code>/doink realtime on</code>.</li>
   <li><strong>Lots of "Screen captured" messages:</strong> that's normal with realtime on. The companion deletes those screenshots after reading them and never touches your own.</li>
   <li>More detail is in <a href="https://github.com/ryan-flan/DOINK#readme">DOINK's guide</a>. Questions about Igor: <a href="mailto:ryanbeckauthor@gmail.com">ryanbeckauthor@gmail.com</a>.</li>
