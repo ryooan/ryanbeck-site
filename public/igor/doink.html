@@ -101,28 +101,5 @@
   <li>More detail is in <a href="https://github.com/ryan-flan/DOINK#readme">DOINK's guide</a>. Questions about Igor: <a href="mailto:ryanbeckauthor@gmail.com">ryanbeckauthor@gmail.com</a>.</li>
 </ul>
 </div>
-<script>
-  // Point the buttons at the newest DOINK release that includes the companion.
-  fetch("https://api.github.com/repos/ryan-flan/DOINK/releases?per_page=20")
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((releases) => {
-      for (const rel of releases) {
-        if (rel.draft || rel.prerelease) continue;
-        const win = rel.assets.find((a) => /^DOINK-v[\d.]+\.zip$/.test(a.name));
-        const linux = rel.assets.find((a) => /linux-amd64\.tar\.gz$/.test(a.name));
-        if (!win) continue;
-        const w = document.getElementById("dl-win");
-        w.href = win.browser_download_url;
-        w.textContent = "Companion for Windows (" + rel.tag_name + ")";
-        if (linux) {
-          const l = document.getElementById("dl-linux");
-          l.href = linux.browser_download_url;
-          l.textContent = "Linux (" + rel.tag_name + ")";
-        }
-        return;
-      }
-    })
-    .catch(() => {});
-</script>
 <p><a href="/igor/">About Igor</a> · <a href="/igor/doink.html">Igor + DOINK setup guide</a> · <a href="/igor/privacy.html">Igor privacy policy</a> · <a href="/igor/terms.html">Igor terms of service</a> · <a href="/">Back to the website</a></p>
 </main></body></html>
