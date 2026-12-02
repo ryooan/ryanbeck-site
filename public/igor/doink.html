@@ -58,7 +58,8 @@
   </li>
   <li>
     <h2>Give the companion your link (if you downloaded it yourself)</h2>
-    <p>Right-click the gold <strong>D</strong> → <strong>Settings</strong>, paste your link into the webhook box, and press <strong>Send test</strong>. A test post appears in Discord.</p>
+    <p>Your link is a line in the companion's settings file, <code>Companion\config.toml</code>. The easiest way is <strong>Download DOINK</strong> in <code>/wow doink</code>: its <code>config.toml</code> already has your link, so copy that file over the one in your <code>Companion</code> folder and restart the companion (right-click the gold <strong>D</strong> → Quit, then run <code>doink.exe</code>). Or copy the line <code>/wow doink</code> shows under <strong>More… → Show my link and setup steps</strong> into the file yourself.</p>
+    <p class="igor-small">Most links send your events straight to Igor (a <code>forward_url</code> line), with no Discord webhook. If you turned on screenshots, your link is a Discord webhook instead (a <code>webhook_url</code> line), which you can also paste into <strong>Settings</strong> (right-click the gold <strong>D</strong>) and check with <strong>Send test</strong>.</p>
   </li>
   <li>
     <h2>Choose what to post</h2>
