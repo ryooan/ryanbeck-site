@@ -2,6 +2,8 @@
 
 *New here? Read `HANDOFF.md` first.*
 
+All rights reserved: public to read and deploy, not open source. See [`COPYRIGHT.md`](COPYRIGHT.md).
+
 A static site with no build step and no framework. `public/` is what ships:
 edit a file, reload, done. The only dependency is wrangler, for serving
 `/api/*` locally and for deploying.
