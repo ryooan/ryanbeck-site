@@ -66,29 +66,41 @@
     .igor-feature.flip .igor-copy { order: 0; }
   }
 
-  /* A Discord message, drawn in Discord's dark theme (markup from build-site's discordMessage). */
-  .dc { background: var(--dc-bg); color: #dbdee1; border-radius: 10px; padding: 14px 16px 16px; font-family: "gg sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.375; box-shadow: 0 18px 40px -18px rgba(20, 12, 4, .55), 0 2px 6px rgba(20, 12, 4, .18); }
+  /* A Discord post in the new message layout (Components V2), drawn in Discord's dark theme from the bot's own message
+     JSON (markup from build-site's discordV2Post). Measured in Discord, 2026-12-04: a box is 600 px wide at most. */
+  .dc { background: var(--dc-bg); color: #dbdee1; border-radius: 10px; padding: 14px 16px 16px; font-family: "gg sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.375; box-shadow: 0 18px 40px -18px rgba(20, 12, 4, .55), 0 2px 6px rgba(20, 12, 4, .18); overflow-wrap: anywhere; }
   .dc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
   .dc-head img { width: 40px; height: 40px; border-radius: 50%; }
   .dc-name { color: #f2f3f5; font-weight: 600; }
   .dc-app { background: #5865f2; color: #fff; font-size: 10px; font-weight: 700; border-radius: 3px; padding: 1px 4px; margin-left: 5px; vertical-align: 2px; }
   .dc-time { color: #949ba4; font-size: 12px; margin-left: 6px; }
-  .dc-embed { background: #2b2d31; border-left: 4px solid; border-radius: 4px; padding: 10px 14px 14px 12px; margin-left: 50px; overflow: hidden; }
-  .dc-thumb { float: right; width: 80px; height: 80px; border-radius: 4px; margin: 0 0 8px 12px; }
-  .dc-title { color: #f2f3f5; font-weight: 700; margin-bottom: 6px; }
-  .dc-desc { margin-bottom: 4px; }
+  .dc-body { margin-left: 50px; max-width: 600px; }
+  .dc-body + .dc-body { margin-top: 6px; }
+  .dc-box { background: #2b2d31; border: 1px solid #3a3c42; border-left: 4px solid; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .dc-text { white-space: pre-wrap; }
+  .dc-h3 { color: #f2f3f5; font-weight: 700; font-size: 16px; line-height: 1.375; margin: 0 0 2px; }
+  .dc-h2 { color: #f2f3f5; font-weight: 700; font-size: 20px; margin: 0 0 2px; }
+  .dc-h1 { color: #f2f3f5; font-weight: 700; font-size: 24px; margin: 0 0 2px; }
   .dc-sub { color: #949ba4; font-size: 13px; }
-  .dc-field { margin-top: 8px; }
-  .dc-field-name { color: #f2f3f5; font-weight: 600; font-size: 14px; }
-  .dc-image { display: block; margin-top: 10px; clear: both; }
-  .dc-image img { width: 100%; height: auto; display: block; border-radius: 4px; }
-  .dc-footer { color: #949ba4; font-size: 12px; margin-top: 10px; clear: both; }
-  .dc-buttons { margin: 8px 0 0 50px; }
-  .dc-button { display: inline-block; background: #4e5058; color: #fff; font-size: 14px; font-weight: 500; border-radius: 4px; padding: 5px 14px; }
+  .dc-quote { border-left: 4px solid #4e5058; border-radius: 4px; padding-left: 12px; margin: 2px 0; }
+  .dc-ts { background: rgba(78, 80, 88, .5); border-radius: 3px; padding: 0 2px; }
+  .dc-divider { border: 0; border-top: 1px solid #3f4147; margin: 0; }
+  .dc-divider.big { margin: 8px 0; }
+  .dc-gap.big { height: 16px; }
+  .dc-gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .dc-gallery picture + picture { margin-top: 4px; }
+  .dc-section { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  .dc-thumb { width: 80px; height: 80px; border-radius: 8px; flex: none; }
+  .dc-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .dc-box .dc-buttons { margin-top: 0; }
+  .dc-button { display: inline-flex; align-items: center; gap: 4px; background: #4e5058; color: #fff !important; font-size: 14px; font-weight: 500; border-radius: 8px; padding: 6px 14px; line-height: 20px; }
+  .dc-button.primary { background: #5865f2; }
+  .dc-button.success { background: #248046; }
+  .dc-select { display: flex; justify-content: space-between; width: 100%; max-width: 400px; background: #1e1f22; border: 1px solid #1e1f22; border-radius: 8px; padding: 8px 12px; color: #949ba4; }
   .dc a { color: #00a8fc; text-decoration: none; }
   .dc strong { color: #f2f3f5; }
   .dc strong a { font-weight: 600; }
-  @media (max-width: 520px) { .dc-embed, .dc-buttons { margin-left: 0; } .dc { padding: 12px; } .dc-thumb { width: 56px; height: 56px; } }
+  @media (max-width: 520px) { .dc-body { margin-left: 0; } .dc { padding: 12px; } .dc-box { padding: 12px; } .dc-thumb { width: 56px; height: 56px; } }
 </style>
 <div class="igor-home">
 <div class="igor-hero">
@@ -115,30 +127,54 @@
     <p class="igor-kicker">Every morning</p>
     <h2>Yesterday in Azeroth</h2>
     <ul>
-      <li><strong>Each character's day</strong>: levels, bosses, quests, gear upgrades and time played.</li>
-      <li><strong>Dungeons</strong> with who was in the party, final bosses and first clears.</li>
+      <li><strong>The day by what happened</strong>: leveling, gear upgrades, PvP, quests and each player's time played, under a drawn header with the day's totals.</li>
+      <li><strong>Dungeons and raid nights</strong> with everyone who was there, final bosses, first clears and run times.</li>
       <li><strong>Highlights</strong>: upgrade of the day, new mounts and pets, titles, profession milestones, streaks, the deadliest foe, the death of the day, and more.</li>
       <li><strong>Links</strong> to Wowhead and Steam on items, mounts, zones and games, and a 🔍 button that shows the cards for items and achievements right in Discord.</li>
+      <li><strong>📜 My day</strong> shows you your own day, privately, and <strong>👥 Everyone</strong> pages through every character.</li>
     </ul>
   </div>
   <div>
     <figure class="igor-shot">
       <div class="dc" role="group" aria-label="A sample Discord message from Igor">
 <div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">11/10/2026 5:30 AM</span></div></div>
-<div class="dc-embed" style="border-color:#c9a227">
-<img class="dc-thumb" src="/igor/home/thumb-ledger-1.webp" alt="" width="80" height="80" loading="lazy">
-<div class="dc-title">📜 Igor's almanac · Monday, November 9</div>
-<div class="dc-desc"><em>cranks the great clock back one day</em> Masters, here is yesterday in Azeroth, exactly as it happened:<br><span class="dc-sub">3 adventurers · 9h 42m in Azeroth · 4 levels · 27 quests · 5 bosses in 1 dungeon · 3 deaths</span><br><br><strong>Mira Thornwood</strong> (Mira) · Night Elf Druid · level 33 → <strong>35</strong><br><span class="dc-sub">⚔️ 5 bosses (2 first) · 📜 9 quests · 🧳 1 upgrade · ⏱️ 4h 24m</span><br><strong>Hollis Vane</strong> (Hollis) · Undead Mage · level 40 → <strong>41</strong><br><span class="dc-sub">📜 14 quests · 🛠️ Tailoring 225 · 🐎 Black Stallion · ⏱️ 2h 12m</span><br><strong>Dex Ironjaw</strong> (Dex) · Orc Hunter · level 32 → <strong>33</strong><br><span class="dc-sub">☠️ 3 · 📜 4 quests · ⏱️ 3h 6m</span><br><br><strong>Dungeon expeditions</strong><br>🏆 <strong><a href="https://www.wowhead.com/forever/search?q=Scarlet%20Monastery">Scarlet Monastery</a></strong>: 5 bosses · final boss down! · first clear, mark the wall! · Mira Thornwood, aided by Pip Copperbolt, Bran Ashford, Tamsin Reed<br><br><strong>The day's best bits</strong><br>🐎 Masters, a mount! <strong>Hollis Vane</strong> (Hollis) got <strong><a href="https://www.wowhead.com/forever/search?q=Black%20Stallion">Black Stallion</a></strong>. Igor drew a portrait. The legs are wrong, but the spirit is right.<br>🐾 New pet: <strong>Stratos</strong> (Prideclaw), tamed by <strong>Dex Ironjaw</strong> (Dex). Igor wrote its name in the ledger with a little paw print.<br>🔥 The streak goes on, masters: <strong>Mira Thornwood</strong> (Mira), 7 days in a row. Azeroth has started expecting them.<br>🧳 Upgrade of the day: <strong>Mira Thornwood</strong> (Mira) put on 🔵 <strong><a href="https://www.wowhead.com/forever/item=10583">Quillward Harness</a></strong>, their best chest piece yet (replacing 🟢 <strong><a href="https://www.wowhead.com/forever/item=6473">Armor of the Fang</a></strong>, item level uncommon 23 → rare 39). Igor polished it twice.<br>🤝 Yesss, <strong>Mira</strong> and <strong>Dex</strong>: 2h 30m together, 2h talking. Igor brought them tea, then remembered the tea was for the creature, and took it back.<br>😈 Deadliest foe: <strong><a href="https://www.wowhead.com/forever/search?q=Razormane%20Hunter">Razormane Hunter</a></strong>, 2 kills. Igor made a little doll of it and has plans.<br>🤦 Death of the day: <strong>Dex Ironjaw</strong> (Dex). Found the bottom of the cliff, headfirst. Igor wishes to say it happens to everyone. It does not, but Igor wishes to say it.</div>
-
-<div class="dc-footer">Igor flips the hourglass at 5 AM server time; days run 5 AM to 5 AM · /wow daily roundup turns this off · WoW data from Blizzard Entertainment</div>
-</div>
-<div class="dc-buttons"><span class="dc-button">🔍 2 items</span></div>
+<div class="dc-body"><div class="dc-box" style="border-left-color:#c9a227"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/roundup-header.webp" type="image/webp"><img src="/igor/home/v2/roundup-header.png" width="1200" height="560" alt="📜 Igor's almanac · Monday, November 9
+3 adventurers · 9h 42m in Azeroth · 4 levels · 27 quests · 5 bosses in 1 dungeon · 3 deaths" loading="lazy"></picture></div>
+<div class="dc-text"><div><em>unfolds a map of Azeroth across the table</em> Masters, look here. Yesterday:</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">📈 Leveling (3 characters) · Igor rang the bell</div><div>🎯 Reached level 35</div><div class="dc-quote"><div><strong>Mira Thornwood</strong> (Mira)  33 → <strong>35</strong> (+2)</div><div class="dc-sub">upgraded to 🔵 <strong><a href="https://www.wowhead.com/forever/item=10583">Quillward Harness</a></strong> · 9 quests</div></div><div>📈 +1 level</div><div class="dc-quote"><div><strong>Hollis Vane</strong> (Hollis)  40 → <strong>41</strong></div><div class="dc-sub">14 quests</div><div><strong>Dex Ironjaw</strong> (Dex)  32 → <strong>33</strong></div><div class="dc-sub">4 quests</div></div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🗝️ Dungeons · beneath the earth</div><div>🏆 <strong><a href="https://www.wowhead.com/forever/search?q=Scarlet%20Monastery">Scarlet Monastery</a></strong> · 5 bosses · final boss down! · <strong>first clear, mark the wall!</strong></div><div class="dc-sub">1 adventurer of ours</div><div><strong>Mira Thornwood</strong> (Mira)</div><div class="dc-sub">with Pip Copperbolt, Bran Ashford, Tamsin Reed</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">⏱️ Time played (3 players) · the clock on the wall</div><div><strong>Mira</strong> 4h 24m  ·  <strong>Dex</strong> 3h 06m  ·  <strong>Hollis</strong> 2h 12m</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🎭 Igor's picks · stories for the fire</div><div>🐎 Gold well spent, or so Igor hopes: <strong>Hollis Vane</strong> (Hollis) got <strong><a href="https://www.wowhead.com/forever/search?q=Black%20Stallion">Black Stallion</a></strong>. Igor is not allowed near the receipts.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🐾 <em>peeks out from behind the door</em> <strong>Dex Ironjaw</strong> (Dex) has a new friend: <strong>Stratos</strong> (Prideclaw). Igor will approach slowly.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🛠️ Skill-up, masters: <strong>Hollis Vane</strong> (Hollis), 225 in <strong><a href="https://www.wowhead.com/forever/search?q=Tailoring">Tailoring</a></strong>. Igor has stocked extra bandages for the next step.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🔥 <strong>Mira Thornwood</strong> (Mira) keeps showing up: 7 days of it, masters. Igor made a celebratory soup. Do not ask what is in it.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🧳 Yesterday <strong>Mira Thornwood</strong> (Mira) found room for 🔵 <strong><a href="https://www.wowhead.com/forever/item=10583">Quillward Harness</a></strong>, their best chest piece yet (replacing 🟢 <strong><a href="https://www.wowhead.com/forever/item=6473">Armor of the Fang</a></strong>, item level uncommon 23 → rare 39). Upgrade of the day, masters.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🤝 Yesss, <strong>Mira</strong> and <strong>Dex</strong> played together for 2h 30m, 2h of it on a call. Igor sat by the door and laughed at the jokes he could hear.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>⚔️ Most bosses: <strong>Mira Thornwood</strong> (Mira), 5. The villains are drawing straws for who goes next.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>😈 Deadliest foe: <strong><a href="https://www.wowhead.com/forever/search?q=Razormane%20Hunter">Razormane Hunter</a></strong>, behind 2 of our deaths. Igor is sharpening the good candlestick.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🐇 <strong>Dex Ironjaw</strong> (Dex) took out 4 critters yesterday. Igor is holding a small funeral. Very small. Shoebox-sized.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🤦 Death of the day: <strong>Dex Ironjaw</strong> (Dex). Took the quick way down the cliff. Igor gave it a standing ovation from his stool.</div></div>
+<div class="dc-text"><div class="dc-sub">Days run 5 AM to 5 AM server time here, masters · /wow daily roundup turns Igor's ledger off · WoW data from Blizzard Entertainment</div></div></div>
+<div class="dc-buttons"><span class="dc-button">📜 My day</span><span class="dc-button">👥 Everyone (3)</span><span class="dc-button">🔍 2 upgrades</span></div></div>
 </div>
       <figcaption>Made-up characters and players; the post is built by Igor's own code.</figcaption>
     </figure>
     <p class="igor-tap">Tap 🔍 to see the cards (only you see them)</p>
     <figure class="igor-shot">
-      <picture><source srcset="/igor/home/cards.webp" type="image/webp"><img src="/igor/home/cards.png" class="igor-pic" width="720" height="711" alt="What a tap on the 🔍 button shows: cards for Armor of the Fang and Quillward Harness, with their stats" loading="lazy"></picture>
+      <picture><source srcset="/igor/home/cards.webp" type="image/webp"><img src="/igor/home/cards.png" class="igor-pic" width="720" height="721" alt="What a tap on the 🔍 button shows: cards for Armor of the Fang and Quillward Harness, with their stats" loading="lazy"></picture>
       <figcaption>The upgrade's two items, from Blizzard's data. Steam achievements get cards too.</figcaption>
     </figure>
   </div>
@@ -151,15 +187,34 @@
     <ul>
       <li>With the free <a href="https://github.com/ryan-flan/DOINK">DOINK</a> addon: <strong>level-ups</strong> with time played, <strong>rare loot</strong> as cards, <strong>deaths</strong> with the killer and where, <strong>boss kills</strong> with the party, new mounts.</li>
       <li><strong>Battlegrounds</strong> wrapped up in one post when the match ends.</li>
+      <li>Each post is <strong>one box</strong>: a small drawn banner of Igor reacting to the moment, then the post, with its loot card or screenshot inside.</li>
       <li>From Blizzard's armory, for everyone: <strong>milestone cards</strong> every five levels, <strong>titles and PvP ranks</strong>, <strong>profession milestones</strong> with their own portrait, item-level jumps.</li>
       <li>Each player chooses what posts, in which servers, within what the server allows.</li>
       <li><strong>Big servers stay calm:</strong> pick <strong>Friends</strong> (everything live), <strong>Milestones</strong> (milestones live, the rest in a live, timestamped session log per player and one post per dungeon run, boss by boss) or <strong>Guild</strong> (big moments live, the rest in summaries and <strong>raid-night recaps</strong> with top performers). Igor gets quieter on its own once the server is busy (around 15 people with claimed characters, and again at 50), unless you pick. Players in a Friends server can choose session logs for themselves too.</li>
     </ul>
   </div>
-  <figure class="igor-shot">
-    <picture><source srcset="/igor/home/loot-card.webp" type="image/webp"><img src="/igor/home/loot-card.png" class="igor-pic" width="720" height="339" alt="A live loot card: Ironfoe, an epic mace, with its stats" loading="lazy"></picture>
-    <figcaption>A live loot card, drawn from Blizzard's item data.</figcaption>
-  </figure>
+  <div>
+    <figure class="igor-shot">
+      <div class="dc" role="group" aria-label="A sample Discord message from Igor">
+<div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">11/8/2026 5:41 PM</span></div></div>
+<div class="dc-body"><div class="dc-box" style="border-left-color:#d4af37"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/live-level-header.webp" type="image/webp"><img src="/igor/home/v2/live-level-header.png" width="1200" height="300" alt="Level 35 · Mira Thornwood
+Mira Thornwood" loading="lazy"></picture></div>
+<div class="dc-text"><div>Right now, out there in the world, <strong>Mira Thornwood</strong> (Mira) reached level <strong>35</strong>. Igor raises a beaker, masters.</div><div><em>Night Elf Druid · Alliance</em></div><div>⏱️ 1h 42m of real time since level 34, by Igor's pocket watch. The second level today, and the last one is barely cold, master!</div></div>
+<div class="dc-text"><div class="dc-sub">via DOINK · Mira Thornwood · <span class="dc-ts">November 8, 2026 5:41 PM</span></div></div></div></div>
+</div>
+    </figure>
+    <figure class="igor-shot">
+      <div class="dc" role="group" aria-label="A sample Discord message from Igor">
+<div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">11/8/2026 8:41 PM</span></div></div>
+<div class="dc-body"><div class="dc-box" style="border-left-color:#a335ee"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/live-loot-header.webp" type="image/webp"><img src="/igor/home/v2/live-loot-header.png" width="1200" height="300" alt="Ironfoe · Bran Ashford
+Bran Ashford" loading="lazy"></picture></div>
+<div class="dc-text"><div><em>gasps</em> An EPIC, master! <strong>Bran Ashford</strong> (Pip) looted <a href="https://www.wowhead.com/forever/item=11684">Ironfoe</a>! Igor must sit down.</div><div><em>Level 54 Dwarf Paladin · Alliance</em></div></div>
+<div class="dc-gallery"><picture><source srcset="/igor/home/v2/live-loot-loot-0.webp" type="image/webp"><img src="/igor/home/v2/live-loot-loot-0.png" width="720" height="339" alt="" loading="lazy"></picture></div>
+<div class="dc-text"><div class="dc-sub">via DOINK · Bran Ashford · <span class="dc-ts">November 8, 2026 8:41 PM</span></div></div></div></div>
+</div>
+      <figcaption>Made-up characters; the posts, banners and loot card are made by Igor's own code from Blizzard's item data.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="igor-feature wide" id="cards">
@@ -176,14 +231,9 @@
   <figure class="igor-shot">
     <div class="dc" role="group" aria-label="A sample Discord message from Igor">
 <div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">Today at 9:41 PM</span></div></div>
-<div class="dc-embed" style="border-color:#c9a227">
-
-
-<div class="dc-desc">Igor has exhumed the records of <strong>Jarnathan Jaws</strong>, master.</div>
-<a class="dc-image" href="/igor/example-card.png"><picture><source srcset="/igor/example-card.webp" type="image/webp"><img src="/igor/example-card.png" width="1000" height="968" alt="Igor's card for Jarnathan Jaws, an Undead Rogue: portrait, gear with stats, professions and character stats" loading="lazy"></picture></a>
-<div class="dc-footer">Character data from Blizzard Entertainment</div>
-</div>
-
+<div class="dc-body"><div class="dc-box" style="border-left-color:#c9a227"><div class="dc-text"><div>Igor has exhumed the records of <strong>Jarnathan Jaws</strong>, master.</div></div>
+<div class="dc-gallery"><picture><source srcset="/igor/home/v2/card-jarnathan-jaws.webp" type="image/webp"><img src="/igor/home/v2/card-jarnathan-jaws.png" width="1000" height="968" alt="" loading="lazy"></picture></div>
+<div class="dc-text"><div class="dc-sub">Character data from Blizzard Entertainment</div></div></div></div>
 </div>
     <figcaption>My rogue, Jarnathan Jaws, from Blizzard's public data.</figcaption>
   </figure>
@@ -200,7 +250,16 @@
     </ul>
   </div>
   <figure class="igor-shot">
-    <picture><source srcset="/igor/home/steam-card.webp" type="image/webp"><img src="/igor/home/steam-card.png" class="igor-pic" width="720" height="212" alt="A Steam achievement card: Long and Winding Road in PUBG, an Epic achievement 9.5% of players have" loading="lazy"></picture>
+    <div class="dc" role="group" aria-label="A sample Discord message from Igor">
+<div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">Today at 7:12 PM</span></div></div>
+<div class="dc-body"><div class="dc-box" style="border-left-color:#a335ee"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/steam-header.webp" type="image/webp"><img src="/igor/home/v2/steam-header.png" width="1200" height="300" alt="Long and Winding Road · PUBG: BATTLEGROUNDS
+PUBG: BATTLEGROUNDS" loading="lazy"></picture></div>
+<div class="dc-text"><div>🏆 <em>drops the beaker</em> <strong>Juniper</strong> unlocked <strong>Long and Winding Road</strong> in <strong>PUBG: BATTLEGROUNDS</strong>! Only 9.5% of players have it, masters. Igor is framing it.</div></div>
+<div class="dc-text"><div class="dc-sub">Igor mutters…</div><div><em>tips his hat, then realizes he has no hat</em></div><div>The gesture stands, master.</div></div>
+<div class="dc-gallery"><picture><source srcset="/igor/home/v2/steam-achievement.webp" type="image/webp"><img src="/igor/home/v2/steam-achievement.png" width="720" height="212" alt="" loading="lazy"></picture></div>
+<div class="dc-text"><div class="dc-sub">via Steam</div></div></div></div>
+</div>
+    <figcaption>A made-up player; the achievement, its card and the post are real.</figcaption>
   </figure>
 </section>
 
@@ -217,19 +276,18 @@
   <figure class="igor-shot">
     <div class="dc" role="group" aria-label="A sample Discord message from Igor">
 <div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">11/11/2026 5:00 AM</span></div></div>
-<div class="dc-embed" style="border-color:#c9a227">
-<img class="dc-thumb" src="/igor/home/thumb-ledger-3.webp" alt="" width="80" height="80" loading="lazy">
-<div class="dc-title">The daily puzzles, judged by Igor: Tuesday, November 10</div>
-<div class="dc-desc">Hardest workers in the lab: <strong>Mira</strong>, <strong>Dex</strong>, <strong>Juniper</strong> (3 games).</div>
-<div class="dc-field"><div class="dc-field-name">Wordle</div><div>🥇 <strong>Hollis</strong> · 3/6<br>🥈 <strong>Mira</strong> · 4/6<br>🥈 <strong>Juniper</strong> · 4/6<br>4. <strong>Dex</strong> · 5/6</div></div>
-<div class="dc-field"><div class="dc-field-name">Anno №314</div><div>🥇 <strong>Mira</strong> · 480/500<br>🥈 <strong>Hollis</strong> · 448/500<br>🥉 <strong>Dex</strong> · 366/500</div></div>
-<div class="dc-field"><div class="dc-field-name">Clues by Sam</div><div>🥇 <strong>Mira</strong> · Tricky · clean · &lt;9 min<br>🥈 <strong>Juniper</strong> · Tricky · 1 mistake · &lt;14 min</div></div>
-<div class="dc-field"><div class="dc-field-name">MapTap</div><div>🥇 <strong>Juniper</strong> · 914<br>🥈 <strong>Dex</strong> · 862</div></div>
-<div class="dc-field"><div class="dc-field-name">Yesss, this week's games</div><div><a href="https://anno-game.netlify.app">Anno</a> · <a href="https://cluesbysam.com">Clues by Sam</a> · <a href="https://maptap.gg">MapTap</a> · <a href="https://www.nytimes.com/games/wordle">Wordle</a></div></div>
-
-
-</div>
-
+<div class="dc-body"><div class="dc-box" style="border-left-color:#c9a227"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/daily-header.webp" type="image/webp"><img src="/igor/home/v2/daily-header.png" width="1200" height="560" alt="Yesterday's trials, master: Tuesday, November 10" loading="lazy"></picture></div>
+<div class="dc-text"><div>Busiest puzzlers: <strong>Mira</strong>, <strong>Dex</strong>, <strong>Juniper</strong> (3 games). Such dedication, master.</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">Wordle</div><div>🥇 <strong>Hollis</strong> · 3/6</div><div>🥈 <strong>Mira</strong> · 4/6</div><div>🥈 <strong>Juniper</strong> · 4/6</div><div>4. <strong>Dex</strong> · 5/6</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">Anno №314</div><div>🥇 <strong>Mira</strong> · 480/500</div><div>🥈 <strong>Hollis</strong> · 448/500</div><div>🥉 <strong>Dex</strong> · 366/500</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">Clues by Sam</div><div>🥇 <strong>Mira</strong> · Tricky · clean · &lt;9 min</div><div>🥈 <strong>Juniper</strong> · Tricky · 1 mistake · &lt;14 min</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">MapTap</div><div>🥇 <strong>Juniper</strong> · 914</div><div>🥈 <strong>Dex</strong> · 862</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">Puzzles on Igor's slab this week</div><div><a href="https://anno-game.netlify.app">Anno</a> · <a href="https://cluesbysam.com">Clues by Sam</a> · <a href="https://maptap.gg">MapTap</a> · <a href="https://www.nytimes.com/games/wordle">Wordle</a></div></div></div></div>
 </div>
     <figcaption>Names and scores made up; the post is the real thing.</figcaption>
   </figure>
@@ -240,16 +298,57 @@
     <p class="igor-kicker">Looking back</p>
     <h2>The week, the month and the year</h2>
     <ul>
-      <li><strong>A weekly digest</strong> every Monday: the top games, who played most, puzzle best scores, the week in Azeroth and its highlights.</li>
-      <li>The first digest of a month adds <strong>last month</strong>: its little triumphs, upgrades of the month, the biggest gear-ups and the rarest unlock.</li>
+      <li><strong>A weekly digest</strong> every Monday: the week in Azeroth, every game and who played it, puzzle best scores, time played and in voice, and Igor's picks. <strong>📜 My week</strong> shows you your own.</li>
+      <li>The first digest of a month adds <strong>last month</strong>: its honors, upgrades of the month, the biggest gear-ups and the rarest unlock, with <strong>📜 My month</strong>.</li>
       <li>In January, <strong>Wrapped</strong>: the server's year as a set of cards with awards, and a button for your own.</li>
       <li><code>/stats</code> any time, for your year, five years or all time.</li>
     </ul>
   </div>
+  <div>
+  <figure class="igor-shot">
+    <div class="dc" role="group" aria-label="A sample Discord message from Igor">
+<div class="dc-head"><img src="/igor/igor.png" alt="" width="40" height="40"><div><span class="dc-name">Igor</span><span class="dc-app">APP</span><span class="dc-time">11/9/2026 9:00 AM</span></div></div>
+<div class="dc-body"><div class="dc-box" style="border-left-color:#c9a227"><div class="dc-gallery"><picture><source srcset="/igor/home/v2/weekly-header.webp" type="image/webp"><img src="/igor/home/v2/weekly-header.png" width="1200" height="560" alt="📜 The castle chronicle · Nov 2 – Nov 9
+5 people · 64h 00m of games · 23h 12m in voice · 5 games · 27 puzzle scores posted" loading="lazy"></picture></div>
+<div class="dc-text"><div><em>licks the quill</em> The week, masters, as Igor saw it from the tower:</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">⚔️ The week in Azeroth (3 players) · dispatches from the front</div><div class="dc-sub">11 levels gained · 9 boss kills · 129 quests · 7 deaths</div><div>🏆 <strong><a href="https://www.wowhead.com/forever/search?q=Scarlet%20Monastery">Scarlet Monastery</a></strong> · final boss: gone! · <strong>Mira Thornwood</strong> (Mira) · ⭐ first clear</div><div>📈 Leveled up (3 characters)</div><div class="dc-quote"><div><strong>Mira Thornwood</strong> (Mira)  31 → <strong>36</strong> (+5)</div><div class="dc-sub">upgraded to 🔵 <strong><a href="https://www.wowhead.com/forever/item=10583">Quillward Harness</a></strong> · 58 quests</div><div><strong>Dex Ironjaw</strong> (Dex)  29 → <strong>33</strong> (+4)</div><div class="dc-sub">31 quests</div><div><strong>Hollis Vane</strong> (Hollis)  39 → <strong>41</strong> (+2)</div><div class="dc-sub">Tailoring <strong>225</strong> · 40 quests</div></div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🎮 Games played (5 games) · Igor peeked over shoulders</div><div>🥇 <strong>World of Warcraft</strong> · 36h 36m · 3 players</div><div class="dc-quote"><div>Mira · Dex · Hollis</div></div><div>🥈 <strong><a href="https://store.steampowered.com/app/548430">Deep Rock Galactic</a></strong> · 13h 24m · 2 players</div><div class="dc-quote"><div>Pip · Dex</div></div><div>🥉 <strong><a href="https://store.steampowered.com/app/578080">PUBG: BATTLEGROUNDS</a></strong> · 8h 48m · 1 player</div><div class="dc-quote"><div>Juniper</div></div><div>4. <strong><a href="https://store.steampowered.com/app/2379780">Balatro</a></strong> · 2h 48m · 1 player</div><div class="dc-quote"><div>Juniper</div></div><div>5. <strong><a href="https://store.steampowered.com/app/413150">Stardew Valley</a></strong> · 2h 24m · 1 player</div><div class="dc-quote"><div>Hollis</div></div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🧩 Daily puzzles (2 puzzles) · brains at work</div><div class="dc-quote"><div><strong><a href="https://www.nytimes.com/games/wordle">Wordle</a></strong>  <strong>Juniper</strong> had the best score on 4 days</div><div class="dc-sub">runner-up Mira, best on 2 days · the castle played it on 7 days</div><div><strong><a href="https://www.nytimes.com/games/connections">Connections</a></strong>  <strong>Pip</strong> had the best score on 4 days</div><div class="dc-sub">the castle played it on 4 days</div></div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">⏱️ Time played (5 players) · by Igor's sundial</div><div><strong>Mira</strong> 18h 36m  ·  <strong>Dex</strong> 15h 36m  ·  <strong>Juniper</strong> 11h 36m</div><div><strong>Pip</strong> 10h 24m  ·  <strong>Hollis</strong> 7h 48m</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🎙️ Time in voice (4 people) · long evenings together</div><div><strong>Mira</strong> 8h 00m  ·  <strong>Dex</strong> 6h 00m  ·  <strong>Pip</strong> 6h 00m</div><div><strong>Juniper</strong> 3h 12m</div></div>
+<hr class="dc-divider big">
+<div class="dc-text"><div class="dc-h3">🎭 Igor's picks from last week · gold stars</div><div>💎 The week's rarest prize: <strong><a href="https://steamcommunity.com/stats/578080/achievements">Long and Winding Road</a></strong> in <strong><a href="https://store.steampowered.com/app/578080">PUBG: BATTLEGROUNDS</a></strong>, by <strong>Juniper</strong> (9.5% of players).</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>📆 Seven for seven, masters: <strong>Juniper</strong> played a daily puzzle every day. Igor has framed the week.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🐎 Yesss, <strong>Hollis Vane</strong> (Hollis) got <strong><a href="https://www.wowhead.com/forever/search?q=Black%20Stallion">Black Stallion</a></strong>! Igor fed it a sugar cube. Then another. It likes Igor.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🐾 New companion for <strong>Dex Ironjaw</strong> (Dex): <strong>Stratos</strong> (Prideclaw), tamed last week. Igor brushed it until it purred, or growled. Hard to tell.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🧳 Upgrade of the week goes to <strong>Mira Thornwood</strong> (Mira): 🔵 <strong><a href="https://www.wowhead.com/forever/item=10583">Quillward Harness</a></strong>, their best chest piece yet (replacing 🟢 <strong><a href="https://www.wowhead.com/forever/item=6473">Armor of the Fang</a></strong>, item level uncommon 23 → rare 39). The creature applauded with its good hand.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🤝 Igor's ledger puts <strong>Mira</strong> and <strong>Dex</strong> on the same line this week: 4h in voice together.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>⏳ Marathon: <strong>Mira</strong> played <strong>World of Warcraft</strong> for 3h 42m in one sitting. Igor marked the chair as a historic site.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🏆 6 achievements for <strong>Juniper</strong>! Igor has started a second ledger just for them.</div></div>
+<hr class="dc-divider">
+<div class="dc-text"><div>🎮 <strong>Juniper</strong> spent 8h 48m on Steam this week. Igor brought them a blanket and more snacks.</div></div>
+<div class="dc-text"><div class="dc-sub">Igor's Monday ledger · game and voice time counted from Discord activity · /privacy and Igor looks away</div></div></div>
+<div class="dc-buttons"><span class="dc-button">📜 My week</span><span class="dc-button">🔍 2 upgrades + 1 achievement</span></div></div>
+</div>
+    <figcaption>A made-up week; the digest is built by Igor's own code.</figcaption>
+  </figure>
   <figure class="igor-shot">
     <picture><source srcset="/igor/home/wrapped.webp" type="image/webp"><img class="igor-wrapped" src="/igor/home/wrapped.png" width="400" height="400" alt="Igor lighting a firework rocket on the snowy castle wall at night, one of Wrapped's New Year scenes" loading="lazy"></picture>
     <figcaption>One of Wrapped's New Year scenes.</figcaption>
   </figure>
+  </div>
 </section>
 
 <section class="igor-plain">
