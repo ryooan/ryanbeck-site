@@ -188,8 +188,12 @@ function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
 
 function igorAdd(request, env, ctx, url) {
   const src = igorSrc(url.searchParams.get('src'));
-  logIgorLink(request, env, ctx, 'add', src);
+  // From the button under a /card drawn in a server without Igor: that server, picked on Discord's page (it lists
+  // only servers the person can add apps to), and kept with the click so the join it leads to is matched exactly.
+  const guild = /^\d{17,20}$/.test(url.searchParams.get('guild') || '') ? url.searchParams.get('guild') : undefined;
+  logIgorLink(request, env, ctx, 'add', src, guild ? { guild } : {});
   const q = new URLSearchParams({ client_id: IGOR_CLIENT_ID, permissions: IGOR_PERMISSIONS, scope: 'bot applications.commands' });
+  if (guild) q.set('guild_id', guild);
   if (IGOR_REDIRECT) {
     q.set('response_type', 'code');
     q.set('redirect_uri', IGOR_REDIRECT_URI);
