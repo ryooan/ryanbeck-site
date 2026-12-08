@@ -28,13 +28,20 @@ export default {
       return Response.redirect(url.href, 308);
     }
     if (url.pathname === '/igor/') {
+      logIgorLink(request, env, ctx, 'visit', url.searchParams.get('src'));
       return env.ASSETS.fetch(new Request(new URL('/igor/index.html', url), request));
     }
     // Igor's Lab, his Discord server: a short address that outlives any one invite code.
     // 302, not permanent, so a new invite only needs this line changed.
     if (url.pathname === '/igor/discord') {
+      logIgorLink(request, env, ctx, 'lab', url.searchParams.get('src'));
       return Response.redirect('https://discord.gg/J7T2jFNheB', 302);
     }
+    // Igor's install link, tagged by where it was posted: /igor/add?src=reddit.
+    if (url.pathname === '/igor/add') return igorAdd(request, env, ctx, url);
+    // Discord sends the browser back here after an install made through /igor/add
+    // (only once IGOR_REDIRECT is registered in the developer portal; see igorAdd).
+    if (url.pathname === '/igor/added') return igorAdded(request, env, ctx, url);
 
     if (url.pathname === '/api/substack') return substack(request, ctx);
     if (url.pathname === '/api/subscribe') return subscribe(request, env);
@@ -144,6 +151,60 @@ async function subscribe(request, env) {
   // Store the secret with:  npx wrangler secret put BUTTONDOWN_TOKEN
 
   return json({ ok: true, email });
+}
+
+/* ------------------------------------------------------------------ *
+ * Igor launch links (2026-12-08): which post a visit or install came from.
+ *
+ * Each link in a launch post carries ?src=<venue>. The Worker writes one KV
+ * key per click: "<kind>:<src>:<ISO time>:<random>", with the Discord server
+ * ID as metadata for an install. Nothing about the visitor is kept: no IP, no
+ * browser details, no cookie. Keys expire after 180 days. Link-preview bots
+ * (Discord, Reddit, ...) are skipped so a post's own preview isn't a visit.
+ * Counted by igor-discord-bot/scripts/launch-stats.ts.
+ * ------------------------------------------------------------------ */
+const IGOR_CLIENT_ID = '1570299717928091709';
+const IGOR_PERMISSIONS = '275414895680';
+// Set true once https://ryanrobertbeck.com/igor/added is listed under OAuth2 > Redirects in
+// Igor's developer portal. Discord rejects an install link whose redirect isn't listed there,
+// so until then installs go through the plain link and are matched to clicks by time.
+const IGOR_REDIRECT = false;
+const IGOR_REDIRECT_URI = 'https://ryanrobertbeck.com/igor/added';
+const PREVIEW_BOT = /bot|crawl|spider|preview|facebookexternalhit|embedly|curl|wget|python|node-fetch|headless/i;
+
+function igorSrc(raw) {
+  const s = String(raw || '').toLowerCase();
+  return /^[a-z0-9-]{1,32}$/.test(s) ? s : (raw ? 'other' : '');
+}
+
+function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
+  const src = igorSrc(rawSrc);
+  if (!src || !env.IGOR_LINKS) return;
+  if (PREVIEW_BOT.test(request.headers.get('user-agent') || '')) return;
+  const key = `${kind}:${src}:${new Date().toISOString()}:${crypto.randomUUID().slice(0, 8)}`;
+  // Never wait for it, never let it break the page.
+  ctx.waitUntil(env.IGOR_LINKS.put(key, '', { expirationTtl: 180 * 86400, metadata: meta || {} }).catch(() => {}));
+}
+
+function igorAdd(request, env, ctx, url) {
+  const src = igorSrc(url.searchParams.get('src'));
+  logIgorLink(request, env, ctx, 'add', src);
+  const q = new URLSearchParams({ client_id: IGOR_CLIENT_ID, permissions: IGOR_PERMISSIONS, scope: 'bot applications.commands' });
+  if (IGOR_REDIRECT) {
+    q.set('response_type', 'code');
+    q.set('redirect_uri', IGOR_REDIRECT_URI);
+    if (src) q.set('state', src);
+  }
+  return Response.redirect('https://discord.com/oauth2/authorize?' + q, 302);
+}
+
+function igorAdded(request, env, ctx, url) {
+  const p = url.searchParams;
+  const guild = /^\d{17,20}$/.test(p.get('guild_id') || '') ? p.get('guild_id') : undefined;
+  if (p.get('error')) logIgorLink(request, env, ctx, 'cancelled', p.get('state'));
+  else logIgorLink(request, env, ctx, 'installed', p.get('state'), guild ? { guild } : {});
+  // The code Discord adds is never exchanged: Igor is already in the server.
+  return Response.redirect(new URL('/igor/', url).href, 302);
 }
 
 /* ------------------------------------------------------------------ */

@@ -7,12 +7,18 @@ compatibility_date = "2026-08-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/index.html", "/igor", "/igor/", "/igor/discord", "/api/*", "/march-madness", "/march-madness/*", "/mtg-cheat-sheet", "/mtg-cheat-sheet/*"]
+run_worker_first = ["/index.html", "/igor", "/igor/", "/igor/discord", "/igor/add", "/igor/added", "/api/*", "/march-madness", "/march-madness/*", "/mtg-cheat-sheet", "/mtg-cheat-sheet/*"]
 not_found_handling = "404-page"
 # "none", because _redirects owns the pretty URLs. The default
 # (auto-trailing-slash) 307s /about.html back to /about, which combines with
 # our "/about -> /about.html 200" rewrite into an infinite redirect loop.
 html_handling = "none"
+
+# Igor launch-link clicks (worker/index.js logIgorLink). Workers KV, not D1: the
+# CI deploy token is the "Edit Cloudflare Workers" template, which covers KV.
+[[kv_namespaces]]
+binding = "IGOR_LINKS"
+id = "e07b2d6119b44b0ab1a6081ee239855a"
 
 [observability]
 enabled = true
