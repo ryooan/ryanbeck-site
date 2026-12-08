@@ -18,6 +18,8 @@ const ROOT = resolve('public');
    are ours. */
 const ARCHIVE = 'ryanbeckauthor';
 const SERVICE_ROUTES = new Set(['/mtg-cheat-sheet/', '/march-madness/']);
+/* Answered by worker/index.js, not a file: Igor's tagged install and Lab links (2026-12-08). */
+const WORKER_PATHS = new Set(['/igor/add', '/igor/discord']);
 
 function walk(dir) {
   const out = [];
@@ -39,7 +41,7 @@ for (const page of pages) {
     if (SERVICE_ROUTES.has(ref)) continue;
     if (/^(https?:|mailto:|data:|#|\/api\/)/.test(ref)) continue;
     let clean = ref.split('#')[0].split('?')[0];
-    if (!clean) continue;
+    if (!clean || WORKER_PATHS.has(clean)) continue;
     /* A relative href resolves against the page's own directory, not the
        root. Treating them all as root-relative passed subdirectory links
        that would 404 in a browser. */
