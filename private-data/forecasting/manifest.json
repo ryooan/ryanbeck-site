@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T00:30:36Z",
+  "generated": "2026-12-08T22:23:25Z",
   "series": {
     "covid-hospitalizations": {
       "fetched": "2026-08-24T03:05:10Z",
@@ -34,10 +34,10 @@
       "status": "historical"
     },
     "debt-limit": {
-      "fetched": "2026-12-08T00:30:36Z",
-      "last_date": "2026-12-04",
+      "fetched": "2026-12-08T22:23:25Z",
+      "last_date": "2026-12-07",
       "note": "Millions of dollars. Ceiling is blank while suspended.",
-      "rows": 5318,
+      "rows": 5319,
       "source": "Treasury Fiscal Data - Daily Treasury Statement",
       "status": "live"
     },
