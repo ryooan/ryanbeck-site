@@ -110,7 +110,7 @@
     <p class="igor-lede">A Discord bot for gaming groups, with a lab assistant's manners. He watches what your server plays, keeps a ledger of all of it, and tells you about it every morning. Free to add.</p>
   </div>
 </div>
-<div class="btn-row"><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1570299717928091709&amp;scope=bot+applications.commands&amp;permissions=275414895680">Add Igor to Discord</a><a class="btn ghost" href="/igor/doink.html">Live WoW events setup</a><a class="btn ghost" href="https://discord.gg/J7T2jFNheB">Visit Igor's Lab</a></div>
+<div class="btn-row"><a class="btn" href="/igor/add?src=site">Add Igor to Discord</a><a class="btn ghost" href="/igor/doink.html">Live WoW events setup</a><a class="btn ghost" href="/igor/discord?src=site">Visit Igor's Lab</a></div>
 
 
 <nav class="igor-glance" aria-label="What Igor does">
@@ -324,7 +324,7 @@ PUBG: BATTLEGROUNDS" loading="lazy"></picture></div>
     <div>
       <h3 class="igor-kicker">Getting started</h3>
       <ol>
-        <li><a href="https://discord.com/oauth2/authorize?client_id=1570299717928091709&amp;scope=bot+applications.commands&amp;permissions=275414895680">Add Igor</a> to your server. He posts a short welcome with the setup steps.</li>
+        <li><a href="/igor/add?src=site">Add Igor</a> to your server. He posts a short welcome with the setup steps.</li>
         <li><code>/config channel</code> picks his channels: daily games, level-ups, daily roundups, the weekly digest and Steam.</li>
         <li><code>/config show</code> shows every setting, with a menu for how much Igor posts: Friends, Milestones or Guild.</li>
         <li>WoW players: <code>/wow claim</code>, then <code>/wow doink</code> (<a href="/igor/doink.html">guide</a>).</li>
@@ -336,7 +336,7 @@ PUBG: BATTLEGROUNDS" loading="lazy"></picture></div>
 
 <section class="igor-plain">
   <h2>Help, bugs and ideas</h2>
-  <p>Join <a href="https://discord.gg/J7T2jFNheB">Igor's Lab</a>, Igor's own Discord server: ask questions in #help, report bugs and suggest ideas in its forum channels, and hear about new features first. Or use <code>/feedback</code> in any server with Igor; replies come back by DM.</p>
+  <p>Join <a href="/igor/discord?src=site">Igor's Lab</a>, Igor's own Discord server: ask questions in #help, report bugs and suggest ideas in its forum channels, and hear about new features first. Or use <code>/feedback</code> in any server with Igor; replies come back by DM.</p>
 </section>
 
 <section class="igor-plain">
@@ -346,10 +346,11 @@ PUBG: BATTLEGROUNDS" loading="lazy"></picture></div>
 
 <section class="igor-cta">
   <h2>Let Igor into the castle</h2>
-  <div class="btn-row"><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1570299717928091709&amp;scope=bot+applications.commands&amp;permissions=275414895680">Add Igor to Discord</a><a class="btn ghost" href="https://discord.gg/J7T2jFNheB">Visit Igor's Lab</a></div>
+  <div class="btn-row"><a class="btn" href="/igor/add?src=site">Add Igor to Discord</a><a class="btn ghost" href="/igor/discord?src=site">Visit Igor's Lab</a></div>
 </section>
 <p class="igor-small igor-fine">Igor is a personal project by <a href="/about">Ryan Beck</a>. Live WoW events come from <a href="https://github.com/ryan-flan/DOINK">DOINK</a> by Ryan Flanagan, a free, MIT-licensed addon and companion; character and item data from Blizzard's API, and achievements from Steam's. Igor isn't affiliated with or endorsed by Blizzard Entertainment, Valve or Discord.</p>
 </div>
+<script>(()=>{const s=new URLSearchParams(location.search).get("src");if(!s||!/^[a-z0-9-]{1,32}$/.test(s))return;for(const a of document.querySelectorAll('a[href$="?src=site"]'))a.href=a.getAttribute("href").replace("?src=site","?src="+s)})()</script>
 <p><a href="/igor/">About Igor</a> · <a href="/igor/doink.html">Igor + DOINK setup guide</a> · <a href="/igor/privacy.html">Igor privacy policy</a> · <a href="/igor/terms.html">Igor terms of service</a> · <a href="https://ko-fi.com/igorbot">Igor's tip jar</a> · <a href="/">Back to the website</a></p>
 <p style="font-size:.8rem;opacity:.75">© 2026 Ryan Beck. Igor's code, name, character, art and text: all rights reserved.</p>
 </main></body></html>
