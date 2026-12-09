@@ -39,6 +39,22 @@ export default {
     }
     // Igor's install link, tagged by where it was posted: /igor/add?src=reddit.
     if (url.pathname === '/igor/add') return igorAdd(request, env, ctx, url);
+    // Venue paths for places that show links bare (Discord): /igor/na, /igor/na/add, /igor/na/lab
+    // count like ?src=na-forum without a query string in the post.
+    const venue = url.pathname.match(/^\/igor\/([a-z]+)(\/add|\/lab)?\/?$/);
+    if (venue && IGOR_VENUES[venue[1]]) {
+      const src = IGOR_VENUES[venue[1]];
+      if (venue[2] === '/add') return igorAdd(request, env, ctx, url, src);
+      if (venue[2] === '/lab') {
+        logIgorLink(request, env, ctx, 'lab', src);
+        return Response.redirect('https://discord.gg/J7T2jFNheB', 302);
+      }
+      logIgorLink(request, env, ctx, 'visit', src);
+      // The page's own add and Lab buttons carry ?src=site; give them this venue instead.
+      const page = await env.ASSETS.fetch(new Request(new URL('/igor/index.html', url), request));
+      const html = (await page.text()).replaceAll('?src=site', '?src=' + src);
+      return new Response(html, { status: page.status, headers: page.headers });
+    }
     // Discord sends the browser back here after an install made through /igor/add
     // (only once IGOR_REDIRECT is registered in the developer portal; see igorAdd).
     if (url.pathname === '/igor/added') return igorAdded(request, env, ctx, url);
@@ -186,8 +202,11 @@ function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
   ctx.waitUntil(env.IGOR_LINKS.put(key, '', { expirationTtl: 180 * 86400, metadata: meta || {} }).catch(() => {}));
 }
 
-function igorAdd(request, env, ctx, url) {
-  const src = igorSrc(url.searchParams.get('src'));
+// Short venue names for bare links: /igor/<name>. The value is the src label launch-stats counts.
+const IGOR_VENUES = { na: 'na-forum', pve: 'pve', eu: 'eu-pvp' };
+
+function igorAdd(request, env, ctx, url, srcOverride) {
+  const src = igorSrc(srcOverride || url.searchParams.get('src'));
   // From the button under a /card drawn in a server without Igor: that server, picked on Discord's page (it lists
   // only servers the person can add apps to), and kept with the click so the join it leads to is matched exactly.
   const guild = /^\d{17,20}$/.test(url.searchParams.get('guild') || '') ? url.searchParams.get('guild') : undefined;
