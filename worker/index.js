@@ -203,7 +203,10 @@ function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
 }
 
 // Short venue names for bare links: /igor/<name>. The value is the src label launch-stats counts.
-const IGOR_VENUES = { na: 'na-forum', pve: 'pve', eu: 'eu-pvp' };
+const IGOR_VENUES = {
+  na: 'na-forum', pve: 'pve', eu: 'eu-pvp',
+  reddit: 'r-wowforever', wow: 'r-wow', discordapp: 'r-discordapp', sideproject: 'r-sideproject', wowaddons: 'r-wowaddons',
+};
 
 function igorAdd(request, env, ctx, url, srcOverride) {
   const src = igorSrc(srcOverride || url.searchParams.get('src'));
