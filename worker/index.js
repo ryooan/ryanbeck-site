@@ -39,12 +39,15 @@ export default {
     }
     // Igor's install link, tagged by where it was posted: /igor/add?src=reddit.
     if (url.pathname === '/igor/add') return igorAdd(request, env, ctx, url);
+    // Igor added to a person's own Discord account (2026-12-14): /wow card, claim and mine in any server or DM.
+    if (url.pathname === '/igor/me') return igorMe(request, env, ctx, url);
     // Venue paths for places that show links bare (Discord): /igor/na, /igor/na/add, /igor/na/lab
     // count like ?src=na-forum without a query string in the post.
-    const venue = url.pathname.match(/^\/igor\/([a-z]+)(\/add|\/lab)?\/?$/);
+    const venue = url.pathname.match(/^\/igor\/([a-z]+)(\/add|\/lab|\/me)?\/?$/);
     if (venue && IGOR_VENUES[venue[1]]) {
       const src = IGOR_VENUES[venue[1]];
       if (venue[2] === '/add') return igorAdd(request, env, ctx, url, src);
+      if (venue[2] === '/me') return igorMe(request, env, ctx, url, src);
       if (venue[2] === '/lab') {
         logIgorLink(request, env, ctx, 'lab', src);
         return Response.redirect('https://discord.gg/J7T2jFNheB', 302);
@@ -172,7 +175,8 @@ async function subscribe(request, env) {
 /* ------------------------------------------------------------------ *
  * Igor launch links (2026-12-08): which post a visit or install came from.
  *
- * Each link in a launch post carries ?src=<venue>. The Worker writes one KV
+ * Each link in a launch post carries ?src=<venue>. Kinds: visit, lab, add (to a server), me (to a
+ * person's own account), installed, cancelled. The Worker writes one KV
  * key per click: "<kind>:<src>:<ISO time>:<random>", with the Discord server
  * ID as metadata for an install. Nothing about the visitor is kept: no IP, no
  * browser details, no cookie. Keys expire after 180 days. Link-preview bots
@@ -221,6 +225,14 @@ function igorAdd(request, env, ctx, url, srcOverride) {
     q.set('redirect_uri', IGOR_REDIRECT_URI);
     if (src) q.set('state', src);
   }
+  return Response.redirect('https://discord.com/oauth2/authorize?' + q, 302);
+}
+
+// Discord's "Add to My Apps" page for Igor: a user install (integration_type 1) needs only the commands scope and no
+// permissions. Counted as kind "me"; nothing about a server is kept (there isn't one).
+function igorMe(request, env, ctx, url, srcOverride) {
+  logIgorLink(request, env, ctx, 'me', srcOverride || url.searchParams.get('src'));
+  const q = new URLSearchParams({ client_id: IGOR_CLIENT_ID, integration_type: '1', scope: 'applications.commands' });
   return Response.redirect('https://discord.com/oauth2/authorize?' + q, 302);
 }
 
