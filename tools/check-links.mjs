@@ -19,7 +19,7 @@ const ROOT = resolve('public');
 const ARCHIVE = 'ryanbeckauthor';
 const SERVICE_ROUTES = new Set(['/mtg-cheat-sheet/', '/march-madness/']);
 /* Answered by worker/index.js, not a file: Igor's tagged install and Lab links (2026-12-08). */
-const WORKER_PATHS = new Set(['/igor/add', '/igor/discord']);
+const WORKER_PATHS = new Set(['/igor/add', '/igor/me', '/igor/discord']);
 
 function walk(dir) {
   const out = [];
