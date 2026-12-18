@@ -27,7 +27,7 @@ RAW = ROOT / "private-data" / "iowa-schools" / "raw"
 BATCH = 150
 # The site's origin lives in site.config.json only (see CLAUDE.md, "Known placeholders").
 ORIGIN = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))["origin"]
-UA = f"Iowa schools updater (+{ORIGIN}/iowa-schools/index.html)"
+UA = f"Iowa schools updater (+{ORIGIN}/iowa-schools/)"
 # Assessment measures only. On the 2026 page: 6 = Assessment Participation, 8 = Growth,
 # 27 = Meeting Grade-Level Expectations. Keys are looked up by label each run.
 WANTED_RE = re.compile(r"Participation|Growth|Grade-Level|Proficien|Scale Score|Achievement", re.I)

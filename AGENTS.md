@@ -103,8 +103,8 @@ The git history is a decision log — commit messages say why, not just what.
   `data.json`), pipeline in `tools/iowa-schools/` (README there), raw state spreadsheets in
   `private-data/iowa-schools/raw/` (committed, not served). `.github/workflows/iowa-schools.yml`
   checks the state's year list every Monday and, when a new reporting year appears, downloads,
-  rebuilds, tests, commits and deploys; a failed check stops it before any commit. Linked as
-  `/iowa-schools/index.html` because `_redirects` is at Cloudflare's rule cap. The page started
+  rebuilds, tests, commits and deploys; a failed check stops it before any commit. Served at
+  `/iowa-schools/`; `/iowa-schools` 301s there because the page fetches `data.json` relatively. The page started
   as a private artifact; its data notes are in `projects/personal/iowa-school-income-comparison/AGENTS.md`.
 
 - Data publication boundary (2026-09-25): no data archive page. Only CSVs
@@ -166,8 +166,10 @@ Igor's (the Discord bot's) homepage is /igor/ (served by `worker/index.js`, sinc
 Its privacy policy, terms and DOINK setup guide are at /igor/privacy.html, /igor/terms.html and /igor/doink.html
 (added 2026-11-12). They're generated from `projects/personal/igor-discord-bot/docs/` (the homepage from `docs/igor-home.html`):
 run `npm run build-site -- --site ../personal-website` there; don't edit `public/igor/` by hand.
-**`_redirects` is at Cloudflare's limit of 100 dynamic rules** (rewrites count): adding one more failed the
-deploy on 2026-11-12 (`cb0d1d9`, reverted). New pages use their `.html` address or replace an existing rule.
+**`_redirects` limits: 2,000 static rules, 100 dynamic**, and Cloudflare counts every rule after the first
+wildcard as dynamic. The file hit 100 that way and one more rule failed the deploy on 2026-11-12 (`cb0d1d9`,
+reverted). Since 2026-12-18 plain rules come first and the wildcards last (10 dynamic); confirmed with
+non-deployed `wrangler versions upload` tests, and `check-docs.mjs` fails if a plain rule lands after a wildcard.
 Workers plan could not be read with the CLI token; Ryan must confirm it.
 
 Homepage URL (2026-09-25): navigation links use `/`; `/index.html` permanently redirects to `/`, retaining query parameters. Verified live root returns 200 and old links redirect.

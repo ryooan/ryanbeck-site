@@ -56,6 +56,22 @@ check(/html_handling\s*=\s*"none"/.test(wrangler),
 check(/^\/\s+\/index\.html\s+200/m.test(read('public/_redirects')),
   '_redirects lost the explicit root rewrite, which html_handling="none" requires');
 
+// Cloudflare counts every rule after the first wildcard as "dynamic", and
+// allows only 100 of those (2,000 static). The file sat at exactly 100 until
+// 2026-12-18, when the plain rules were moved ahead of the wildcards. Keep
+// them there: a plain rule below a wildcard costs a dynamic slot.
+{
+  const rules = read('public/_redirects').split(/\r?\n/)
+    .map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  const wild = (l) => /[*]|:[A-Za-z]/.test(l.split(/\s+/).slice(0, 2).join(' '));
+  const first = rules.findIndex(wild);
+  const dynamic = first < 0 ? 0 : rules.length - first;
+  const late = first < 0 ? [] : rules.slice(first).filter((l) => !wild(l));
+  check(!late.length, `_redirects has plain rules after the first wildcard (each costs one of 100 dynamic slots); move them up: ${late.slice(0, 3).join(' | ')}`);
+  check(dynamic <= 100, `_redirects has ${dynamic} dynamic rules; Cloudflare allows 100`);
+  check(rules.length - dynamic <= 2000, '_redirects has over 2,000 static rules');
+}
+
 // The docs warn that tome.css is shared furniture AND the hand-built book,
 // so deleting it with compare.html breaks the about page. If about.html ever
 // stops loading it, that warning is stale and should be rewritten.

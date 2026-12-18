@@ -1,6 +1,6 @@
 # Iowa schools by family income
 
-The page at `/iowa-schools/index.html` (`public/iowa-schools/`) compares Iowa schools'
+The page at `/iowa-schools/` (`public/iowa-schools/`) compares Iowa schools'
 state test results within income groups, from the Iowa School Performance Profiles
 (ISPP) data download. It started as a private Claude artifact in
 `projects/personal/iowa-school-income-comparison/` (workspace), whose `AGENTS.md` holds the
