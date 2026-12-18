@@ -118,7 +118,9 @@ The git history is a decision log — commit messages say why, not just what.
   sign-in, frozen seasons and private backups. Production resources and domain routing are live; Ryan verified production Google login. Read HOSTING.md, docs/cloudflare-costs.md
   and the sibling March Madness docs/OPERATIONS.md for launch requirements.
 
-- Iowa schools by family income (added 2026-12-18): `public/iowa-schools/` (page +
+- Iowa schools by family income (added 2026-12-18): School detail and reports include the
+  low-income enrollment share and an enrollment-weighted Iowa comparison. About explains
+  income thresholds and reporting changes. Source in `public/iowa-schools/` (page +
   `data.json`), pipeline in `tools/iowa-schools/` (README there), raw state spreadsheets in
   `private-data/iowa-schools/raw/` (committed, not served). `.github/workflows/iowa-schools.yml`
   checks the state's year list every Monday and, when a new reporting year appears, downloads,

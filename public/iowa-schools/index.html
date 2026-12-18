@@ -76,7 +76,7 @@ select,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .search{position:relative;flex:1 1 260px;max-width:420px}
 .search input{width:100%}
-#hits{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:320px;overflow:auto}
+#hits{position:absolute;z-index:7;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:320px;overflow:auto}
 #hits li button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:inherit;padding:10px 12px;cursor:pointer;min-height:44px}
 #hits li button:hover,#hits li button:focus{background:var(--soft)}
 #hits small{color:var(--mute)}
@@ -247,7 +247,9 @@ th button[aria-sort]{color:var(--ink)}
 <section class="band" id="v-about" hidden><div class="wrap">
 <h2>How this works</h2>
 <div class="notes">
-<div><h3>Where the numbers come from</h3><p>Every figure comes from the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">Iowa School Performance Profiles data download</a>: each school's learning measures and summary file for every reporting year. Low-income means eligible for free or reduced-price lunch (the state's "Low SES" group). <span id="built"></span></p></div>
+<div><h3>Where the numbers come from</h3><p>School results and enrollment figures come from the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">Iowa School Performance Profiles data download</a>: each school's learning measures and summary file for every reporting year. Low-income means eligible for free or reduced-price lunch (the state's "Low SES" group). <span id="built"></span></p></div>
+<div><h3>Who qualifies for free or reduced-price lunch?</h3><p>For a family of a given size, the income limit for free lunch is 130% of the federal poverty guideline. The limit for reduced-price lunch is 185%. <a href="https://www.govinfo.gov/content/pkg/FR-2025-03-13/pdf/2025-03821.pdf">USDA adjusts the dollar amounts each year for inflation</a>. In 2025–26, the limits for a family of four in Iowa were $41,795 and $59,478 a year, respectively. Some students qualify automatically through programs such as SNAP.</p></div>
+<div><h3>How to read changes in low-income enrollment</h3><p>School detail shows the percentage of enrolled students Iowa identified as low-income each year. <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks individual eligibility</a> even when a school serves free lunch to everyone.</p><p>That percentage can change if schools identify more eligible students through program records or if fewer families fill out income forms. This matters especially in 2020–21 and 2021–22, when <a href="https://www.siouxcityschools.org/article/910787/">schools could offer free meals to everyone</a>. A drop in reported eligibility doesn’t necessarily mean family incomes rose.</p></div>
 <div><h3>Not low-income is worked out, not published</h3><p>The state reports all students and low-income students. Students who are not low-income are the difference: all proficient minus low-income proficient, over all tested minus low-income tested. Growth is a median, which can't be split that way, so not-low-income growth doesn't exist.</p></div>
 <div><h3>The two measures</h3><ul><li><b>Proficient</b>: share of tested students meeting grade-level expectations. Mostly reflects where students started.</li><li><b>Growth</b>: the median student growth percentile. Each student is compared with students statewide who had the same earlier scores, so 50 is typical growth. Closest to what the school itself adds.</li></ul></div>
 <div><h3>Reading the comparison</h3><ul><li>The line on the scatter chart is a straight-line fit of the group's result against the share of low-income students, across all schools shown and weighted by students tested. It gives the expected result for a school's income mix if the relationship were a straight line; it is not the median of schools with that exact share. Pointing at a dot shows that school's distance from the line.</li><li>The ± figure is a rough 95% range from the number of students. Small groups bounce around year to year, so a school far from the line is often just a small school having an unusual year. That is why this page does not rank schools.</li><li>Groups under 20 students are left out, as the state does. That drops many small rural schools from the low-income view. When a school's low-income group is under 20, its not-low-income figure can't be worked out either, so about 50 schools a year (mostly small ones) are missing from that view too.</li><li>Families who choose a school can differ from those who don't, so even within an income group this isn't purely the school's doing.</li></ul></div>
@@ -277,6 +279,8 @@ const PANELS = [
   {k: 'g_math', t: 'Math: growth'}, {k: 'g_ela', t: 'Reading: growth'},
   {k: 'idx', t: 'Overall ESSA score', idx: true},
 ];
+// Enrollment describes the entire school, independent of subject and test participation.
+const SCHOOL_PANELS = [...PANELS, {k: 'pct_frl', t: 'Low-income enrollment'}];
 let D, S, byYear = {}, bySchool = {}, years = [], col = {}, codeIdx = {};
 let st = {year:null, grp:'frl', meas:'p', subj:'math', level:'A', picks:[], focus:null, sort:'r', dir:-1, page:0, hl:null};
 let tmpHl = null, DL = null;
@@ -410,7 +414,8 @@ function stateAvg(ry, L, mk, g) {
     if (L && lvl(r[col.type]) !== L) continue;
     // The overall score has no student count: weight it by enrollment (low-income enrollment for
     // the low-income score) so every Iowa average is per student.
-    const [v, n] = mk === 'idx' ? [r[col[g === 'frl' ? 'index_frl' : 'index']], g === 'frl' ? (r[col.enroll] ?? 0) * (r[col.pct_frl] ?? 0) / 100 : r[col.enroll]] : val(r, mk, g);
+    const [v, n] = mk === 'pct_frl' ? [r[col.pct_frl], r[col.enroll]] :
+      mk === 'idx' ? [r[col[g === 'frl' ? 'index_frl' : 'index']], g === 'frl' ? (r[col.enroll] ?? 0) * (r[col.pct_frl] ?? 0) / 100 : r[col.enroll]] : val(r, mk, g);
     if (v == null || !n) continue; s += v * n; w += n;
   }
   return avgCache[k] = w ? s / w : null;
@@ -567,6 +572,12 @@ function drawTrend(svg, V, mk, endLabels) {
 }
 function schoolSeries(si, mk) {
   const hist = bySchool[si], L = schoolLevel(si), out = [];
+  if (mk === 'pct_frl') return [
+    {key: 'avg-frl', name: 'Iowa average', c: 'var(--red)', thin: true,
+      pts: years.map(ry => [testYear(ry), stateAvg(ry, L, mk, 'all')])},
+    {key: 'frl', name: 'School', c: 'var(--red)', shape: 1,
+      pts: hist.map(r => [testYear(r[col.ry]), r[col.pct_frl], r[col.enroll] == null ? null : r[col.enroll] + ' enrolled'])}
+  ];
   for (const G of GROUPS) {
     if (notAvail(mk, G.g)) continue;
     out.push({key: 'avg-' + G.g, c: G.c, thin: true, pts: years.map(ry => [testYear(ry), stateAvg(ry, L, mk, G.g)])});
@@ -577,7 +588,11 @@ function schoolSeries(si, mk) {
   }
   return out;
 }
-const drawSchool = (svg, si, mk, endLabels) => lineChart(svg, schoolSeries(si, mk), {...panelOpts(PANELS.find(p => p.k === mk)), endLabels});
+function drawSchool(svg, si, mk, endLabels) {
+  // Test and scoring changes do not interrupt the enrollment series.
+  const opts = mk === 'pct_frl' ? {lo: 0, hi: 100, pct: true, breaks: []} : panelOpts(PANELS.find(p => p.k === mk));
+  lineChart(svg, schoolSeries(si, mk), {...opts, endLabels});
+}
 
 function pickLegend(V, buttons) {
   const tag = buttons ? 'button' : 'span';
@@ -674,11 +689,19 @@ function renderSchool() {
     + fact(last[col.rating] || '–', 'state rating, ' + ly)
     + fact(last[col.index] != null ? Math.round(last[col.index]) : '–', 'overall score, % of points earned');
   $('skey').innerHTML = schoolLegend();
-  const shown = PANELS.filter(p => schoolHas(si, p.k));
-  $('strends').innerHTML = shown.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${schoolPanelNote(p)}</p><svg id="sd${i}" height="230"></svg></div>`).join('') || `<p class="empty">No results reported from ${syLabel(fromY())} on.</p>`;
+  const shown = SCHOOL_PANELS.filter(p => schoolHas(si, p.k));
+  $('strends').innerHTML = shown.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${schoolPanelNote(p, si)}</p><svg id="sd${i}" height="230"></svg></div>`).join('') || `<p class="empty">No results reported from ${syLabel(fromY())} on.</p>`;
   shown.forEach((p, i) => drawSchool($('sd' + i), si, p.k, false));
 }
-const schoolPanelNote = p => p.idx ? 'Black for the whole school, red for low-income students alone. The scoring system changed in 2024.' : p.p ? 'Share of tested students meeting grade-level expectations.' : 'Median growth percentile; 50 is typical. Not available for students who are not low-income.';
+function schoolPanelNote(p, si) {
+  if (p.k === 'pct_frl') {
+    const level = schoolLevel(si);
+    return 'Percentage of enrolled students identified as low-income. The thin line shows the enrollment-weighted average for ' +
+      (level ? 'Iowa ' + LVS[level] : 'all Iowa schools') + '.';
+  }
+  return p.idx ? 'Black for the whole school, red for low-income students alone. The scoring system changed in 2024.' : p.p ? 'Share of tested students meeting grade-level expectations.' : 'Median growth percentile; 50 is typical. Not available for students who are not low-income.';
+
+}
 
 /* ---------- report ---------- */
 // A report is an ordered list of chart keys. Each key draws from the current settings:
@@ -686,15 +709,17 @@ const schoolPanelNote = p => p.idx ? 'Black for the whole school, red for low-in
 // sd|code|panel     one school by income group
 const COMBOS = [{m: 'p', s: 'math', t: 'Math proficient'}, {m: 'p', s: 'ela', t: 'Reading proficient'}, {m: 'g', s: 'math', t: 'Math growth'}, {m: 'g', s: 'ela', t: 'Reading growth'}];
 const GRPS = ['frl', 'non', 'all'];
-const panelName = k => PANELS.find(p => p.k === k).t;
-const PLONG = {p_math: 'math proficiency', p_ela: 'reading proficiency', g_math: 'math growth', g_ela: 'reading growth', idx: 'overall ESSA score'};
+
+const PLONG = {pct_frl: 'low-income enrollment', p_math: 'math proficiency', p_ela: 'reading proficiency', g_math: 'math growth', g_ela: 'reading growth', idx: 'overall ESSA score'};
 const PSHORT = {p_math: 'Math prof.', p_ela: 'Reading prof.', g_math: 'Math growth', g_ela: 'Reading growth', idx: 'Overall score'};
 function seriesHas(si, k, g) {
   if (notAvail(k, g)) return false;
   return (bySchool[si] || []).some(r => testYear(r[col.ry]) >= fromY() && (k === 'idx' ? r[col[g === 'frl' ? 'index_frl' : 'index']] : val(r, k, g)[0]) != null);
 }
 const trendHas = (V, k) => V.picks.some(p => seriesHas(p.si, k, V.grp));
-const schoolHas = (si, k) => si != null && GROUPS.some(G => seriesHas(si, k, G.g));
+const schoolHas = (si, k) => si != null && (k === 'pct_frl'
+  ? (bySchool[si] || []).some(r => testYear(r[col.ry]) >= fromY() && r[col.pct_frl] != null)
+  : GROUPS.some(G => seriesHas(si, k, G.g)));
 function spec(key) {
   const [t, a, b, c, d] = key.split('|');
   const base = {year: st.year, level: st.level, picks: st.picks};
@@ -716,15 +741,15 @@ function titleOf(key) {
   const x = spec(key);
   if (x.t === 'sc') return `${labelOf(x.V)}, ${yearLabel(x.V.year)}`;
   if (x.t === 'tr') return `Picked schools, ${gn(x.V.grp)}: ${PLONG[x.k]}`;
-  if (x.t === 'sd') return x.si == null ? 'School no longer in the data' : `${S[x.si][1]}: ${PLONG[x.k]} by income group`;
+  if (x.t === 'sd') return x.si == null ? 'School no longer in the data' : `${S[x.si][1]}: ${PLONG[x.k]}${x.k === 'pct_frl' ? '' : ' by income group'}`;
   return key;
 }
-const KIND = {sc: 'Scatter', tr: 'Trend lines', sd: 'One school by income group'};
+const KIND = {sc: 'Scatter', tr: 'Trend lines', sd: 'School detail'};
 function subOf(key) {
   const x = spec(key), from = syLabel(fromY());
   if (x.t === 'sc') return scatterCap(x.V, dataC(x.V)) + ' The line is a straight-line fit across all schools shown, weighted by students tested.';
   if (x.t === 'tr') return `School years ${from} on, ${gn(x.V.grp)}. Dashed line: Iowa average, ${x.V.level === 'A' ? 'all levels' : LVS[x.V.level]}.`;
-  if (x.t === 'sd') return [S[x.si][2], S[x.si][5]].filter(Boolean).join(' \u00b7 ') + `. School years ${from} on. ` + schoolPanelNote(PANELS.find(p => p.k === x.k)) + ' Thin lines: Iowa average for the same group and level.';
+  if (x.t === 'sd') return [S[x.si][2], S[x.si][5]].filter(Boolean).join(' \u00b7 ') + `. School years ${from} on. ` + schoolPanelNote(SCHOOL_PANELS.find(p => p.k === x.k), x.si) + (x.k === 'pct_frl' ? '' : ' Thin lines: Iowa average for the same group and level.');
   return '';
 }
 // Draw one chart at a fixed width and return its HTML (charts scale by viewBox).
@@ -734,7 +759,7 @@ function itemHTML(key, width = 900) {
   let body = '', legend = '';
   if (x.t === 'sc') { let xy; body = svgOf(520, svg => { xy = drawScatter(svg, x.V, dataC(x.V)); }); legend = scatterKey(xy); }
   if (x.t === 'tr') { const V = {...x.V, picks: x.V.picks.filter(p => seriesHas(p.si, x.k, x.V.grp))}; body = svgOf(400, svg => drawTrend(svg, V, x.k, true)); if (width < 560) legend = pickLegend(V, false); }
-  if (x.t === 'sd') { body = svgOf(360, svg => drawSchool(svg, x.si, x.k, true)); if (width < 560) legend = schoolLegend(); }
+  if (x.t === 'sd') { body = svgOf(360, svg => drawSchool(svg, x.si, x.k, true)); if (width < 560 && x.k !== 'pct_frl') legend = schoolLegend(); }
   host.innerHTML = '';
   const note = report.notes[key];
   return `<section class="rsec"><h2>${esc(titleOf(key))}</h2><p class="sub">${esc(subOf(key))}</p>${body}${legend ? `<div class="legend">${legend}</div>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}</section>`;
@@ -780,7 +805,7 @@ function renderChecklist() {
   $('csecs').innerHTML =
     grid('sc', 'Scatter charts', '', G, COMBOS, (r, c) => `sc|${r.id}|${c.m}|${c.s}`)
     + grid('tr', 'Trend lines for picked schools', st.picks.length ? '' : 'Pick schools at the top to get these.', st.picks.length ? G : [], PC, (r, c) => `tr|${r.id}|${c.id}`)
-    + grid('sd', 'One school by income group', st.picks.length ? '' : 'Pick schools at the top to get these.', picks, PC, (r, c) => `sd|${r.id}|${c.id}`);
+    + grid('sd', 'School detail', st.picks.length ? '' : 'Pick schools at the top to get these.', picks, [...PC, {id: 'pct_frl', t: 'Low-income %'}], (r, c) => `sd|${r.id}|${c.id}`);
 }
 function renderReportBar() {
   const n = shownKeys().length;
@@ -793,7 +818,7 @@ function facets(key) {
   const [t, a, b, c, d] = key.split('|');
   if (t === 'sc') return {kind: 'Scatter', main: `${GL[a]} \u00b7 ${comboName(b, c)}`, sub: yearLabel(st.year)};
   if (t === 'tr') return {kind: 'Trend lines', main: `${GL[a]} \u00b7 ${cap1(PLONG[b])}`, sub: `${st.picks.length} picked school${st.picks.length === 1 ? '' : 's'}, from ${syLabel(fromY())}`};
-  if (t === 'sd') { const si = codeIdx[a]; return {kind: 'One school by income group', main: si == null ? 'Unknown school' : S[si][1], sub: `${cap1(PLONG[b])}, from ${syLabel(fromY())}`}; }
+  if (t === 'sd') { const si = codeIdx[a]; return {kind: 'School detail', main: si == null ? 'Unknown school' : S[si][1], sub: `${cap1(PLONG[b])}, from ${syLabel(fromY())}`}; }
   return {kind: '', main: key, sub: ''};
 }
 // A small picture of the chart, without text, so entries can be told apart at a glance.
@@ -821,7 +846,7 @@ function canonical() {
   const keys = [];
   for (const g of GRPS) for (const c of COMBOS) keys.push(`sc|${g}|${c.m}|${c.s}`);
   for (const g of GRPS) for (const p of PANELS) keys.push(`tr|${g}|${p.k}`);
-  for (const p of st.picks) for (const q of PANELS) keys.push(`sd|${S[p.si][0]}|${q.k}`);
+  for (const p of st.picks) for (const q of SCHOOL_PANELS) keys.push(`sd|${S[p.si][0]}|${q.k}`);
   const sdEnd = keys.length;
   return {keys, sdEnd};
 }
