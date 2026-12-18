@@ -24,9 +24,10 @@ PENDING to DONE with the date, and disable that task.
 What to review:
 - `copy/*.md`: every hand-written page, the project cards and the dashboard text. Easiest in the
   browser: `npm run edit`, then open http://localhost:8788 and use the tab on the right edge.
-- Not in `copy/`, so read these pages directly: the Iowa schools page
-  (`public/iowa-schools/index.html`: intro, chart notes and the About tab, written by Claude on
-  2026-12-17/18), `privacy.html`, `not-human.html` (the story, verbatim), the Igor pages
+- Ryan approved the Iowa schools card and page copy on 2026-12-18. The page lives in
+  `public/iowa-schools/index.html`. Its math example uses all school levels and a 51% statewide
+  average for 2025–26. Keep the 2026 example link fixed when the selected year changes.
+- Not in `copy/`, so read these pages directly: `privacy.html`, `not-human.html` (the story, verbatim), the Igor pages
   (generated from the igor-discord-bot repo) and the 19 migrated blog posts (Ryan's own old posts).
 - Found in the 2026-12-18 review, Ryan's call: 8 images in the migrated posts have no alt text
   (3 in the vice-president post, 5 in the Robinhood post); about 12 external links in old posts

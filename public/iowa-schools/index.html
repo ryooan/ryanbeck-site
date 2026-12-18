@@ -131,7 +131,9 @@ th button[aria-sort]{color:var(--ink)}
 #year-tip .year{font-weight:700;margin-bottom:4px}
 .trend p{font-size:14px;color:var(--mute)}
 .trend .btn{min-height:36px;font-size:14px;padding:0 10px;flex:none}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 40px;margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 40px;margin-top:20px}
+.notes>div:first-child{grid-column:1/-1;max-width:84ch}
+.notes p{margin-top:8px}
 .notes p,.notes li{font-size:15px}
 .notes ul{margin:6px 0 0;padding-left:18px}
 .empty{color:var(--mute);padding:20px 0}
@@ -190,7 +192,9 @@ th button[aria-sort]{color:var(--ink)}
 <div class="wrap">
 <p class="crumb"><a href="/">Ryan Beck</a> · <a href="/projects.html">Projects</a></p>
 <h1>Iowa schools by family income</h1>
-<p class="lede">Whole-school test scores mostly track how many students come from low-income families. This compares like with like: low-income students at one school against low-income students at others, and the same for students who are not low-income.</p>
+<p class="lede">On their own, standardized test scores are a poor measure of school quality. Students from lower-income families <a href="https://ed.stanford.edu/news/no-rich-child-left-behind">tend to score lower on standardized tests</a>, so two schools can have very different proficiency rates even if they’re doing an equally good job.</p>
+<p class="lede">Search by school name, district, or town to see how a school compares with others serving a similar share of low-income students. You can also look at each income group separately. Iowa uses individual eligibility for free or reduced-price lunch as a rough measure of family income. Even at schools where everyone eats for free, <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks which students qualify individually</a>.</p>
+<p class="cap">Have a question or see a mistake? <a href="mailto:ryanbeckauthor@gmail.com?subject=Iowa%20schools">Email Ryan Beck</a> or <a href="https://twitter.com/ryanbeck111">reach out on X</a>. If a result looks wrong, please include the school, year, and chart you were looking at.</p>
 <p class="find" id="find">Loading the state's school data…</p>
 <div class="controls">
 <label class="ctl"><span>Year</span><select id="year"></select></label>
@@ -219,11 +223,11 @@ th button[aria-sort]{color:var(--ink)}
 
 <section class="band" id="v-trends" hidden><div class="wrap">
 <div class="head"><h2 id="ttitle">Trends</h2><label class="fromctl">Start year <select class="fromsel"></select></label></div>
-<p class="cap">Hover or press anywhere on a chart to see that year’s results. Select a school’s line or name to highlight it across charts. The level filter changes the Iowa average. Use Start year to choose how far back to look.</p>
+<p class="cap">Use <strong>School detail</strong> to see one school’s math and reading results by income group alongside changes in low-income enrollment over time. To compare several schools side by side, select up to 10 and open <strong>Trends</strong>. Hover or press anywhere on a chart to see that year’s results and the Iowa average. Select a school’s line or name to highlight it across charts. The level filter changes the Iowa average. Use Start year to choose how far back to look.</p>
 <div class="legend" id="tkey"></div>
 <div class="trend big" style="margin-top:8px"><svg id="tbig" height="400"></svg><p class="empty" id="tbigempty" hidden></p></div>
 <div class="trends" id="tsmall"></div>
-<p class="cap" style="margin-top:16px">Shaded bars mark changes: ISASP replaced the Iowa Assessments in spring 2019, and Iowa LEAD replaced ISASP in spring 2026. Proficiency isn't comparable across a change, so its lines stop there ("New test"); the overall score's lines stop at its 2024 scoring change ("New scoring"). Growth carries through, since 50 means typical growth under any test. Spring 2020 had no state test. Faint dotted lines join each school's points across a break so you can follow it; they aren't a trend.</p>
+<p class="cap" style="margin-top:16px">Iowa changed tests in 2019 and 2026 and didn’t test in spring 2020. A jump or drop across a dotted line may reflect a change in the test. Iowa also changed how it calculates the overall school score in 2024.</p>
 </div></section>
 
 <section class="band" id="v-school" hidden><div class="wrap">
@@ -258,13 +262,38 @@ th button[aria-sort]{color:var(--ink)}
 <section class="band" id="v-about" hidden><div class="wrap">
 <h2>How this works</h2>
 <div class="notes">
-<div><h3>Where the numbers come from</h3><p>See <a class="state-report" href="https://www.iaschoolperformance.gov/ECP/Home/Index">Iowa’s state report</a> for statewide results.</p><p>The charts use each school’s results and enrollment figures from the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">Iowa School Performance Profiles data download</a>. “Low-income” means individually eligible for free or reduced-price lunch. <span id="built"></span></p></div>
-<div><h3>Who qualifies for free or reduced-price lunch?</h3><p>For a family of a given size, the income limit for free lunch is 130% of the federal poverty guideline. The limit for reduced-price lunch is 185%. <a href="https://www.fna.usda.gov/cn/fr-031325">USDA adjusts the dollar amounts each year for inflation</a>. In 2025–26, the limits for a family of four in Iowa were $41,795 and $59,478 a year, respectively. Some students qualify automatically through programs such as SNAP. Even if a school serves free lunch to everyone, only students who qualify individually count as low income in these charts.</p></div>
-<div><h3>How to read changes in low-income enrollment</h3><p>School detail shows the percentage of enrolled students Iowa identified as low-income each year. <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks individual eligibility</a> even when a school serves free lunch to everyone.</p><p>That percentage can change if schools identify more eligible students through program records or if fewer families fill out income forms. In 2020–21 and 2021–22, a <a href="https://ers.usda.gov/publications/106914">temporary federal waiver</a> allowed schools nationwide to serve free meals to all students. Eligible schools can still do so through the <a href="https://educate.iowa.gov/pk-12/operation-support/nutrition-programs/school-meals/cep">Community Eligibility Provision</a>. A drop in reported eligibility doesn’t necessarily mean family incomes rose.</p></div>
-<div><h3>Not low-income is worked out, not published</h3><p>The state reports all students and low-income students. Students who are not low-income are the difference: all proficient minus low-income proficient, over all tested minus low-income tested. Growth is a median, which can't be split that way, so not-low-income growth doesn't exist.</p></div>
-<div><h3>The two measures</h3><ul><li><b>Proficient</b>: share of tested students meeting grade-level expectations. Mostly reflects where students started.</li><li><b>Growth</b>: the median student growth percentile. Each student is compared with students statewide who had the same earlier scores, so 50 is typical growth. Closest to what the school itself adds.</li></ul></div>
-<div><h3>Reading the comparison</h3><ul><li>The line on the scatter chart is a straight-line fit of the group's result against the share of low-income students, across all schools shown and weighted by students tested. It gives the expected result for a school's income mix if the relationship were a straight line; it is not the median of schools with that exact share. Pointing at a dot shows that school's distance from the line.</li><li>The ± figure is a rough 95% range from the number of students. Small groups bounce around year to year, so a school far from the line is often just a small school having an unusual year. That is why this page does not rank schools.</li><li>Groups under 20 students are left out, as the state does. That drops many small rural schools from the low-income view. When a school's low-income group is under 20, its not-low-income figure can't be worked out either, so about 50 schools a year (mostly small ones) are missing from that view too.</li><li>Families who choose a school can differ from those who don't, so even within an income group this isn't purely the school's doing.</li></ul></div>
-<div><h3>Test and scoring changes</h3><ul><li>ISASP replaced the Iowa Assessments in spring 2019; Iowa LEAD replaced ISASP in spring 2026. 2026 proficiency is about 20 points lower statewide. "Reading" is the Iowa Assessments reading test in 2018 and the English language arts test after that.</li><li>No state test in spring 2020.</li><li>The overall ESSA score was a 0–100 index before 2024 and is the percent of possible points from 2024, under a new system. Its Iowa average is weighted by enrollment.</li></ul></div>
+<div><h3>How much difference does family income make to the comparison?</h3>
+<p>Comparing a school’s test scores with the state average can be misleading. A school can fall below that average and still do considerably better than other schools serving a similar share of low-income students.</p>
+<p>In <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateSummary?y=2026">the 2025-2026 school year</a>, about 51% of students tested in math met grade-level expectations. Math proficiency tended to be lower at schools where more students qualified for free or reduced-price lunch, referred to in this tool as low income. At schools where 20% of students were low income, the math proficiency rate estimated by the trend line was 63%, well above average. At schools where 80% of students were low income, math proficiency was 29%, well below average.</p>
+<p>Consider a school where 80% of students are low income. If 45% of its students tested proficient in math, the school would be 6 percentage points below the statewide average of 51%. But it would be 16 percentage points above the trend line for schools with that share of low income students. That’s the comparison you’d miss if you looked only at the state average.</p>
+</div>
+<div><h3>What does lunch eligibility tell you about family income?</h3>
+<p>Researchers often use the term “socioeconomic status” to describe things like how much money a family makes, how much schooling the parents had, and what they do for a living. In a <a href="https://doi.org/10.7758/rsf.2019.5.2.03">national study of U.S. school districts</a>, Sean Reardon found that districts where families were better off tended to have higher average test scores by third grade. The relationship was much weaker when he looked at how much scores improved from third to eighth grade.</p>
+<p><a href="https://nces.ed.gov/learn/blog/free-or-reduced-price-lunch-proxy-poverty">Lunch eligibility</a> gives a rough indication of family income. It doesn’t tell you how much a family earns. A family just above the income cutoff and a family earning several times as much can fall into the same group.</p>
+<p>If a school consistently does better than others with a similar share of low-income students, it’s worth checking whether that holds up for the low-income students themselves. Neither comparison can tell you exactly how much of the difference is due to the school.</p>
+</div>
+<div><h3>Who qualifies for free or reduced-price lunch?</h3>
+<p>For a family of a given size, the income limit for free lunch is 130% of the federal poverty guideline. The limit for reduced-price lunch is 185%. <a href="https://www.fna.usda.gov/cn/fr-031325">USDA adjusts the dollar amounts each year for inflation</a>. In 2025–26, the limits for a family of four in Iowa were $41,795 and $59,478 a year, respectively. Some students qualify automatically through programs such as SNAP. Even if a school serves free lunch to everyone, only students who qualify individually count as low income in these charts.</p>
+</div>
+<div><h3>How to read changes in low-income enrollment</h3>
+<p>School detail shows the percentage of enrolled students Iowa identified as low-income each year. <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks individual eligibility</a> even when a school serves free lunch to everyone.</p>
+<p>That percentage can change if schools identify more eligible students through program records or if fewer families fill out income forms. In 2020–21 and 2021–22, a <a href="https://ers.usda.gov/publications/106914">temporary federal waiver</a> allowed schools nationwide to serve free meals to all students. Eligible schools can still do so through the <a href="https://educate.iowa.gov/pk-12/operation-support/nutrition-programs/school-meals/cep">Community Eligibility Provision</a>. A drop in reported eligibility doesn’t necessarily mean family incomes rose.</p>
+</div>
+<div><h3>Where the numbers come from</h3>
+<p>The charts use the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">school results Iowa publishes each year</a>. “Low-income” means Iowa identified the student as individually eligible for free or reduced-price lunch. A school can serve free lunch to every student and still report that only 60% qualify individually. <a href="https://educate.iowa.gov/media/8703/download?inline=#page=32">Iowa’s reporting rules (PDF, pp. 32–33)</a> also count eligible students who bring lunch from home.</p>
+<p>Iowa reports how many students took the test and how many were proficient, both for the school as a whole and for students who qualify. Subtracting the second set of counts from the first gives the numbers for everyone else.</p>
+</div>
+<div><h3>Proficiency and growth</h3>
+<p><strong>Proficiency</strong> is the percentage of students who met grade-level expectations on that year’s test.</p>
+<p><strong>Growth</strong> compares each student’s progress with that of other Iowa students who had similar scores on earlier tests. The chart shows the middle student’s growth percentile. A 50 means that student made about as much progress as a typical Iowa student with similar earlier scores.</p>
+<p>You can subtract counts, but you can’t subtract two medians to get the median for the remaining students. That’s why growth is only available for the two groups Iowa reports.</p>
+</div>
+<div><h3>How to read the scatterplot</h3>
+<p>Each dot is a school. The farther right it is, the larger the share of students who qualify for free or reduced-price lunch. The higher it is, the higher the result for the group you picked. Bigger dots mean more students took the test.</p>
+<p>Select a school to highlight it on the chart. The dots directly above and below it represent schools where about the same percentage of students qualify for free or reduced-price lunch. The line shows the general pattern across all the schools on the chart, giving more weight to schools with more students tested in the group you selected.</p>
+<p>Tap a dot or hover over it to see how far the school falls above or below the line. It’s worth checking several years, especially for small schools. In a group of 20 kids, one more kid meeting the cutoff changes the proficiency rate by 5 percentage points.</p>
+<p>The ± number gives a rough sense of the uncertainty due to group size. The charts leave out groups with fewer than 20 students. When Iowa withholds results for students who qualify, there’s usually no way to calculate results for the other group either.</p></div>
+<p class="cap"><a class="state-report" href="https://www.iaschoolperformance.gov/ECP/Home/Index">Iowa’s state report</a> · <span id="built"></span></p>
 </div>
 </div></section>
 </main>
@@ -716,16 +745,18 @@ function renderPicked() {
     : '<span class="hint">No schools picked yet. Search above, or click dots on the scatter chart.</span>';
 }
 
+const noGrowth = 'Iowa doesn’t report growth separately for this group. You can still compare proficiency, or select “All students” or “Low-income” to see growth.';
 function renderFinding(V, data) {
-  const what = `${V.grp === 'non' ? 'not-low-income students’' : gn(V.grp) + '’'} ${SL[V.subj]} ${V.meas === 'p' ? 'proficiency' : 'growth'}`;
-  if (V.meas === 'g' && V.grp === 'non') { $('find').textContent = 'Growth is a median, and the state reports it only for all students and low-income students, so it can’t be worked out for students who are not low-income. Pick Proficient, or another group.'; return; }
+  if (V.meas === 'g' && V.grp === 'non') { $('find').textContent = noGrowth; return; }
   if (data.length <= 4) { $('find').textContent = 'Too few schools report this group for this year and level.'; return; }
   const mid = data.filter(d => d.x >= 30 && d.x <= 50).map(d => d.v);
   const set = mid.length >= 8 ? mid : data.map(d => d.v);
   const lo = q(set, .1), hi = q(set, .9);
-  $('find').textContent = mid.length >= 8
-    ? `Among ${V.level === 'A' ? '' : LV[V.level] + ' '}schools where 30–50% of students are low-income, ${what} runs from ${fmt(V, lo)} at the 10th-percentile school to ${fmt(V, hi)} at the 90th. Same income mix, very different results.`
-    : `For ${what}, the 10th-percentile school is at ${fmt(V, lo)} and the 90th at ${fmt(V, hi)}.`;
+  const scope = V.level === 'A' ? 'schools' : LVS[V.level];
+  const comparison = mid.length >= 8 ? `Consider just the ${scope} where 30% to 50% of students qualify for free or reduced-price lunch. ` : '';
+  const group = V.grp === 'frl' ? 'students who qualify' : V.grp === 'non' ? 'students who don’t qualify' : 'all students';
+  const measure = V.meas === 'p' ? `${SL[V.subj]} proficiency` : `median growth percentiles in ${SL[V.subj]}`;
+  $('find').textContent = comparison + `Among ${group}, ${measure} ranged from ${fmt(V, lo)} to ${fmt(V, hi)} across the middle 80% of ${comparison ? 'those schools' : 'schools shown'}.`;
 }
 
 function scatterCap(V, data) {
@@ -757,7 +788,7 @@ function renderTrends(V) {
   $('tkey').innerHTML = pickLegend(V, true);
   const bigOk = trendHas(V, mk);
   $('tbig').style.display = bigOk ? '' : 'none'; $('tbigempty').hidden = bigOk;
-  $('tbigempty').textContent = notAvail(mk, V.grp) ? 'Growth isn\u2019t available for students who are not low-income.' : `None of the picked schools report this from ${syLabel(fromY())} on.`;
+  $('tbigempty').textContent = notAvail(mk, V.grp) ? noGrowth : `None of the picked schools report this from ${syLabel(fromY())} on.`;
   if (bigOk) drawTrend($('tbig'), V, mk, true);
   const rest = PANELS.filter(p => p.k !== mk && trendHas(V, p.k));
   $('tsmall').innerHTML = rest.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${p.idx ? (V.grp === 'all' ? 'Percent of possible accountability points.' : 'Score for low-income students alone.') : GN[V.grp] + '.'}</p><svg id="ts${i}" height="230"></svg></div>`).join('');
@@ -858,7 +889,9 @@ function itemHTML(key, width = 900) {
 const shownKeys = () => (report.order || []).filter(hasData);
 const dateStr = () => new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
 const reportIntro = () => `<header><h1>${esc(report.title || 'Iowa schools report')}</h1><p class="sub">${esc(dateStr())}. Data: Iowa School Performance Profiles, every reporting year ${years[0]}\u2013${years[years.length - 1]} (built ${esc(D.built)}).</p></header>`;
-const reportFoot = () => `<footer class="sub"><p><b>Notes.</b> Low-income means eligible for free or reduced-price lunch. "Not low-income" is worked out from the state's counts (all students minus low-income), for proficiency only. Growth is the median student growth percentile; 50 is typical. Groups under 20 students are left out. ISASP replaced the Iowa Assessments in spring 2019 and Iowa LEAD replaced ISASP in spring 2026, so proficiency is not comparable across those changes; there was no test in spring 2020. Source: <a href="https://www.iaschoolperformance.gov/ECP/Home/Index">iaschoolperformance.gov</a>.</p></footer>`;
+const reportNotes = '“Low-income” refers to students Iowa identifies as individually eligible for free or reduced-price lunch, even at schools that serve free meals to everyone. Proficiency for the remaining students is calculated from Iowa’s published counts. Growth is the median growth percentile, with 50 representing typical progress. Groups with fewer than 20 students are omitted. Iowa changed tests in 2019 and 2026 and didn’t test in spring 2020.';
+const sourceUrl = 'https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload';
+const reportFoot = () => `<footer class="sub"><p><b>Notes.</b> ${reportNotes} <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">Source and data downloads</a></p></footer>`;
 function reportDoc() {
   // The download is always light: keep the first value of each light-dark(a, b).
   let css = $('basecss').textContent.replace(/:root\{color-scheme:light dark;/, ':root{color-scheme:light;'), i;
@@ -1049,8 +1082,11 @@ async function buildPdf(onStep) {
     if (note) write(note, 10, 'normal', INK, 2);
     y += 18;
   }
-  room(70);
-  write('Notes. Low-income means eligible for free or reduced-price lunch. "Not low-income" is worked out from the state\u2019s counts (all students minus low-income), for proficiency only. Growth is the median student growth percentile; 50 is typical. Groups under 20 students are left out. ISASP replaced the Iowa Assessments in spring 2019 and Iowa LEAD replaced ISASP in spring 2026, so proficiency is not comparable across those changes; there was no test in spring 2020. Source: iaschoolperformance.gov.', 8.5, 'normal', MUTE, 0);
+  const notes = 'Notes. ' + reportNotes;
+  room(lines(notes, 8.5, 'normal').length * 8.5 * 1.28 + 18);
+  write(notes, 8.5, 'normal', MUTE, 3);
+  doc.setTextColor(29, 79, 128);
+  doc.textWithLink('Source and data downloads', M, y + 8, {url: sourceUrl});
   const n = doc.getNumberOfPages();
   for (let p = 1; p <= n; p++) { doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...MUTE); doc.text(`${pdfText(report.title || 'Iowa schools report')} \u00b7 page ${p} of ${n}`, PW - M, PH - 22, {align: 'right'}); }
   return doc.output('arraybuffer');

@@ -134,7 +134,7 @@ Iowa Schools by Family Income
 ## Iowa Schools by Family Income — body paragraph
 <!-- id: projects.p.7 -->
 
-Iowa's school ratings mostly measure how many students at a school come from low-income families. This uses the state's own data to compare like with like: low-income students against low-income students at other schools, and the same for everyone else, with growth and trends back to 2018.
+Look up an Iowa public school, see how its students have done in math and reading over time, and compare it with schools serving a similar share of low-income students. Without that context, test scores alone tell you little about school quality.
 
 ## Iowa Schools by Family Income — card tag
 <!-- id: projects.tag.11 -->
