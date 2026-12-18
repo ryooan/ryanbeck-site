@@ -99,6 +99,14 @@ The git history is a decision log — commit messages say why, not just what.
   sign-in, frozen seasons and private backups. Production resources and domain routing are live; Ryan verified production Google login. Read HOSTING.md, docs/cloudflare-costs.md
   and the sibling March Madness docs/OPERATIONS.md for launch requirements.
 
+- Iowa schools by family income (added 2026-12-18): `public/iowa-schools/` (page +
+  `data.json`), pipeline in `tools/iowa-schools/` (README there), raw state spreadsheets in
+  `private-data/iowa-schools/raw/` (committed, not served). `.github/workflows/iowa-schools.yml`
+  checks the state's year list every Monday and, when a new reporting year appears, downloads,
+  rebuilds, tests, commits and deploys; a failed check stops it before any commit. Linked as
+  `/iowa-schools/index.html` because `_redirects` is at Cloudflare's rule cap. The page started
+  as a private artifact; its data notes are in `projects/personal/iowa-school-income-comparison/AGENTS.md`.
+
 - Data publication boundary (2026-09-25): no data archive page. Only CSVs
   linked by actual dashboard pages may be served. Recovered datasets and the
   build manifest belong in `private-data/forecasting/`, never `public/`.

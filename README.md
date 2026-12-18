@@ -35,6 +35,8 @@ public/               everything that gets served
                       per subject at /forecasting/<slug>, each with a shared
                       sidebar, its own context and its charts. Rebuild with
                       tools/forecasting/build_page.py; do not hand-edit
+  iowa-schools/       Iowa schools by family income: index.html + data.json.
+                      data.json is built by tools/iowa-schools/ (weekly Action)
   writing.html        fiction / author page
   blog.html           Substack feed + older archive
   about.html          the book

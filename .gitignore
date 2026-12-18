@@ -13,3 +13,6 @@ deployment.local.json
 # (CDC project workspaces, the expert-elicitation survey). Purged from the
 # history before the repo went public on 2026-10-20.
 private-data/local/
+
+# Rebuilt by tools/iowa-schools/build_data.py on every run; only test_output.py reads it.
+private-data/iowa-schools/school_measures.csv

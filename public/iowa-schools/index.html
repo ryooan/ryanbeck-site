@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iowa schools by family income · Ryan Beck</title>
+<meta name="description" content="Compare Iowa schools' state test results within income groups: low-income students against low-income students at other schools, and the same for students who are not low-income, with trends since 2018.">
+<link rel="canonical" href="https://ryanrobertbeck.com/iowa-schools/index.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryan Beck">
+<meta property="og:title" content="Iowa schools by family income · Ryan Beck">
+<meta property="og:description" content="Compare Iowa schools' state test results within income groups: low-income students against low-income students at other schools, and the same for students who are not low-income, with trends since 2018.">
+<meta property="og:url" content="https://ryanrobertbeck.com/iowa-schools/index.html">
+<meta property="og:image" content="https://ryanrobertbeck.com/assets/cards/iowa-schools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style id="basecss">
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5d5d5d,#b3a8a2);
+--line:light-dark(#e4e4e4,#3a2e29);--soft:light-dark(#f5f5f5,#1d1512);
+--red:light-dark(#e8431a,#ff5a2e);--teal:light-dark(#11707f,#4fc3d1);--dot:light-dark(rgba(17,17,17,.22),rgba(243,236,232,.24));
+--c0:light-dark(#e8431a,#ff6a3d);--c1:light-dark(#1f5fd1,#6f9dff);--c2:light-dark(#0f7d6e,#3fd0b8);--c3:light-dark(#7b3fe4,#b18cff);--c4:light-dark(#b07800,#f2c040);
+--c5:light-dark(#c2185b,#ff6fa8);--c6:light-dark(#2e7d32,#7fd283);--c7:light-dark(#6d4c41,#c9a08f);--c8:light-dark(#0288d1,#5fc8ff);--c9:light-dark(#444444,#cfcfcf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px}
+p{margin:0}a{color:inherit}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px "Instrument Sans",system-ui,sans-serif;fill:var(--mute)}
+svg text.lab{font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.cap{font-size:14px;color:var(--mute);margin-top:6px;max-width:80ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td small{display:block;color:var(--mute);font-size:13px}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.pos{color:var(--teal);font-weight:600}.neg{color:var(--red);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:6px}
+.lg{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;line-height:1.2;font-weight:500;color:var(--ink);background:none;border:1px solid transparent;border-radius:6px;padding:3px 8px 3px 4px;min-height:28px;cursor:pointer}
+button.lg:hover{border-color:var(--line)}
+.lg svg{width:26px;height:12px;flex:none;overflow:visible}
+.lg[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+span.lg{cursor:default}
+.rsec{margin:0 0 30px;break-inside:avoid}
+.rsec h2{font-size:22px}
+.rsec .sub{font-size:13px;line-height:1.4;color:var(--mute);margin:2px 0 6px}
+.rsec .note{font-size:16px;margin:10px 0 0;max-width:75ch;white-space:pre-wrap}
+</style>
+<style>
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--red);color:#fff;padding-bottom:22px}
+.crumb{font-size:14px;margin-bottom:10px;opacity:.92}.crumb a{color:#fff}
+footer.site{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer.site a{color:inherit}
+header .lede{max-width:70ch;margin-top:10px;font-size:17px}
+header .find{margin-top:14px;font-size:18px;font-weight:600;max-width:72ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;align-items:end}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl>span{font-size:13px;opacity:.9}
+.seg{display:flex;flex-wrap:wrap;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:transparent;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
+select,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid #fff;background:#fff;color:#111;padding:0 10px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header button:focus-visible,header select:focus-visible,header input:focus-visible{outline-color:#111}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%}
+#hits{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:320px;overflow:auto}
+#hits li button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:inherit;padding:10px 12px;cursor:pointer;min-height:44px}
+#hits li button:hover,#hits li button:focus{background:var(--soft)}
+#hits small{color:var(--mute)}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.picked>span{font-size:13px;opacity:.9;margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border-radius:999px;padding:4px 4px 4px 10px;font-size:14px;font-weight:500;max-width:100%}
+.chip svg{width:16px;height:16px;flex:none}
+.chip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{font:inherit;border:0;background:none;color:#555;cursor:pointer;width:32px;height:32px;border-radius:50%;flex:none;font-size:18px;line-height:1}
+.chip button:hover{background:#eee}
+.picked .clear{font:inherit;font-size:14px;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:36px}
+.hint{font-size:14px;opacity:.9}
+nav.tabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.tabs div{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;padding:12px 14px;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+section[hidden]{display:none}
+.chartbox{position:relative}
+#v-trends svg g[data-k]:not([data-k=avg]){cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:14px;line-height:1.35;max-width:260px;display:none;z-index:4}
+.head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.head .cap{flex:1 1 300px;margin:0}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
+th button[aria-sort]{color:var(--ink)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--mute)}
+.btn,.pager button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.add{border-color:var(--ink);font-weight:600}
+.btn.add::before{content:"+ ";}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn:disabled,.pager button:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.pickrow .btn{display:inline-flex;align-items:center;gap:8px}
+.pickrow .btn svg{width:14px;height:14px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin:8px 0 4px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:34px;line-height:1}
+.facts span{font-size:13px;color:var(--mute)}
+.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:26px 30px;margin-top:22px}
+.trend .th{display:flex;gap:10px;align-items:start;justify-content:space-between}
+.trend h3{margin-bottom:2px}
+.trend p{font-size:14px;color:var(--mute)}
+.trend .btn{min-height:36px;font-size:14px;padding:0 10px;flex:none}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 40px;margin-top:14px}
+.notes p,.notes li{font-size:15px}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.empty{color:var(--mute);padding:20px 0}
+.scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:20;display:none;max-width:calc(100% - 32px)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.rgrid>div{max-width:980px}
+.rlist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rlist li{border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 4px;background:var(--bg);display:grid;grid-template-columns:44px 120px minmax(0,1fr) auto;gap:6px 12px;align-items:center;position:relative;transition:transform .15s}
+.rlist li.lift{transition:none;z-index:3;box-shadow:0 10px 28px rgba(0,0,0,.25);border-color:var(--ink)}
+.rlist .grip{grid-row:span 2;align-self:stretch;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--mute);font-size:22px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:8px;min-height:44px}
+.rlist .grip:hover{background:var(--soft)}
+.rlist li.lift .grip{cursor:grabbing}
+.rlist .thumb{width:120px;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);pointer-events:none}
+.rlist .tx{display:flex;flex-direction:column;gap:1px}
+.rlist .kind{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.rlist .tx b{font-size:15px;font-weight:600;line-height:1.3}
+.rlist small{color:var(--mute);font-size:13px}
+.rlist textarea{grid-column:2/-1;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:36px;height:36px;padding:6px 10px;resize:vertical;font-size:14px}
+.rlist .acts{display:flex;gap:4px}
+.rlist .acts .btn{min-height:38px;min-width:38px;font-size:14px;padding:0 8px}
+@media(max-width:600px){.rlist li{grid-template-columns:40px 84px minmax(0,1fr)}.rlist .thumb{width:84px}.rlist .grip{grid-row:span 3}.rlist .acts{grid-column:2/-1}.rlist textarea{grid-column:2/-1}}
+.rsh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+#rtitle{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#rprev{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,32px);background:var(--bg)}
+#rprev header{margin-bottom:26px}
+#rprev h1{font-size:36px}
+.fromctl{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.fromctl select,#v-report select,#v-report input{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rsettings{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0 8px}
+.rsettings .ctl>span{color:var(--mute)}
+.rsettings #rtitle{width:min(460px,80vw)}
+.csecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px 30px;margin:14px 0 30px}
+.csec{border:1px solid var(--line);border-radius:12px;padding:14px}
+.csec .sh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.csec .sh h3{font-size:19px}
+.csec .sh .btn{min-height:34px;font-size:14px;padding:0 10px}
+.csec table{font-size:14px;margin-top:8px}
+.csec th,.csec td{text-align:center;padding:4px;vertical-align:middle}
+.csec th:first-child,.csec td:first-child{text-align:left}
+.csec input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--red);cursor:pointer}
+.csec td label{display:inline-flex;padding:8px;cursor:pointer}
+.csec td.na{color:var(--line)}
+.csec .cap{margin-top:4px}
+.rlist li.gone{opacity:.55}
+.rlist li.gone .thumb{opacity:.5}
+#offscreen{position:absolute;left:-12000px;top:0;width:900px;visibility:hidden}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="crumb"><a href="/">Ryan Beck</a> · <a href="/projects.html">Projects</a></p>
+<h1>Iowa schools by family income</h1>
+<p class="lede">Whole-school test scores mostly track how many students come from low-income families. This compares like with like: low-income students at one school against low-income students at others, and the same for students who are not low-income.</p>
+<p class="find" id="find">Loading the state's school data…</p>
+<div class="controls">
+<label class="ctl"><span>Year</span><select id="year"></select></label>
+<div class="ctl"><span>Students</span><div class="seg" id="grp"><button data-v="frl">Low-income</button><button data-v="non">Not low-income</button><button data-v="all">All students</button></div></div>
+<div class="ctl"><span>Measure</span><div class="seg" id="meas"><button data-v="p">Proficient</button><button data-v="g">Growth</button></div></div>
+<div class="ctl"><span>Subject</span><div class="seg" id="subj"><button data-v="ela">Reading</button><button data-v="math">Math</button></div></div>
+<label class="ctl"><span>Level (optional)</span><select id="level"><option value="A">All levels</option><option value="E">Elementary only</option><option value="M">Middle and junior high only</option><option value="H">High school only</option></select></label>
+<div class="ctl search"><span>Add a school (up to 10)</span><input id="q" type="search" placeholder="School, district or town" autocomplete="off" aria-controls="hits"><ul id="hits" hidden></ul></div>
+</div>
+<div class="picked" id="picked"></div>
+</div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div>
+<a href="#scatter">Scatter</a><a href="#trends">Trends</a><a href="#school">School detail</a><a href="#report" id="reptab">Report</a><a href="#about">About</a>
+</div></nav>
+
+<main>
+<section class="band" id="v-scatter"><div class="wrap">
+<h2 id="ctitle">Schools</h2>
+<p class="cap" id="ccap"></p>
+<div class="chartbox"><svg id="scatter" height="520" role="img" aria-label="Scatter chart of schools"></svg><div id="tip"></div></div>
+<div class="legend" id="sckey"></div>
+<div class="key"><span><i style="background:var(--ink)"></i>Straight-line fit across all schools shown, weighted by students tested</span><span>Point at or tap a dot to see the school; click it, or tap it again, to add or remove it.</span></div>
+</div></section>
+
+<section class="band" id="v-trends" hidden><div class="wrap">
+<div class="head"><h2 id="ttitle">Trends</h2><label class="fromctl">Start year <select class="fromsel"></select></label></div>
+<p class="cap">Lines follow the Students, Measure and Subject choices above. Year doesn't apply here; the level filter only changes the Iowa average line. Click or tap a school's line, its name or its chip below to highlight it on every chart; again to clear.</p>
+<div class="legend" id="tkey"></div>
+<div class="trend big" style="margin-top:8px"><svg id="tbig" height="400"></svg><p class="empty" id="tbigempty" hidden></p></div>
+<div class="trends" id="tsmall"></div>
+<p class="cap" style="margin-top:16px">Shaded bars mark changes: ISASP replaced the Iowa Assessments in spring 2019, and Iowa LEAD replaced ISASP in spring 2026. Proficiency isn't comparable across a change, so its lines stop there ("New test"); the overall score's lines stop at its 2024 scoring change ("New scoring"). Growth carries through, since 50 means typical growth under any test. Spring 2020 had no state test. Faint dotted lines join each school's points across a break so you can follow it; they aren't a trend.</p>
+</div></section>
+
+<section class="band" id="v-school" hidden><div class="wrap">
+<div class="pickrow" id="spick"></div>
+<div class="head"><h2 id="sname">Pick a school</h2><label class="fromctl">Start year <select class="fromsel"></select></label></div>
+<p class="cap" id="smeta"></p>
+<div class="facts" id="facts"></div>
+<div class="legend" id="skey"></div>
+<div class="trends" id="strends"></div>
+</div></section>
+
+<section class="band" id="v-report" hidden><div class="wrap">
+<h2>Report</h2>
+<p class="cap">Tick the charts you want. Charts with no data for the current settings aren't offered. Scatter charts use the year and level chosen at the top (<span id="rctx"></span>); trend charts use your picked schools.</p>
+<div class="rsettings">
+<label class="ctl"><span>Report title</span><input id="rtitle" type="text"></label>
+<label class="ctl"><span>Trend charts start in</span><select class="fromsel"></select></label>
+</div>
+<div class="csecs" id="csecs"></div>
+<div class="rgrid">
+<div>
+<div class="rsh"><h3>Order</h3><button class="btn" id="rreset">Reset to default order</button></div>
+<p class="cap">Drag the ⠇ handle, or use the arrows. Default order follows the checklist above.</p>
+<ol class="rlist" id="rlist"></ol>
+<div class="rbar"><button class="btn main" id="rpdf">Download PDF</button><button class="btn" id="rdl">Download HTML</button><button class="btn" id="rcopy">Copy report HTML</button><button class="btn" id="rclear">Untick all</button></div>
+<p class="cap" id="rmsg">PDF: letter-size pages, each chart kept whole on a page. HTML: one file that opens in any browser.</p>
+</div>
+<div><h3 style="margin-bottom:10px">Preview</h3><div id="rprev"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="v-about" hidden><div class="wrap">
+<h2>How this works</h2>
+<div class="notes">
+<div><h3>Where the numbers come from</h3><p>Every figure comes from the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">Iowa School Performance Profiles data download</a>: each school's learning measures and summary file for every reporting year. Low-income means eligible for free or reduced-price lunch (the state's "Low SES" group). <span id="built"></span></p></div>
+<div><h3>Not low-income is worked out, not published</h3><p>The state reports all students and low-income students. Students who are not low-income are the difference: all proficient minus low-income proficient, over all tested minus low-income tested. Growth is a median, which can't be split that way, so not-low-income growth doesn't exist.</p></div>
+<div><h3>The two measures</h3><ul><li><b>Proficient</b>: share of tested students meeting grade-level expectations. Mostly reflects where students started.</li><li><b>Growth</b>: the median student growth percentile. Each student is compared with students statewide who had the same earlier scores, so 50 is typical growth. Closest to what the school itself adds.</li></ul></div>
+<div><h3>Reading the comparison</h3><ul><li>The line on the scatter chart is a straight-line fit of the group's result against the share of low-income students, across all schools shown and weighted by students tested. It gives the expected result for a school's income mix if the relationship were a straight line; it is not the median of schools with that exact share. Pointing at a dot shows that school's distance from the line.</li><li>The ± figure is a rough 95% range from the number of students. Small groups bounce around year to year, so a school far from the line is often just a small school having an unusual year. That is why this page does not rank schools.</li><li>Groups under 20 students are left out, as the state does. That drops many small rural schools from the low-income view. When a school's low-income group is under 20, its not-low-income figure can't be worked out either, so about 50 schools a year (mostly small ones) are missing from that view too.</li><li>Families who choose a school can differ from those who don't, so even within an income group this isn't purely the school's doing.</li></ul></div>
+<div><h3>Test and scoring changes</h3><ul><li>ISASP replaced the Iowa Assessments in spring 2019; Iowa LEAD replaced ISASP in spring 2026. 2026 proficiency is about 20 points lower statewide. "Reading" is the Iowa Assessments reading test in 2018 and the English language arts test after that.</li><li>No state test in spring 2020.</li><li>The overall ESSA score was a 0–100 index before 2024 and is the percent of possible points from 2024, under a new system. Its Iowa average is weighted by enrollment.</li></ul></div>
+</div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">Data: <a href="https://www.iaschoolperformance.gov/ECP/Home/Index">Iowa School Performance Profiles</a>. Checked every week for a newly published school year. Built by <a href="/">Ryan Beck</a> · <a href="/projects.html">more projects</a>.</div></footer>
+<div id="offscreen" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GL = {frl:'Low-income', non:'Not low-income', all:'All students'};
+// Group as a noun phrase: GN for sentence starts, gn mid-sentence.
+const GN = {frl:'Low-income students', non:'Students who are not low-income', all:'All students'};
+const gn = g => g === 'all' ? 'all students' : g === 'frl' ? 'low-income students' : 'students who are not low-income';
+const SL = {ela:'reading', math:'math'};
+const LV = {E:'elementary', M:'middle and junior high', H:'high school', A:'all'};
+const LVS = {E:'elementary schools', M:'middle and junior high schools', H:'high schools', A:'schools at all levels'};
+const MAX = 10, TABS = ['scatter','trends','school','report','about'];
+const GROUPS = [{g:'all', c:'var(--ink)', s:0}, {g:'frl', c:'var(--red)', s:1}, {g:'non', c:'var(--teal)', s:2}];
+const PANELS = [
+  {k: 'p_math', t: 'Math: proficient', p: true}, {k: 'p_ela', t: 'Reading: proficient', p: true},
+  {k: 'g_math', t: 'Math: growth'}, {k: 'g_ela', t: 'Reading: growth'},
+  {k: 'idx', t: 'Overall ESSA score', idx: true},
+];
+let D, S, byYear = {}, bySchool = {}, years = [], col = {}, codeIdx = {};
+let st = {year:null, grp:'frl', meas:'p', subj:'math', level:'A', picks:[], focus:null, sort:'r', dir:-1, page:0, hl:null};
+let tmpHl = null, DL = null;
+let report = {title: 'Iowa schools by family income', order: null, notes: {}};
+// isic3 since the level filter became optional; isic2 picks carry over without its level.
+try { const s3 = localStorage.getItem('isic3'); if (s3) Object.assign(st, JSON.parse(s3)); else { const s2 = JSON.parse(localStorage.getItem('isic2') || '{}'); delete s2.level; Object.assign(st, s2); } } catch (e) {}
+// isic-report2: the report is a list of chart keys drawn from the current settings.
+try { Object.assign(report, JSON.parse(localStorage.getItem('isic-report2') || '{}')); } catch (e) {}
+// Ranked tables were removed on 2026-12-18: drop them from saved reports.
+if (report.order) report.order = report.order.filter(k => !k.startsWith('rk|'));
+const save = () => { try { localStorage.setItem('isic3', JSON.stringify({grp:st.grp, meas:st.meas, subj:st.subj, level:st.level, year:st.year, from:st.from, picks:st.picks.map(p => ({code:S[p.si][0], c:p.c})), focus:st.focus != null ? S[st.focus][0] : null})); } catch (e) {} };
+const saveReport = () => { try { localStorage.setItem('isic-report2', JSON.stringify(report)); } catch (e) {} };
+
+/* ---------- helpers ---------- */
+function lvl(t) {
+  if (!t) return null;
+  if (/Elem/i.test(t)) return 'E';
+  if (/Middle|Junior/i.test(t)) return 'M';
+  if (/High/i.test(t)) return 'H';
+  return null;
+}
+function testYear(ry) { const dy = D.years[ry]?.data_years || []; const m = String(dy[dy.length - 1] || '').match(/(\d{4})$/); return m ? +m[1] : ry; }
+const yearLabel = ry => `${testYear(ry) - 1}–${String(testYear(ry)).slice(2)} school year`;
+function val(r, mk, g) { const i = col[mk + '_' + g]; return i == null ? [null, null] : [r[i], r[i + 1]]; }
+const schoolLevel = si => { const h = bySchool[si]; return h ? lvl(h[h.length - 1][col.type]) : null; };
+const tab = () => { const h = location.hash.slice(1); return TABS.includes(h) ? h : 'scatter'; };
+const unitOf = V => V.meas === 'p' ? '%' : '';
+const fromY = () => st.from ?? testYear(years[0]);
+const syLabel = y => `${y - 1}\u2013${String(y).slice(2)}`;
+const fmt = (V, v) => v == null ? '–' : Math.round(v) + unitOf(V);
+const labelOf = V => `${GN[V.grp]}: ${SL[V.subj]} ${V.meas === 'p' ? 'proficiency' : 'growth'}`;
+function q(arr, p) { const s = arr.slice().sort((a, b) => a - b); const i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2200); }
+// A view: the settings a chart is drawn from. Picks as {si, c}.
+const viewNow = () => ({year: st.year, grp: st.grp, meas: st.meas, subj: st.subj, level: st.level, picks: st.picks.map(p => ({...p}))});
+
+// Ten marker shapes so lines stay distinguishable without color.
+function shape(k, x, y, c, r = 4.5) {
+  x = +x.toFixed(1); y = +y.toFixed(1);
+  const st2 = `stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"`;
+  switch (k % 10) {
+    case 0: return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+    case 1: return `<rect x="${x - r + .5}" y="${y - r + .5}" width="${2 * r - 1}" height="${2 * r - 1}" fill="${c}"/>`;
+    case 2: return `<path d="M${x},${y - r - 1}L${x + r + .8},${y + r - .3}L${x - r - .8},${y + r - .3}Z" fill="${c}"/>`;
+    case 3: return `<path d="M${x},${y - r - 1.2}L${x + r + 1},${y}L${x},${y + r + 1.2}L${x - r - 1},${y}Z" fill="${c}"/>`;
+    case 4: return `<path d="M${x},${y + r + 1}L${x + r + .8},${y - r + .3}L${x - r - .8},${y - r + .3}Z" fill="${c}"/>`;
+    case 5: return `<circle cx="${x}" cy="${y}" r="${r - .3}" fill="var(--bg)" stroke="${c}" stroke-width="2.4"/>`;
+    case 6: { const p = [0,1,2,3,4,5].map(i => { const a = Math.PI / 3 * i; return (x + (r + .6) * Math.cos(a)).toFixed(1) + ',' + (y + (r + .6) * Math.sin(a)).toFixed(1); }).join(' '); return `<polygon points="${p}" fill="${c}"/>`; }
+    case 7: return `<path d="M${x - r - .5},${y}H${x + r + .5}M${x},${y - r - .5}V${y + r + .5}" ${st2} stroke-width="3"/>`.replace('stroke-width="2.4" ', '');
+    case 8: return `<rect x="${x - r + 1}" y="${y - r + 1}" width="${2 * r - 2}" height="${2 * r - 2}" fill="var(--bg)" stroke="${c}" stroke-width="2.4"/>`;
+    default: return `<path d="M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}" ${st2}/>`;
+  }
+}
+// Scatter markers: colored outline, white fill, no halo, so overlapping markers stay visible.
+// Shapes 5 and 8 are already hollow, so in outline form they carry a centre dot to stay distinct.
+function marker(k, x, y, c, r = 7) {
+  const s = shape(k, x, y, c, r).replace(/fill="var\(--bg\)" stroke="[^"]*" stroke-width="[\d.]+"/g, 'FILLED').replace(/fill="(?!none)[^"]*"/g, `fill="var(--bg)" fill-opacity=".9" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"`).replace(/FILLED/g, `fill="var(--bg)" fill-opacity=".9" stroke="${c}" stroke-width="2.4"`);
+  return (k % 10 === 5 || k % 10 === 8) ? s + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${c}"/>` : s;
+}
+const swatch = (c, s, dash) => `<svg viewBox="0 0 40 18" aria-hidden="true"><line x1="2" y1="9" x2="38" y2="9" stroke="${c}" stroke-width="3" ${dash ? 'stroke-dasharray="5 4"' : ''}/>${s == null ? '' : shape(s, 20, 9, c, 5)}</svg>`;
+const dotSw = (c, s) => `<svg viewBox="0 0 16 16" aria-hidden="true">${shape(s, 8, 8, c, 5.5)}</svg>`;
+
+/* ---------- data ---------- */
+async function load() {
+  const res = await fetch('data.json');
+  const reader = res.body.getReader(); let got = 0; const parts = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $('find').textContent = 'Loading the state’s school data… ' + (got / 1e6).toFixed(1) + ' MB'; }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  D = JSON.parse(new TextDecoder().decode(buf));
+  S = D.schools;
+  S.forEach((s, i) => codeIdx[s[0]] = i);
+  D.row_cols.forEach((c, i) => col[c] = i);
+  for (const r of D.rows) { (byYear[r[col.ry]] ||= []).push(r); (bySchool[r[0]] ||= []).push(r); }
+  for (const k in bySchool) bySchool[k].sort((a, b) => a[col.ry] - b[col.ry]);
+  years = Object.keys(byYear).map(Number).sort((a, b) => a - b);
+  $('year').innerHTML = years.slice().reverse().map(y => `<option value="${y}">${yearLabel(y)}</option>`).join('');
+  if (!years.includes(+st.year)) st.year = years[years.length - 1];
+  $('year').value = st.year;
+  const saved = st.picks || [];
+  st.picks = [];
+  const fromCodes = saved.length ? saved : (st.codes || []).map(code => ({code}));
+  for (const p of fromCodes) { const si = codeIdx[p.code]; if (si != null && bySchool[si] && st.picks.length < MAX) st.picks.push({si, c: p.c != null && !st.picks.some(x => x.c === p.c) ? p.c : freeColor()}); }
+  st.focus = st.focus != null && codeIdx[st.focus] != null ? codeIdx[st.focus] : (st.picks[0]?.si ?? null);
+  $('built').textContent = 'Built ' + D.built + '; the site checks weekly for a newly published year.';
+  $('rtitle').value = report.title;
+  bind(); renderAll();
+  // In a Claude artifact, downloads go through the host; on the website they are ordinary
+  // browser downloads.
+  if (window.claude?.use) window.claude.use('downloads').then(d => { DL = d; renderReportBar(); }).catch(() => {});
+  else DL = {save: async ({filename, data}) => {
+    const url = URL.createObjectURL(new Blob([data], {type: /\.pdf$/i.test(filename) ? 'application/pdf' : 'text/html'}));
+    const a = Object.assign(document.createElement('a'), {href: url, download: filename});
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }};
+}
+
+function freeColor() { for (let c = 0; c < MAX; c++) if (!st.picks.some(p => p.c === c)) return c; return 0; }
+function toggle(si) {
+  const i = st.picks.findIndex(p => p.si === si);
+  if (i >= 0) { st.picks.splice(i, 1); if (st.focus === si) st.focus = st.picks[0]?.si ?? null; if (st.hl === si) st.hl = null; }
+  else if (st.picks.length >= MAX) { toast('Ten schools is the limit. Remove one first.'); return; }
+  else { st.picks.push({si, c: freeColor()}); st.focus = si; }
+  renderAll();
+}
+
+function dataFor(V) {
+  const mk = V.meas + '_' + V.subj, g = V.meas === 'g' && V.grp === 'non' ? null : V.grp;
+  const out = [];
+  if (g) for (const r of byYear[V.year] || []) {
+    if (V.level !== 'A' && lvl(r[col.type]) !== V.level) continue;
+    const [v, n] = val(r, mk, g), x = r[col.pct_frl];
+    if (v == null || n == null || x == null) continue;
+    out.push({s: S[r[0]], si: r[0], x, v, n});
+  }
+  let sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (const d of out) { const w = d.n; sw += w; sx += w * d.x; sy += w * d.v; sxx += w * d.x * d.x; sxy += w * d.x * d.v; }
+  const den = sw * sxx - sx * sx, b = den ? (sw * sxy - sx * sy) / den : 0, a = sw ? (sy - b * sx) / sw : 0;
+  for (const d of out) {
+    d.fit = a + b * d.x; d.res = d.v - d.fit;
+    d.moe = V.meas === 'p' ? 196 * Math.sqrt(Math.max(d.v / 100 * (1 - d.v / 100), 0.0025) / d.n) : 70 / Math.sqrt(d.n);
+  }
+  out.a = a; out.b = b; out.avg = sw ? sy / sw : null;
+  return out;
+}
+
+const avgCache = {};
+function stateAvg(ry, L, mk, g) {
+  const k = [ry, L, mk, g].join('|'); if (k in avgCache) return avgCache[k];
+  let s = 0, w = 0;
+  for (const r of byYear[ry] || []) {
+    if (L && lvl(r[col.type]) !== L) continue;
+    // The overall score has no student count: weight it by enrollment (low-income enrollment for
+    // the low-income score) so every Iowa average is per student.
+    const [v, n] = mk === 'idx' ? [r[col[g === 'frl' ? 'index_frl' : 'index']], g === 'frl' ? (r[col.enroll] ?? 0) * (r[col.pct_frl] ?? 0) / 100 : r[col.enroll]] : val(r, mk, g);
+    if (v == null || !n) continue; s += v * n; w += n;
+  }
+  return avgCache[k] = w ? s / w : null;
+}
+
+/* ---------- charts ---------- */
+function drawScatter(svg, V, data) {
+  const H = +svg.getAttribute('height'), W = svg.clientWidth || 600, m = {l: 44, r: 12, t: 12, b: 42};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const ymax = V.meas === 'p' ? 100 : Math.max(80, ...data.map(d => d.v)), ymin = V.meas === 'p' ? 0 : Math.min(20, ...data.map(d => d.v));
+  const X = x => m.l + x / 100 * iw, Y = v => m.t + ih - (v - ymin) / (ymax - ymin) * ih;
+  const nmax = Math.max(1, ...data.map(d => d.n));
+  let h = '';
+  const yt = V.meas === 'p' ? [0, 25, 50, 75, 100] : [20, 35, 50, 65, 80].filter(t => t >= ymin && t <= ymax);
+  for (const t of yt) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${t}${unitOf(V)}</text>`;
+  for (const t of [0, 25, 50, 75, 100]) h += `<text x="${X(t)}" y="${H - 22}" text-anchor="middle">${t}%</text>`;
+  h += `<text x="${m.l + iw / 2}" y="${H - 2}" text-anchor="middle">Share of the school's students who are low-income</text>`;
+  if (V.meas === 'g') h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+  h += data.map(d => `<circle cx="${X(d.x).toFixed(1)}" cy="${Y(d.v).toFixed(1)}" r="${(2 + 6 * Math.sqrt(d.n / nmax)).toFixed(1)}" fill="var(--dot)"/>`).join('');
+  if (data.length > 2) { const x0 = Math.min(...data.map(d => d.x)), x1 = Math.max(...data.map(d => d.x)); h += `<line x1="${X(x0)}" y1="${Y(data.a + data.b * x0)}" x2="${X(x1)}" y2="${Y(data.a + data.b * x1)}" stroke="var(--ink)" stroke-width="2.5"/>`; }
+  // Picked schools, named beside their markers. Each label is a box outlined in the school's
+  // color, put at the free spot nearest its marker (no overlap with another marker or label,
+  // inside the chart), with a leader line when it isn't right next to the marker. Narrow charts
+  // use shorter names and smaller text.
+  const compact = W < 600, fs = compact ? 12 : 13, th = compact ? 18 : 20;
+  const marks = V.picks.map((p, n) => ({p, n, d: data.find(d => d.si === p.si)})).filter(k => k.d);
+  const ctx = drawScatter.ctx || (drawScatter.ctx = document.createElement('canvas').getContext('2d'));
+  ctx.font = `600 ${fs}px "Instrument Sans", system-ui, sans-serif`;
+  const B = m.t + ih, boxes = marks.map(k => ({x: X(k.d.x) - 10, y: Y(k.d.v) - 10, w: 20, h: 20}));
+  const hit = (a, b) => a.x < b.x + b.w + 2 && b.x < a.x + a.w + 2 && a.y < b.y + b.h + 2 && b.y < a.y + a.h + 2;
+  const fits = b => b.x >= 2 && b.x + b.w <= W - 2 && b.y >= 0 && b.y + b.h <= B + 6 && !boxes.some(o => hit(o, b));
+  // A leader line from (px,py) to (ex,ey) crossing a label already placed, or another marker.
+  const nMarks = boxes.length;
+  const crosses = (px, py, ex, ey) => { for (let s = 1; s < 12; s++) { const x = px + (ex - px) * s / 12, y = py + (ey - py) * s / 12; for (let i = 0; i < boxes.length; i++) { const o = boxes[i]; if (x > o.x + 1 && x < o.x + o.w - 1 && y > o.y + 1 && y < o.y + o.h - 1 && !(i < nMarks && Math.abs(o.x + 10 - px) < 1 && Math.abs(o.y + 10 - py) < 1)) return true; } } return false; };
+  let leads = '', dots = '', labs = '';
+  // Most crowded markers first, so they get the closest spots.
+  const crowd = k => marks.filter(o => Math.hypot(X(o.d.x) - X(k.d.x), Y(o.d.v) - Y(k.d.v)) < 90).length;
+  for (const k of marks.slice().sort((a, b) => crowd(b) - crowd(a) || Y(a.d.v) - Y(b.d.v))) {
+    const c = `var(--c${k.p.c})`, px = X(k.d.x), py = Y(k.d.v);
+    dots += marker(k.p.c, px, py, c, 7);
+    const text = compact ? shortName(S[k.p.si][1]) : S[k.p.si][1];
+    const tw = Math.ceil(ctx.measureText(text).width) + 10;
+    let best = null, bestCost = Infinity;
+    for (let dy = -200; dy <= 200; dy += 4) for (const dx of [12, 20, 32, 48, 70, 100]) for (const side of [1, -1]) {
+      const b = {x: side > 0 ? px + dx : px - dx - tw, y: py - th / 2 + dy, w: tw, h: th};
+      const ex = Math.max(b.x, Math.min(px, b.x + b.w)), ey = Math.max(b.y, Math.min(py, b.y + b.h));
+      let cost = Math.hypot(ex - px, (ey - py) * 1.3) + (side < 0 ? 2 : 0);
+      if (cost >= bestCost || !fits(b)) continue;
+      if (Math.hypot(ex - px, ey - py) > 14 && crosses(px, py, ex, ey)) cost += 400;
+      if (cost < bestCost) { best = b; bestCost = cost; }
+    }
+    // Above or below the marker, shifted sideways as needed to stay inside the chart.
+    for (let dy = -200; dy <= 200; dy += 4) {
+      if (dy > -th - 9 && dy < 9) continue;
+      for (const bx of [px - tw / 2, px - 14, px + 14 - tw]) {
+        const b = {x: Math.max(2, Math.min(bx, W - 2 - tw)), y: py + dy, w: tw, h: th};
+        const ex = Math.max(b.x, Math.min(px, b.x + b.w)), ey = Math.max(b.y, Math.min(py, b.y + b.h));
+        let cost = Math.hypot(ex - px, (ey - py) * 1.3) + 3;
+        if (cost >= bestCost || !fits(b)) continue;
+        if (Math.hypot(ex - px, ey - py) > 14 && crosses(px, py, ex, ey)) cost += 400;
+        if (cost < bestCost) { best = b; bestCost = cost; }
+      }
+    }
+    const pos = best || {x: Math.max(2, Math.min(px + 12, W - 2 - tw)), y: py - th / 2, w: tw, h: th};
+    boxes.push(pos);
+    const ex = Math.max(pos.x, Math.min(px, pos.x + pos.w)), ey = Math.max(pos.y, Math.min(py, pos.y + pos.h));
+    if (Math.hypot(ex - px, ey - py) > 14) leads += `<line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="${c}" stroke-width="1.5"/>`;
+    labs += `<rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="4" fill="var(--bg)" fill-opacity=".92" stroke="${c}" stroke-width="1.2"/><text x="${pos.x + pos.w / 2}" y="${pos.y + th / 2 + fs * 0.36}" text-anchor="middle" style="fill:${c};font-weight:600;font-size:${fs}px">${esc(text)}</text>`;
+  }
+  h += leads + dots + labs;
+  svg.innerHTML = h;
+  return {X, Y, compact, marks: marks.sort((a, b) => a.n - b.n)};
+}
+
+// series: [{key, c, shape, name, pts:[[year, value, note]], thin, dash}]
+function lineChart(svg, series, o) {
+  const H = +svg.getAttribute('height'), W = svg.clientWidth || 360;
+  // On the trends tab, wide invisible strokes make a line easy to click or tap.
+  const live = !!svg.closest?.('#v-trends');
+  const labels = o.endLabels && W >= 560;
+  const brk = o.breaks.filter(b => b.x > Math.max(fromY(), Math.min(...years.map(testYear))) && b.x < Math.max(...years.map(testYear)));
+  const m = {l: 38, r: labels ? 204 : 14, t: brk.length ? 30 : 14, b: 30};
+  const ty = years.map(testYear).filter(y => y >= fromY()), x0 = Math.min(...ty), x1 = Math.max(...ty);
+  const X = y => m.l + (x1 === x0 ? 0.5 : (y - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const vals = series.flatMap(s => s.pts.map(q => q[1]).filter(v => v != null));
+  let lo = o.lo, hi = o.hi;
+  if (vals.length) { lo = Math.min(lo, ...vals); hi = Math.max(hi, ...vals); }
+  if (o.tight && vals.length) { lo = Math.max(0, Math.floor(Math.min(...vals) / 10) * 10 - 10); hi = Math.min(100, Math.ceil(Math.max(...vals) / 10) * 10 + 10); }
+  const Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo || 1));
+  let h = '';
+  const step = (hi - lo) > 50 ? 25 : 10;
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`;
+  // Each break bar is named above the plot ("New test", "New scoring"), kept inside the chart.
+  for (const b of brk) { const bx = X(b.x), tx = Math.min(Math.max(bx, m.l + 24), W - m.r - 24); h += `<rect x="${bx - 3}" y="${m.t}" width="6" height="${H - m.t - m.b}" fill="var(--soft)" stroke="var(--line)"/><text x="${tx}" y="${m.t - 8}" text-anchor="middle" font-size="11" font-weight="600">${b.t}</text>`; }
+  const every = (W < 420 && ty.length > 6) ? 2 : 1;
+  ty.forEach((y, i) => { if (i % every === 0 || i === ty.length - 1) h += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">'${String(y).slice(2)}</text>`; });
+  let any = false; const ends = [];
+  for (const s of series) {
+    const pts = s.pts.filter(q => q[1] != null && q[0] >= fromY()).sort((a, b) => a[0] - b[0]);
+    if (!pts.length) continue;
+    if (!s.thin) any = true;
+    let d = '';
+    // A line stops at a missing year (2020) and at a test or scoring change, so a jump caused by
+    // a new test isn't drawn as a trend.
+    const isGap = i => i > 0 && (pts[i][0] - pts[i - 1][0] > 1 || o.breaks.some(b => pts[i - 1][0] < b.x && pts[i][0] > b.x));
+    pts.forEach((q, i) => { const gap = isGap(i); d += (i === 0 || gap ? 'M' : 'L') + X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); });
+    let g = `<g data-k="${esc(s.key)}">`;
+    // Faint dotted bridges across each break (a test or scoring change, or 2020), so a school's
+    // line can be followed from one side to the other without reading it as a trend.
+    { let bd = ''; pts.forEach((q, i) => { if (isGap(i)) bd += `M${X(pts[i - 1][0]).toFixed(1)},${Y(pts[i - 1][1]).toFixed(1)}L${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`; }); if (bd) g += `<path d="${bd}" fill="none" stroke="${s.c}" stroke-width="${s.thin ? 1.2 : 1.6}" stroke-dasharray="1.5 4" stroke-linecap="round" opacity="${s.thin ? .45 : .55}"/>`; }
+    // A thin (average) line has no markers, so a year standing alone between breaks would be
+    // invisible: give it a short level tick.
+    let tk = '';
+    if (s.thin) pts.forEach((q, i) => { if ((i === 0 || isGap(i)) && (i === pts.length - 1 || isGap(i + 1))) { const px = X(q[0]), py = Y(q[1]).toFixed(1); tk += `M${(px - 10).toFixed(1)},${py}L${(px + 10).toFixed(1)},${py}`; } });
+    if (tk) g += `<path d="${tk}" stroke="${s.c}" stroke-width="2.6" stroke-linecap="round" ${s.thin && !s.dash ? 'opacity=".6"' : ''}/>`;
+    g += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.thin ? (s.dash ? 2 : 1.4) : 3}" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="6 5"' : ''} ${s.thin && !s.dash ? 'opacity=".5"' : ''}/>`;
+    if (live && !s.thin) { let hd = d; pts.forEach((q, i) => { if (isGap(i)) hd += `M${X(pts[i - 1][0]).toFixed(1)},${Y(pts[i - 1][1]).toFixed(1)}L${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`; }); g += `<path class="hit" d="${hd}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:stroke"/>`; }
+    if (!s.thin) g += pts.map(q => shape(s.shape, X(q[0]), Y(q[1]), s.c) + `<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="9" fill="transparent"><title>${esc(s.name || '')}, ${q[0] - 1}–${String(q[0]).slice(2)}: ${Math.round(q[1])}${o.pct ? '%' : ''}${q[2] != null ? ' · ' + esc(q[2]) : ''}</title></circle>`).join('');
+    g += '</g>';
+    h += g;
+    if (labels && s.name) { const last = pts[pts.length - 1]; ends.push({s, y: Y(last[1]), x: X(last[0])}); }
+  }
+  if (labels) {
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 17) ends[i].y = ends[i - 1].y + 17;
+    const over = ends.length ? ends[ends.length - 1].y - (H - m.b) : 0;
+    if (over > 0) for (const e of ends) e.y -= over;
+    const lx = W - m.r + 28; // clear of the last point, which may stand alone after a test change
+    for (const e of ends) {
+      const nm = e.s.name.length > 24 ? e.s.name.slice(0, 23) + '…' : e.s.name;
+      h += `<g data-k="${esc(e.s.key)}">${live ? `<rect x="${lx - 2}" y="${e.y - 9}" width="${W - lx}" height="18" fill="transparent"/>` : ''}${e.s.shape != null ? shape(e.s.shape, lx + 5, e.y, e.s.c, 4.5) : ''}<text class="lab" x="${lx + 15}" y="${e.y + 4.5}" style="fill:${e.s.c}">${esc(nm)}</text></g>`;
+    }
+  }
+  if (!any) h += `<text x="${(m.l + W - m.r) / 2}" y="${H / 2}" text-anchor="middle">${esc(o.empty || 'No reported results')}</text>`;
+  svg.innerHTML = h;
+}
+
+const panelOpts = p => ({lo: p.p || p.idx ? 0 : 20, hi: p.p || p.idx ? 100 : 80, pct: !!p.p, tight: !!p.idx, breaks: p.idx ? [{x: 2023.5, t: 'New scoring'}] : p.p ? [{x: 2018.5, t: 'New test'}, {x: 2025.5, t: 'New test'}] : []});
+// Growth gets no breaks: it ranks each student against students statewide with the same earlier
+// scores every year, so 50 means typical growth whichever test was given.
+const notAvail = (k, g) => g === 'non' && (k[0] === 'g' || k === 'idx');
+function pickSeries(V, mk) {
+  const g = V.grp;
+  return V.picks.map(p => ({key: String(p.si), c: `var(--c${p.c})`, shape: p.c, name: S[p.si][1], pts: bySchool[p.si].map(r => {
+    if (mk === 'idx') return [testYear(r[col.ry]), r[col[g === 'frl' ? 'index_frl' : 'index']], r[col.rating]];
+    const [v, n] = val(r, mk, g); return [testYear(r[col.ry]), v, n != null ? n + ' students' : null];
+  })}));
+}
+const avgSeries = (V, mk) => [{key: 'avg', c: 'var(--mute)', thin: true, dash: true, name: 'Iowa average', pts: years.map(ry => [testYear(ry), stateAvg(ry, V.level === 'A' ? null : V.level, mk, V.grp)])}];
+function drawTrend(svg, V, mk, endLabels) {
+  const p = PANELS.find(p => p.k === mk);
+  if (notAvail(mk, V.grp)) return lineChart(svg, [], {...panelOpts(p), empty: 'Not available for students who are not low-income'});
+  lineChart(svg, [...pickSeries(V, mk), ...avgSeries(V, mk)], {...panelOpts(p), endLabels}); // average drawn last, on top
+}
+function schoolSeries(si, mk) {
+  const hist = bySchool[si], L = schoolLevel(si), out = [];
+  for (const G of GROUPS) {
+    if (notAvail(mk, G.g)) continue;
+    out.push({key: 'avg-' + G.g, c: G.c, thin: true, pts: years.map(ry => [testYear(ry), stateAvg(ry, L, mk, G.g)])});
+    out.push({key: G.g, c: G.c, shape: G.s, name: GL[G.g], pts: hist.map(r => {
+      if (mk === 'idx') return [testYear(r[col.ry]), r[col[G.g === 'frl' ? 'index_frl' : 'index']], r[col.rating]];
+      const [v, n] = val(r, mk, G.g); return [testYear(r[col.ry]), v, n != null ? n + ' students' : null];
+    })});
+  }
+  return out;
+}
+const drawSchool = (svg, si, mk, endLabels) => lineChart(svg, schoolSeries(si, mk), {...panelOpts(PANELS.find(p => p.k === mk)), endLabels});
+
+function pickLegend(V, buttons) {
+  const tag = buttons ? 'button' : 'span';
+  return V.picks.map(p => `<${tag} class="lg" data-k="${p.si}"${buttons ? ` aria-pressed="${st.hl === p.si}"` : ''}>${swatch(`var(--c${p.c})`, p.c)}${esc(S[p.si][1])}</${tag}>`).join('')
+    + `<span class="lg">${swatch('var(--mute)', null, true)}Iowa average, ${V.level === 'A' ? 'all levels' : LVS[V.level]}</span>`;
+}
+const schoolLegend = () => GROUPS.map(G => `<span class="lg">${swatch(G.c, G.s)}${GL[G.g]}</span>`).join('') + `<span class="lg">${swatch('var(--mute)', null)}Thin lines: Iowa average for the same group and level</span>`;
+
+/* ---------- tabs ---------- */
+function renderAll() {
+  for (const [id, k] of [['grp','grp'],['meas','meas'],['subj','subj']]) for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === st[k]);
+  $('level').value = st.level;
+  renderPicked();
+  const V = viewNow(), data = dataFor(V);
+  renderFinding(V, data);
+  const t = tab();
+  for (const id of TABS) $('v-' + id).hidden = id !== t;
+  for (const a of document.querySelectorAll('nav.tabs a')) { if (a.hash.slice(1) === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  renderFromSel();
+  const nrep = (report.order || []).filter(hasData).length;
+  $('reptab').textContent = nrep ? `Report (${nrep})` : 'Report';
+  if (t === 'scatter') renderScatter(V, data);
+  if (t === 'trends') renderTrends(V);
+  if (t === 'school') renderSchool();
+  if (t === 'report') renderReport();
+  save();
+}
+
+function renderPicked() {
+  $('picked').innerHTML = st.picks.length
+    ? '<span>Picked</span>' + st.picks.map(p => `<span class="chip">${dotSw(`var(--c${p.c})`, p.c)}<b>${esc(S[p.si][1])}</b><button data-rm="${p.si}" aria-label="Remove ${esc(S[p.si][1])}">×</button></span>`).join('') + '<button class="clear" id="clear">Clear all</button>'
+    : '<span class="hint">No schools picked yet. Search above, or click dots on the scatter chart.</span>';
+}
+
+function renderFinding(V, data) {
+  const what = `${V.grp === 'non' ? 'not-low-income students’' : gn(V.grp) + '’'} ${SL[V.subj]} ${V.meas === 'p' ? 'proficiency' : 'growth'}`;
+  if (V.meas === 'g' && V.grp === 'non') { $('find').textContent = 'Growth is a median, and the state reports it only for all students and low-income students, so it can’t be worked out for students who are not low-income. Pick Proficient, or another group.'; return; }
+  if (data.length <= 4) { $('find').textContent = 'Too few schools report this group for this year and level.'; return; }
+  const mid = data.filter(d => d.x >= 30 && d.x <= 50).map(d => d.v);
+  const set = mid.length >= 8 ? mid : data.map(d => d.v);
+  const lo = q(set, .1), hi = q(set, .9);
+  $('find').textContent = mid.length >= 8
+    ? `Among ${V.level === 'A' ? '' : LV[V.level] + ' '}schools where 30–50% of students are low-income, ${what} runs from ${fmt(V, lo)} at the 10th-percentile school to ${fmt(V, hi)} at the 90th. Same income mix, very different results.`
+    : `For ${what}, the 10th-percentile school is at ${fmt(V, lo)} and the 90th at ${fmt(V, hi)}.`;
+}
+
+function scatterCap(V, data) {
+  if (V.meas === 'g' && V.grp === 'non') return '';
+  const missing = V.picks.filter(p => !data.some(d => d.si === p.si)).length;
+  return `${yearLabel(V.year)}, ${LVS[V.level]}. ${data.length} schools with at least 20 students in the group; dot size is students tested. Weighted average ${fmt(V, data.avg)}.` + (V.meas === 'g' ? ' Growth of 50 is typical for Iowa.' : '') + (missing ? ` ${missing} picked school${missing > 1 ? 's are' : ' is'} not shown: ${V.level === 'A' ? 'too few students in this group' : 'another level, or too few students in this group'}.` : '');
+}
+// Shorter school names for narrow charts: "Roosevelt Senior High School" -> "Roosevelt Sr. High".
+const shortName = s => s.replace(/\s+School$/i, '').replace(/\bSenior High\b/i, 'Sr. High').replace(/\bJunior High\b/i, 'Jr. High').replace(/\bElementary\b/i, 'Elem.').replace(/\bIntermediate\b/i, 'Int.').replace(/\bCommunity\b/i, 'Comm.').replace(/\bMiddle\b/i, 'Middle');
+const scatterKey = () => '';
+function renderScatter(V, data) {
+  $('ctitle').textContent = V.meas === 'g' && V.grp === 'non' ? 'No growth figure for this group' : labelOf(V);
+  $('ccap').textContent = scatterCap(V, data);
+  const svg = $('scatter'), xy = drawScatter(svg, V, data);
+  svg._d = data; svg._X = xy.X; svg._Y = xy.Y; svg._sel = svg._hover = null; $('tip').style.display = 'none';
+  $('sckey').innerHTML = scatterKey(xy);
+}
+
+function applyHl() {
+  const k = tmpHl ?? st.hl;
+  for (const g of $('v-trends').querySelectorAll('g[data-k]')) g.style.opacity = k == null || g.dataset.k === 'avg' || g.dataset.k === String(k) ? '' : '.13';
+  for (const b of $('tkey').querySelectorAll('button.lg')) b.setAttribute('aria-pressed', String(+b.dataset.k === st.hl));
+}
+function renderTrends(V) {
+  $('ttitle').textContent = labelOf(V);
+  const mk = V.meas + '_' + V.subj;
+  if (!V.picks.length) { $('tbig').innerHTML = ''; $('tbig').hidden = false; $('tbigempty').hidden = true; $('tkey').innerHTML = '<span class="cap">Pick schools with the search above, or by clicking dots on the scatter chart.</span>'; $('tsmall').innerHTML = ''; return; }
+  $('tkey').innerHTML = pickLegend(V, true);
+  const bigOk = trendHas(V, mk);
+  $('tbig').hidden = !bigOk; $('tbigempty').hidden = bigOk;
+  $('tbigempty').textContent = notAvail(mk, V.grp) ? 'Growth isn\u2019t available for students who are not low-income.' : `None of the picked schools report this from ${syLabel(fromY())} on.`;
+  if (bigOk) drawTrend($('tbig'), V, mk, true);
+  const rest = PANELS.filter(p => p.k !== mk && trendHas(V, p.k));
+  $('tsmall').innerHTML = rest.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${p.idx ? (V.grp === 'all' ? 'Percent of possible accountability points.' : 'Score for low-income students alone.') : GN[V.grp] + '.'}</p><svg id="ts${i}" height="230"></svg></div>`).join('');
+  rest.forEach((p, i) => drawTrend($('ts' + i), V, p.k, false));
+  applyHl();
+}
+
+function renderSchool() {
+  $('spick').innerHTML = st.picks.map(p => `<button class="btn" data-f="${p.si}" aria-pressed="${p.si === st.focus}">${dotSw(`var(--c${p.c})`, p.c)}${esc(S[p.si][1])}</button>`).join('');
+  const si = st.focus;
+  if (si == null || !bySchool[si]) { $('sname').textContent = 'Pick a school'; $('smeta').textContent = 'Add schools with the search above.'; $('facts').innerHTML = ''; $('strends').innerHTML = ''; $('skey').innerHTML = ''; return; }
+  const s = S[si], hist = bySchool[si], last = hist[hist.length - 1];
+  $('sname').textContent = s[1];
+  $('smeta').textContent = [s[2], s[5], s[3], s[4]].filter(Boolean).join(' · ');
+  const ly = testYear(last[col.ry]);
+  const fact = (v, l) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+  $('facts').innerHTML = fact(last[col.pct_frl] != null ? Math.round(last[col.pct_frl]) + '%' : '–', `students low-income (${ly - 1}–${String(ly).slice(2)})`)
+    + fact(last[col.enroll] ?? '–', 'students enrolled')
+    + fact(last[col.rating] || '–', 'state rating, ' + ly)
+    + fact(last[col.index] != null ? Math.round(last[col.index]) : '–', 'overall score, % of points earned');
+  $('skey').innerHTML = schoolLegend();
+  const shown = PANELS.filter(p => schoolHas(si, p.k));
+  $('strends').innerHTML = shown.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${schoolPanelNote(p)}</p><svg id="sd${i}" height="230"></svg></div>`).join('') || `<p class="empty">No results reported from ${syLabel(fromY())} on.</p>`;
+  shown.forEach((p, i) => drawSchool($('sd' + i), si, p.k, false));
+}
+const schoolPanelNote = p => p.idx ? 'Black for the whole school, red for low-income students alone. The scoring system changed in 2024.' : p.p ? 'Share of tested students meeting grade-level expectations.' : 'Median growth percentile; 50 is typical. Not available for students who are not low-income.';
+
+/* ---------- report ---------- */
+// A report is an ordered list of chart keys. Each key draws from the current settings:
+// sc|grp|meas|subj  scatter (header year and level)     tr|grp|panel  picked schools' trends
+// sd|code|panel     one school by income group
+const COMBOS = [{m: 'p', s: 'math', t: 'Math proficient'}, {m: 'p', s: 'ela', t: 'Reading proficient'}, {m: 'g', s: 'math', t: 'Math growth'}, {m: 'g', s: 'ela', t: 'Reading growth'}];
+const GRPS = ['frl', 'non', 'all'];
+const panelName = k => PANELS.find(p => p.k === k).t;
+const PLONG = {p_math: 'math proficiency', p_ela: 'reading proficiency', g_math: 'math growth', g_ela: 'reading growth', idx: 'overall ESSA score'};
+const PSHORT = {p_math: 'Math prof.', p_ela: 'Reading prof.', g_math: 'Math growth', g_ela: 'Reading growth', idx: 'Overall score'};
+function seriesHas(si, k, g) {
+  if (notAvail(k, g)) return false;
+  return (bySchool[si] || []).some(r => testYear(r[col.ry]) >= fromY() && (k === 'idx' ? r[col[g === 'frl' ? 'index_frl' : 'index']] : val(r, k, g)[0]) != null);
+}
+const trendHas = (V, k) => V.picks.some(p => seriesHas(p.si, k, V.grp));
+const schoolHas = (si, k) => si != null && GROUPS.some(G => seriesHas(si, k, G.g));
+function spec(key) {
+  const [t, a, b, c, d] = key.split('|');
+  const base = {year: st.year, level: st.level, picks: st.picks};
+  if (t === 'sc') return {t, V: {...base, grp: a, meas: b, subj: c}};
+  if (t === 'tr') return {t, V: {...base, grp: a}, k: b};
+  if (t === 'sd') return {t, si: codeIdx[a], k: b};
+  return {t: null};
+}
+const dcache = new Map();
+function dataC(V) { const k = [V.year, V.level, V.grp, V.meas, V.subj].join('|'); if (!dcache.has(k)) dcache.set(k, dataFor(V)); return dcache.get(k); }
+function hasData(key) {
+  const x = spec(key);
+  if (x.t === 'sc') return !(x.V.meas === 'g' && x.V.grp === 'non') && dataC(x.V).length > 2;
+  if (x.t === 'tr') return trendHas(x.V, x.k);
+  if (x.t === 'sd') return schoolHas(x.si, x.k);
+  return false;
+}
+function titleOf(key) {
+  const x = spec(key);
+  if (x.t === 'sc') return `${labelOf(x.V)}, ${yearLabel(x.V.year)}`;
+  if (x.t === 'tr') return `Picked schools, ${gn(x.V.grp)}: ${PLONG[x.k]}`;
+  if (x.t === 'sd') return x.si == null ? 'School no longer in the data' : `${S[x.si][1]}: ${PLONG[x.k]} by income group`;
+  return key;
+}
+const KIND = {sc: 'Scatter', tr: 'Trend lines', sd: 'One school by income group'};
+function subOf(key) {
+  const x = spec(key), from = syLabel(fromY());
+  if (x.t === 'sc') return scatterCap(x.V, dataC(x.V)) + ' The line is a straight-line fit across all schools shown, weighted by students tested.';
+  if (x.t === 'tr') return `School years ${from} on, ${gn(x.V.grp)}. Dashed line: Iowa average, ${x.V.level === 'A' ? 'all levels' : LVS[x.V.level]}.`;
+  if (x.t === 'sd') return [S[x.si][2], S[x.si][5]].filter(Boolean).join(' \u00b7 ') + `. School years ${from} on. ` + schoolPanelNote(PANELS.find(p => p.k === x.k)) + ' Thin lines: Iowa average for the same group and level.';
+  return '';
+}
+// Draw one chart at a fixed width and return its HTML (charts scale by viewBox).
+function itemHTML(key, width = 900) {
+  const x = spec(key), host = $('offscreen'); host.style.width = width + 'px';
+  const svgOf = (h, fn) => { host.innerHTML = `<svg height="${h}"></svg>`; const svg = host.firstChild; fn(svg); svg.setAttribute('viewBox', `0 0 ${width} ${h}`); svg.removeAttribute('height'); svg.setAttribute('role', 'img'); return svg.outerHTML; };
+  let body = '', legend = '';
+  if (x.t === 'sc') { let xy; body = svgOf(520, svg => { xy = drawScatter(svg, x.V, dataC(x.V)); }); legend = scatterKey(xy); }
+  if (x.t === 'tr') { const V = {...x.V, picks: x.V.picks.filter(p => seriesHas(p.si, x.k, x.V.grp))}; body = svgOf(400, svg => drawTrend(svg, V, x.k, true)); if (width < 560) legend = pickLegend(V, false); }
+  if (x.t === 'sd') { body = svgOf(360, svg => drawSchool(svg, x.si, x.k, true)); if (width < 560) legend = schoolLegend(); }
+  host.innerHTML = '';
+  const note = report.notes[key];
+  return `<section class="rsec"><h2>${esc(titleOf(key))}</h2><p class="sub">${esc(subOf(key))}</p>${body}${legend ? `<div class="legend">${legend}</div>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}</section>`;
+}
+const shownKeys = () => (report.order || []).filter(hasData);
+const dateStr = () => new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+const reportIntro = () => `<header><h1>${esc(report.title || 'Iowa schools report')}</h1><p class="sub">${esc(dateStr())}. Data: Iowa School Performance Profiles, every reporting year ${years[0]}\u2013${years[years.length - 1]} (built ${esc(D.built)}).</p></header>`;
+const reportFoot = () => `<footer class="sub"><p><b>Notes.</b> Low-income means eligible for free or reduced-price lunch. "Not low-income" is worked out from the state's counts (all students minus low-income), for proficiency only. Growth is the median student growth percentile; 50 is typical. Groups under 20 students are left out. ISASP replaced the Iowa Assessments in spring 2019 and Iowa LEAD replaced ISASP in spring 2026, so proficiency is not comparable across those changes; there was no test in spring 2020. Source: <a href="https://www.iaschoolperformance.gov/ECP/Home/Index">iaschoolperformance.gov</a>.</p></footer>`;
+function reportDoc() {
+  // The download is always light: keep the first value of each light-dark(a, b).
+  let css = $('basecss').textContent.replace(/:root\{color-scheme:light dark;/, ':root{color-scheme:light;'), i;
+  while ((i = css.indexOf('light-dark(')) >= 0) {
+    let j = i + 11, depth = 0, comma = -1;
+    for (; j < css.length; j++) { const ch = css[j]; if (ch === '(') depth++; else if (ch === ')') { if (!depth) break; depth--; } else if (ch === ',' && !depth && comma < 0) comma = j; }
+    css = css.slice(0, i) + css.slice(i + 11, comma) + css.slice(j + 1);
+  }
+  const body = shownKeys().map(k => itemHTML(k)).join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(report.title || 'Iowa schools report')}</title><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet"><style>${css}body{max-width:960px;margin:0 auto;padding:40px 24px}header{margin-bottom:34px}h1{font-size:44px}.sub{font-size:14px;color:var(--mute);margin:6px 0 12px}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}@media print{body{padding:0}.rsec{break-inside:avoid}}</style></head><body>${reportIntro()}${body}${reportFoot()}</body></html>`;
+}
+
+function renderFromSel() {
+  const ys = years.map(testYear), v = fromY();
+  for (const s of document.querySelectorAll('.fromsel')) {
+    if (s.options.length !== ys.length) s.innerHTML = ys.map(y => `<option value="${y}">${syLabel(y)}</option>`).join('');
+    s.value = v;
+  }
+}
+function defaultOrder() {
+  const keys = [`sc|${st.grp}|${st.meas}|${st.subj}`, ...PANELS.map(p => `tr|${st.grp}|${p.k}`)];
+  return keys.filter(hasData);
+}
+const secKeys = {};
+function grid(id, title, note, rows, cols, keyOf) {
+  const keys = [];
+  const body = rows.map(r => `<tr><th scope="row">${r.html}</th>${cols.map(c => { const k = keyOf(r, c); if (!k || !hasData(k)) return '<td class="na" aria-label="No data">\u2013</td>'; keys.push(k); return `<td><label><input type="checkbox" data-key="${esc(k)}" ${report.order.includes(k) ? 'checked' : ''} aria-label="${esc(titleOf(k))}"></label></td>`; }).join('')}</tr>`).join('');
+  secKeys[id] = keys;
+  return `<div class="csec"><div class="sh"><h3>${title}</h3>${keys.length ? `<span><button class="btn" data-all="${id}">All</button> <button class="btn" data-none="${id}">None</button></span>` : ''}</div>${note ? `<p class="cap">${note}</p>` : ''}${keys.length ? `<div class="scroll"><table><thead><tr><th></th>${cols.map(c => `<th>${c.t}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>` : '<p class="empty">Nothing with data for the current settings.</p>'}</div>`;
+}
+function renderChecklist() {
+  const G = GRPS.map(g => ({id: g, html: GL[g]}));
+  const PC = PANELS.map(p => ({id: p.k, t: PSHORT[p.k]}));
+  const picks = st.picks.map(p => ({id: S[p.si][0], si: p.si, html: `<span style="display:inline-flex;align-items:center;gap:6px">${dotSw(`var(--c${p.c})`, p.c).replace('<svg', '<svg style="width:14px;height:14px;flex:none"')}${esc(S[p.si][1])}</span>`}));
+  $('csecs').innerHTML =
+    grid('sc', 'Scatter charts', '', G, COMBOS, (r, c) => `sc|${r.id}|${c.m}|${c.s}`)
+    + grid('tr', 'Trend lines for picked schools', st.picks.length ? '' : 'Pick schools at the top to get these.', st.picks.length ? G : [], PC, (r, c) => `tr|${r.id}|${c.id}`)
+    + grid('sd', 'One school by income group', st.picks.length ? '' : 'Pick schools at the top to get these.', picks, PC, (r, c) => `sd|${r.id}|${c.id}`);
+}
+function renderReportBar() {
+  const n = shownKeys().length;
+  $('rdl').disabled = $('rpdf').disabled = !n || !DL; $('rcopy').disabled = !n; $('rclear').disabled = !(report.order || []).length;
+  $('rdl').hidden = $('rpdf').hidden = !DL;
+}
+const cap1 = s => s[0].toUpperCase() + s.slice(1);
+const comboName = (m, s) => COMBOS.find(o => o.m === m && o.s === s).t;
+function facets(key) {
+  const [t, a, b, c, d] = key.split('|');
+  if (t === 'sc') return {kind: 'Scatter', main: `${GL[a]} \u00b7 ${comboName(b, c)}`, sub: yearLabel(st.year)};
+  if (t === 'tr') return {kind: 'Trend lines', main: `${GL[a]} \u00b7 ${cap1(PLONG[b])}`, sub: `${st.picks.length} picked school${st.picks.length === 1 ? '' : 's'}, from ${syLabel(fromY())}`};
+  if (t === 'sd') { const si = codeIdx[a]; return {kind: 'One school by income group', main: si == null ? 'Unknown school' : S[si][1], sub: `${cap1(PLONG[b])}, from ${syLabel(fromY())}`}; }
+  return {kind: '', main: key, sub: ''};
+}
+// A small picture of the chart, without text, so entries can be told apart at a glance.
+function thumb(key) {
+  const x = spec(key), host = $('offscreen');
+  if (!hasData(key)) return `<svg class="thumb" viewBox="0 0 120 70" aria-hidden="true">${[0,1,2,3,4,5].map(r => `<rect x="10" y="${8 + r * 10}" width="${r ? 60 : 100}" height="4" rx="2" fill="var(--line)"/>${r ? `<rect x="78" y="${8 + r * 10}" width="32" height="4" rx="2" fill="var(--line)"/>` : ''}`).join('')}</svg>`;
+  const W = 540, H = x.t === 'sc' ? 340 : 300;
+  host.style.width = W + 'px'; host.innerHTML = `<svg height="${H}"></svg>`;
+  const svg = host.firstChild;
+  if (x.t === 'sc') drawScatter(svg, x.V, dataC(x.V));
+  if (x.t === 'tr') drawTrend(svg, x.V, x.k, false);
+  if (x.t === 'sd') drawSchool(svg, x.si, x.k, false);
+  for (const n of svg.querySelectorAll('text,title')) n.remove();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.removeAttribute('height'); svg.setAttribute('class', 'thumb'); svg.setAttribute('aria-hidden', 'true');
+  const out = svg.outerHTML; host.innerHTML = ''; return out;
+}
+function renderOrder() {
+  const ol = $('rlist'), order = report.order;
+  ol.innerHTML = order.length ? order.map((k, i) => { const ok = hasData(k), f = facets(k); return `<li data-i="${i}" class="${ok ? '' : 'gone'}"><button class="grip" aria-label="Drag to reorder: ${esc(f.kind)}, ${esc(f.main)}" tabindex="-1">\u2807</button>${thumb(k)}<div class="tx"><span class="kind">${esc(f.kind)}</span><b>${esc(f.main)}</b><small>${esc(f.sub)}${ok ? '' : ' \u00b7 no data with the current settings, left out'}</small></div><div class="acts"><button class="btn" data-mv="-1" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Move up">\u2191</button><button class="btn" data-mv="1" data-i="${i}" ${i < order.length - 1 ? '' : 'disabled'} aria-label="Move down">\u2193</button><button class="btn" data-del="${i}" aria-label="Remove">\u00d7</button></div><textarea data-note="${esc(k)}" rows="1" placeholder="Optional note under this chart" aria-label="Note">${esc(report.notes[k] || '')}</textarea></li>`; }).join('')
+    : '<li class="empty" style="display:block;border:1px dashed var(--line);padding:12px">Nothing ticked yet.</li>';
+  $('rreset').disabled = order.length < 2;
+}
+// Default order: the checklist's order (sections top to bottom, rows, then columns).
+function canonical() {
+  const keys = [];
+  for (const g of GRPS) for (const c of COMBOS) keys.push(`sc|${g}|${c.m}|${c.s}`);
+  for (const g of GRPS) for (const p of PANELS) keys.push(`tr|${g}|${p.k}`);
+  for (const p of st.picks) for (const q of PANELS) keys.push(`sd|${S[p.si][0]}|${q.k}`);
+  const sdEnd = keys.length;
+  return {keys, sdEnd};
+}
+function resetOrder() {
+  const {keys, sdEnd} = canonical();
+  const at = k => { const i = keys.indexOf(k); return i >= 0 ? i : k.startsWith('sd|') ? sdEnd - 0.5 : 1e6; };
+  report.order = report.order.map((k, n) => [k, n]).sort((A, B) => at(A[0]) - at(B[0]) || A[1] - B[1]).map(x => x[0]);
+  saveReport(); renderReport();
+}
+function renderPreview() {
+  const keys = shownKeys();
+  // Draw at the width the preview shows, so chart text keeps its real size (the download uses 900).
+  const box = $('rprev'), cs = getComputedStyle(box), w = Math.max(320, Math.min(900, box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
+  box.innerHTML = keys.length ? reportIntro() + keys.map(k => itemHTML(k, Math.floor(w))).join('') : '<p class="empty">The preview shows the report as it will download.</p>';
+}
+function renderReport() {
+  dcache.clear();
+  if (!report.order) { report.order = defaultOrder(); saveReport(); }
+  $('rctx').textContent = `${yearLabel(st.year)}, ${LVS[st.level]}`;
+  renderChecklist(); renderOrder(); renderReportBar(); renderPreview();
+  const n = shownKeys().length; $('reptab').textContent = n ? `Report (${n})` : 'Report';
+}
+function setKeys(keys, on) {
+  for (const k of keys) { const i = report.order.indexOf(k); if (on && i < 0) report.order.push(k); if (!on && i >= 0) report.order.splice(i, 1); }
+  saveReport(); renderReport();
+}
+function moveItem(from, to) {
+  if (to < 0 || to >= report.order.length || from === to) return;
+  const [k] = report.order.splice(from, 1); report.order.splice(to, 0, k);
+  saveReport(); renderReport();
+}
+
+/* ---------- PDF ---------- */
+// Built in the browser: jsPDF for the pages, svg2pdf for the charts (kept as vectors),
+// The libraries load on the first PDF download.
+const PDF_LIBS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js',
+];
+let pdfLibs = null, pdfVars = null;
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load the PDF tools')); document.head.appendChild(s); });
+const loadPdf = () => pdfLibs || (pdfLibs = PDF_LIBS.reduce((p, u) => p.then(() => loadScript(u)), Promise.resolve()).catch(e => { pdfLibs = null; throw e; }));
+// The light-theme value of every CSS variable, so charts can be drawn without CSS.
+function lightVars() {
+  const css = $('basecss').textContent, out = {}, re = /--([\w-]+):/g;
+  let m;
+  while ((m = re.exec(css))) {
+    let i = re.lastIndex, j;
+    if (css.startsWith('light-dark(', i)) { i += 11; let d = 0; for (j = i; j < css.length; j++) { const ch = css[j]; if (ch === '(') d++; else if (ch === ')') { if (!d) break; d--; } else if (ch === ',' && !d) break; } }
+    else j = css.slice(i).search(/[;}]/) + i;
+    out[m[1]] = css.slice(i, j).trim();
+  }
+  return out;
+}
+const pdfText = s => String(s).replace(/\u2212/g, '-').replace(/[\u2009\u202f]/g, ' ');
+// One chart as a standalone SVG: colors resolved to light values, text set in Helvetica.
+function pdfSvg(key) {
+  // Drawn at 720 px and scaled to the 520 pt text column: chart text prints at about 9 pt, and
+  // charts are short enough for two to a page.
+  const x = spec(key), host = $('offscreen'), W = 720, H = x.t === 'sc' ? 390 : x.t === 'tr' ? 330 : 300;
+  host.style.width = W + 'px'; host.innerHTML = `<svg height="${H}"></svg>`;
+  const svg = host.firstChild;
+  if (x.t === 'sc') drawScatter(svg, x.V, dataC(x.V));
+  if (x.t === 'tr') drawTrend(svg, {...x.V, picks: x.V.picks.filter(p => seriesHas(p.si, x.k, x.V.grp))}, x.k, true);
+  if (x.t === 'sd') drawSchool(svg, x.si, x.k, true);
+  const vars = pdfVars || (pdfVars = lightVars());
+  const inner = svg.innerHTML.replace(/var\(--([\w-]+)\)/g, (_, n) => vars[n] || '#000000');
+  host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
+  const el = host.firstChild;
+  for (const n of el.querySelectorAll('title,[fill="transparent"]')) n.remove();
+  for (const n of el.querySelectorAll('[style]')) {
+    for (const decl of n.getAttribute('style').split(';')) { const c = decl.indexOf(':'); if (c > 0) n.setAttribute(decl.slice(0, c).trim(), decl.slice(c + 1).trim()); }
+    n.removeAttribute('style');
+  }
+  for (const t of el.querySelectorAll('text')) {
+    const bold = t.classList.contains('lab') || +t.getAttribute('font-weight') >= 600;
+    if (!t.getAttribute('fill')) t.setAttribute('fill', vars.mute);
+    t.setAttribute('font-size', (parseFloat(t.getAttribute('font-size') || '13') * 0.94).toFixed(1));
+    t.setAttribute('font-family', 'helvetica'); t.setAttribute('font-weight', bold ? 'bold' : 'normal');
+    for (const a of ['class', 'stroke', 'stroke-width', 'paint-order']) t.removeAttribute(a);
+    t.textContent = pdfText(t.textContent);
+  }
+  return {el, W, H};
+}
+async function buildPdf(onStep) {
+  await loadPdf();
+  const {jsPDF} = window.jspdf, doc = new jsPDF({unit: 'pt', format: 'letter', compress: true});
+  const PW = 612, PH = 792, M = 46, CW = PW - 2 * M, INK = [17, 17, 17], MUTE = [93, 93, 93];
+  let y = M;
+  const lines = (s, size, style) => { doc.setFont('helvetica', style); doc.setFontSize(size); return doc.splitTextToSize(pdfText(s), CW); };
+  const write = (s, size, style, color, after) => {
+    const ls = lines(s, size, style); doc.setTextColor(...color);
+    for (const l of ls) { if (y + size > PH - M) { doc.addPage(); y = M; } doc.text(l, M, y + size * 0.8); y += size * 1.28; }
+    y += after;
+  };
+  const room = need => { if (y + need > PH - M && y > M + 1) { doc.addPage(); y = M; } };
+  write(report.title || 'Iowa schools report', 24, 'bold', INK, 2);
+  write(`${dateStr()}. Data: Iowa School Performance Profiles, every reporting year ${years[0]}\u2013${years[years.length - 1]} (built ${D.built}).`, 9, 'normal', MUTE, 18);
+  const keys = shownKeys();
+  for (const [i, key] of keys.entries()) {
+    onStep?.(i + 1, keys.length);
+    const note = report.notes[key], head = lines(titleOf(key), 14, 'bold').length * 14 * 1.28 + lines(subOf(key), 8.5, 'normal').length * 8.5 * 1.28 + 6;
+    const {el, W, H} = pdfSvg(key), h = CW * H / W;
+    room(head + h + (note ? 30 : 0));
+    write(titleOf(key), 14, 'bold', INK, 1); write(subOf(key), 8.5, 'normal', MUTE, 4);
+    await doc.svg(el, {x: M, y, width: CW, height: h});
+    $('offscreen').innerHTML = '';
+    y += h + 4;
+    if (note) write(note, 10, 'normal', INK, 2);
+    y += 18;
+  }
+  room(70);
+  write('Notes. Low-income means eligible for free or reduced-price lunch. "Not low-income" is worked out from the state\u2019s counts (all students minus low-income), for proficiency only. Growth is the median student growth percentile; 50 is typical. Groups under 20 students are left out. ISASP replaced the Iowa Assessments in spring 2019 and Iowa LEAD replaced ISASP in spring 2026, so proficiency is not comparable across those changes; there was no test in spring 2020. Source: iaschoolperformance.gov.', 8.5, 'normal', MUTE, 0);
+  const n = doc.getNumberOfPages();
+  for (let p = 1; p <= n; p++) { doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...MUTE); doc.text(`${pdfText(report.title || 'Iowa schools report')} \u00b7 page ${p} of ${n}`, PW - M, PH - 22, {align: 'right'}); }
+  return doc.output('arraybuffer');
+}
+const fileBase = () => { const d = new Date(); return (report.title || 'Iowa schools report').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 60) + '-' + `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const saveFail = err => err?.code === 'declined' ? 'Download cancelled.' : err?.code === 'host_unavailable' ? 'This app can\u2019t save files. Open the page in a browser to download.' : err?.code ? 'Couldn\u2019t download here.' : 'Couldn\u2019t make the PDF: ' + (err?.message || err);
+
+/* ---------- events ---------- */
+function bind() {
+  for (const [id, k] of [['grp','grp'],['meas','meas'],['subj','subj']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[k] = b.dataset.v; st.page = 0; renderAll(); });
+  $('year').addEventListener('change', e => { st.year = +e.target.value; st.page = 0; renderAll(); });
+  $('level').addEventListener('change', e => { st.level = e.target.value; st.page = 0; renderAll(); });
+  $('picked').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'clear') { st.picks = []; st.focus = null; st.hl = null; renderAll(); } else if (b.dataset.rm) toggle(+b.dataset.rm); });
+  $('spick').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; st.focus = +b.dataset.f; renderSchool(); save(); });
+  addEventListener('hashchange', renderAll);
+
+  // legend highlight on the trends tab
+  $('tkey').addEventListener('click', e => { const b = e.target.closest('button.lg'); if (!b) return; const k = +b.dataset.k; st.hl = st.hl === k ? null : k; applyHl(); });
+  $('tkey').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('button.lg'); tmpHl = b ? +b.dataset.k : null; applyHl(); });
+  $('tkey').addEventListener('pointerleave', () => { tmpHl = null; applyHl(); });
+  // Clicking or tapping a school's line, point or name picks the same highlight as its legend
+  // chip, on every chart; clicking it again, or empty chart space, clears it.
+  $('v-trends').addEventListener('click', e => {
+    if (e.target.closest('#tkey') || !e.target.closest('svg')) return;
+    const g = e.target.closest('g[data-k]'), k = g && g.dataset.k !== 'avg' ? +g.dataset.k : null;
+    st.hl = k == null || st.hl === k ? null : k; tmpHl = null; applyHl();
+  });
+  $('v-trends').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || e.target.closest('#tkey')) return; const g = e.target.closest('g[data-k]'); const k = g && g.dataset.k !== 'avg' ? +g.dataset.k : null; if (k !== tmpHl) { tmpHl = k; applyHl(); } });
+
+  // start year for every trend chart
+  document.addEventListener('change', e => { if (e.target.classList?.contains('fromsel')) { st.from = +e.target.value; renderAll(); } });
+  // report checklist
+  $('csecs').addEventListener('change', e => { const k = e.target.dataset?.key; if (k) setKeys([k], e.target.checked); });
+  $('csecs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.all) setKeys(secKeys[b.dataset.all], true); if (b.dataset.none) setKeys(secKeys[b.dataset.none], false); });
+  // report list
+  $('rtitle').addEventListener('input', e => { report.title = e.target.value; saveReport(); const h1 = $('rprev').querySelector('h1'); if (h1) h1.textContent = report.title; });
+  const ol = $('rlist');
+  ol.addEventListener('input', e => { const k = e.target.dataset.note; if (!k) return; report.notes[k] = e.target.value; saveReport(); clearTimeout(ol.t); ol.t = setTimeout(renderPreview, 400); });
+  ol.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i;
+    if (b.dataset.mv) moveItem(i, i + +b.dataset.mv);
+    if (b.dataset.del != null) { report.order.splice(+b.dataset.del, 1); saveReport(); renderReport(); }
+  });
+  // Drag by the handle (mouse, pen or touch). The handle has touch-action:none, so the page
+  // doesn't scroll under the finger; near the top or bottom edge the page scrolls itself.
+  ol.addEventListener('pointerdown', e => {
+    const grip = e.target.closest('.grip'); if (!grip || e.button > 0) return;
+    e.preventDefault();
+    const li = grip.closest('li[data-i]'), from = +li.dataset.i;
+    const items = [...ol.querySelectorAll('li[data-i]')];
+    if (items.length < 2) return;
+    try { grip.setPointerCapture(e.pointerId); } catch (_) {}
+    const gap = 8, h = li.offsetHeight + gap;
+    const mids = items.map(x => { const r = x.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+    const startY = e.clientY + scrollY;
+    let lastY = e.clientY, to = from, raf = 0, done = false;
+    li.classList.add('lift');
+    const update = () => {
+      const dy = lastY + scrollY - startY, centre = mids[from] + dy;
+      to = items.reduce((n, x, j) => n + (j !== from && mids[j] < centre ? 1 : 0), 0);
+      items.forEach((x, j) => { if (j === from) x.style.transform = `translateY(${dy}px)`; else x.style.transform = from < j && j <= to ? `translateY(${-h}px)` : to <= j && j < from ? `translateY(${h}px)` : ''; });
+    };
+    const tick = () => {
+      if (done) return;
+      const edge = 80, sp = lastY < edge ? -Math.ceil((edge - lastY) / 6) : lastY > innerHeight - edge ? Math.ceil((lastY - innerHeight + edge) / 6) : 0;
+      if (sp) { scrollBy(0, sp); update(); }
+      raf = requestAnimationFrame(tick);
+    };
+    const move = ev => { lastY = ev.clientY; update(); };
+    const end = ev => {
+      done = true; cancelAnimationFrame(raf);
+      grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', end); grip.removeEventListener('pointercancel', end);
+      for (const x of items) x.style.transform = '';
+      li.classList.remove('lift');
+      if (ev.type === 'pointerup' && to !== from) moveItem(from, to);
+    };
+    grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+    raf = requestAnimationFrame(tick);
+  });
+  $('rreset').addEventListener('click', resetOrder);
+  $('rclear').addEventListener('click', () => { if ($('rclear').dataset.sure) { report.order = []; saveReport(); delete $('rclear').dataset.sure; $('rclear').textContent = 'Untick all'; renderReport(); } else { $('rclear').dataset.sure = 1; $('rclear').textContent = 'Click again to untick all'; setTimeout(() => { delete $('rclear').dataset.sure; $('rclear').textContent = 'Untick all'; }, 3000); } });
+  $('rdl').addEventListener('click', async () => {
+    if (!DL || !shownKeys().length) return;
+    const name = fileBase() + '.html';
+    try { await DL.save({filename: name, data: reportDoc()}); $('rmsg').textContent = `Saved ${name}.`; }
+    catch (err) { $('rmsg').textContent = saveFail(err) + (err?.code && err.code !== 'declined' ? ' Use Copy report HTML and paste it into a .html file.' : ''); }
+  });
+  $('rpdf').addEventListener('click', async () => {
+    if (!DL || !shownKeys().length) return;
+    const b = $('rpdf'), name = fileBase() + '.pdf';
+    b.disabled = true; $('rmsg').textContent = 'Making the PDF\u2026';
+    try {
+      const buf = await buildPdf((i, n) => { $('rmsg').textContent = `Making the PDF\u2026 chart ${i} of ${n}`; });
+      $('rmsg').textContent = 'PDF ready. Confirm the download.';
+      await DL.save({filename: name, data: buf}); $('rmsg').textContent = `Saved ${name}.`;
+    } catch (err) { $('rmsg').textContent = saveFail(err); }
+    finally { b.disabled = false; }
+  });
+  $('rcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(reportDoc()); $('rmsg').textContent = 'Report HTML copied. Paste it into a file ending in .html.'; } catch (e) { $('rmsg').textContent = 'Copy was blocked here.'; } });
+
+  // scatter: hover (mouse) or tap (touch) rings a school and shows its card. A mouse click adds or
+  // removes it; on touch the first tap shows the card and a second tap on the same school adds or
+  // removes it. Tapping empty space clears.
+  const svg = $('scatter'), tip = $('tip');
+  let ptype = 'mouse';
+  const nearest = (e, r) => {
+    const d = svg._d; if (!d || !d.length) return null;
+    const bb = svg.getBoundingClientRect(), mx = e.clientX - bb.left, my = e.clientY - bb.top;
+    let best = null, bd = r * r;
+    for (const p of d) { const dx = svg._X(p.x) - mx, dy = svg._Y(p.v) - my, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = p; } }
+    return best && {p: best, mx, my, bw: bb.width};
+  };
+  const hideTip = () => { tip.style.display = 'none'; svg._hover = svg._sel = null; svg.querySelector('#scring')?.remove(); };
+  const showTip = (h, touch) => {
+    const best = h.p, V = viewNow(), picked = V.picks.some(p => p.si === best.si);
+    tip.innerHTML = `<b>${esc(best.s[1])}</b><br>${esc(best.s[2])}<br>${fmt(V, best.v)} ±${Math.round(best.moe)} · ${best.n} students<br>${Math.round(best.x)}% low-income · ${best.res >= 0 ? '+' : '−'}${Math.abs(best.res).toFixed(0)} from the line<br><small>${!picked && V.picks.length >= MAX ? 'Ten schools picked: remove one to add this one' : `${touch ? 'Tap again' : 'Click'} to ${picked ? 'remove' : 'add'}`}</small>`;
+    tip.style.display = 'block';
+    tip.style.left = Math.max(0, Math.min(h.mx + 14, h.bw - 270)) + 'px';
+    // Above the finger on touch, so the hand doesn't cover it.
+    const above = h.my - tip.offsetHeight - 18;
+    tip.style.top = (touch && above >= 0 ? above : h.my + 14) + 'px';
+    let ring = svg.querySelector('#scring');
+    if (!ring) { ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); ring.id = 'scring'; ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'var(--ink)'); ring.setAttribute('stroke-width', '2.5'); ring.setAttribute('r', '12'); ring.style.pointerEvents = 'none'; svg.appendChild(ring); }
+    ring.setAttribute('cx', svg._X(best.x)); ring.setAttribute('cy', svg._Y(best.v));
+  };
+  svg.addEventListener('pointerdown', e => { ptype = e.pointerType || 'mouse'; });
+  svg.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const h = nearest(e, 20);
+    if (!h) { hideTip(); return; }
+    svg._hover = h.p; showTip(h, false);
+  });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  svg.addEventListener('click', e => {
+    if (ptype === 'mouse') { if (svg._hover) { const si = svg._hover.si; hideTip(); toggle(si); } return; }
+    const h = nearest(e, 26);
+    if (!h) { hideTip(); return; }
+    if (svg._sel === h.p.si) { hideTip(); toggle(h.p.si); return; }
+    svg._sel = h.p.si; showTip(h, true);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#scatter') && svg._sel != null) hideTip(); });
+
+  // search
+  const qi = $('q'), hits = $('hits');
+  qi.addEventListener('input', () => {
+    const t = qi.value.trim().toLowerCase();
+    if (t.length < 2) { hits.hidden = true; return; }
+    const m = [];
+    for (let i = 0; i < S.length && m.length < 12; i++) { const s = S[i]; if (bySchool[i] && (s[1] + ' ' + s[2] + ' ' + (s[5] || '')).toLowerCase().includes(t)) m.push(i); }
+    hits.innerHTML = m.length ? m.map(i => `<li><button data-s="${i}">${st.picks.some(p => p.si === i) ? '✓ ' : ''}${esc(S[i][1])}<br><small>${esc(S[i][2])}${S[i][5] ? ' · ' + esc(S[i][5]) : ''}</small></button></li>`).join('') : '<li class="empty" style="padding:10px 12px">No match</li>';
+    hits.hidden = false;
+  });
+  hits.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; hits.hidden = true; qi.value = ''; toggle(+b.dataset.s); qi.focus(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.search')) hits.hidden = true; });
+
+  const ro = new ResizeObserver(() => { const t = tab(); if (t === 'scatter') renderScatter(viewNow(), dataFor(viewNow())); if (t === 'trends') renderTrends(viewNow()); if (t === 'school') renderSchool(); if (t === 'report' && Math.abs(($('rprev')._w || 0) - $('rprev').clientWidth) > 40) { $('rprev')._w = $('rprev').clientWidth; renderPreview(); } });
+  ro.observe(document.querySelector('main'));
+  addEventListener('claude:export', e => e.detail.setRows('#scatter', dataFor(viewNow()).slice().sort((a, b) => a.s[1].localeCompare(b.s[1])).map(d => ({School: d.s[1], District: d.s[2], 'Low-income share': Math.round(d.x) + '%', Result: fmt(viewNow(), d.v), '±': Math.round(d.moe), Students: d.n}))));
+}
+
+load().catch(err => { $('find').textContent = 'Could not load the data: ' + err.message; });
+}
+</script>
+</body>
+</html>

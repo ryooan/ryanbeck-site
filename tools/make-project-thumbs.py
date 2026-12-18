@@ -21,7 +21,8 @@ Usage:
 --from-dir points at a directory of already-downloaded <page>.html files and
 skips the network. Writes public/assets/cards/fd-<slug>.jpg, the composite
 forecasting-data.jpg, em-herder.jpg, em-march-madness.jpg, park-guides.jpg, em-igor.jpg
-(from Igor's homepage example card, public/igor/example-card.png).
+(from Igor's homepage example card, public/igor/example-card.png) and iowa-schools.jpg
+(from art-source/iowa-schools-*.png, captures of the page; --only iowa makes just that one).
 Guide covers (guide-*-cover.jpg) are made separately with pypdfium2 from the
 PDFs in public/guides/ and are inputs here, not outputs.
 """
@@ -293,13 +294,34 @@ def igor_card(card_path, avatar_path):
     return paste_panel(bg, ring, (x - 120, y + panel.size[1] - d - 10), shadow_dxy=(8, 14), blur=14, alpha=110).convert('RGB')
 
 
+def iowa_card(chart_path, header_path):
+    """Iowa schools by family income: the page's own scatter chart, with no school picked
+    (a named school on the card would read as a verdict on it), floated over a wash of the
+    page's red header."""
+    chart = Image.open(chart_path).convert('RGB')
+    return float_card(warm(chart), ambient_src=Image.open(header_path).convert('RGB'), rot=-3)
+
+
+IOWA = [os.path.join(os.path.dirname(__file__), '..', 'art-source', f)
+        for f in ('iowa-schools-scatter.png', 'iowa-schools-header.png')]
+
+
+def make_iowa():
+    path = os.path.join(OUT, 'iowa-schools.jpg')
+    iowa_card(*IOWA).save(path, quality=86, optimize=True, progressive=True)
+    print('iowa schools   -> %s' % os.path.relpath(path))
+
+
 # ------------------------------------------------------------------ main
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--from-dir', help='directory of pre-downloaded dashboard pages')
+    ap.add_argument('--only', choices=['iowa'], help='make just this card')
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    if args.only == 'iowa':
+        return make_iowa()
 
     charts = {}
     for slug, page in DASHBOARDS.items():
@@ -344,6 +366,9 @@ def main():
         path = os.path.join(OUT, 'em-igor.jpg')
         igor_card(*igor).save(path, quality=86, optimize=True, progressive=True)
         print('igor           -> %s' % os.path.relpath(path))
+
+    if all(os.path.exists(f) for f in IOWA):
+        make_iowa()
 
     print('%d/%d dashboards captured' % (len(charts), len(DASHBOARDS)))
 

@@ -129,50 +129,75 @@ Exportable
 ## Sub-heading
 <!-- id: projects.h3.5 -->
 
-National Park Guides
+Iowa Schools by Family Income
 
-## National Park Guides — body paragraph
+## Iowa Schools by Family Income — body paragraph
 <!-- id: projects.p.7 -->
 
-I love visiting Grand Teton National Park and Rocky Mountain national park, and wanted a reusable activity planning aid for families with small kids so I didn't have to recall anew each time what options there are. Short hikes, parking strategy, drive times, and more details.
+Iowa's school ratings mostly measure how many students at a school come from low-income families. This uses the state's own data to compare like with like: low-income students against low-income students at other schools, and the same for everyone else, with growth and trends back to 2018.
 
-## National Park Guides — card tag
+## Iowa Schools by Family Income — card tag
 <!-- id: projects.tag.11 -->
 
-Guides
+Live data
 
-## National Park Guides — card tag
+## Iowa Schools by Family Income — card tag
 <!-- id: projects.tag.12 -->
 
-PDF
+Web app
 
-## National Park Guides — card tag
+## Iowa Schools by Family Income — card tag
 <!-- id: projects.tag.13 -->
 
-
+PDF reports
 
 ## Sub-heading
 <!-- id: projects.h3.6 -->
 
+National Park Guides
+
+## National Park Guides — body paragraph
+<!-- id: projects.p.8 -->
+
+I love visiting Grand Teton National Park and Rocky Mountain national park, and wanted a reusable activity planning aid for families with small kids so I didn't have to recall anew each time what options there are. Short hikes, parking strategy, drive times, and more details.
+
+## National Park Guides — card tag
+<!-- id: projects.tag.14 -->
+
+Guides
+
+## National Park Guides — card tag
+<!-- id: projects.tag.15 -->
+
+PDF
+
+## National Park Guides — card tag
+<!-- id: projects.tag.16 -->
+
+
+
+## Sub-heading
+<!-- id: projects.h3.7 -->
+
 March Madness
 
 ## March Madness — body paragraph
-<!-- id: projects.p.8 -->
+<!-- id: projects.p.9 -->
 
 Making a bracket is fun, but if you're like me and know absolutely nothing about the teams involved or their general stats, this is for you. A bracket builder with relevant season stats, head to head histories, and some (shaky at best) power ratings all in one place.
 
 ## March Madness — card tag
-<!-- id: projects.tag.14 -->
+<!-- id: projects.tag.17 -->
 
 Web app
 
 ## March Madness — card tag
-<!-- id: projects.tag.15 -->
+<!-- id: projects.tag.18 -->
 
 
 
 ## March Madness — card tag
-<!-- id: projects.tag.16 -->
+<!-- id: projects.tag.19 -->
 
 Seasonal
 
@@ -182,7 +207,7 @@ Seasonal
 
 
 ## Intro paragraph
-<!-- id: projects.p.9 -->
+<!-- id: projects.p.10 -->
 
 
 
