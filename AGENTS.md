@@ -19,6 +19,17 @@ an about page rendered as a book, and one Cloudflare Worker for `/api/*`.
 **Done 2026-12-18.** Ryan read every word on the site himself (asked and finished the same day). The
 reminder task `website-copy-review-reminder` is disabled. No reminder is needed now.
 
+## Search engines
+
+Set up 2026-12-18 under Ryan's personal Google account (ryooan@gmail.com), which also signs in
+to Bing:
+- **Google Search Console**, URL-prefix property `https://ryanrobertbeck.com/`, verified by
+  `public/google62ef4e51be907cce.html`. Sitemap submitted; indexing requested for `/iowa-schools/`.
+- **Bing Webmaster Tools**, added by hand (not imported from Search Console), verified by
+  `public/BingSiteAuth.xml`. Sitemap submitted; `/iowa-schools/` submitted. ChatGPT's search
+  leans on Bing's index, and Bing had never seen the Iowa page before this.
+- **Never delete either verification file.** Removing one un-verifies the site.
+
 ## Live release, September 25, 2026
 
 Live at https://ryanrobertbeck.com on personal Cloudflare account
