@@ -122,7 +122,7 @@ The git history is a decision log — commit messages say why, not just what.
 - Iowa schools by family income (added 2026-12-18): School detail and reports include the
   low-income enrollment share and an enrollment-weighted Iowa comparison. About explains
   income thresholds and reporting changes. Interactive charts show yearly values on hover,
-  touch or arrow keys. About and the footer link to the selected Iowa reporting year. Source in `public/iowa-schools/` (page +
+  touch or arrow keys. About and the footer link to the selected Iowa reporting year. Shareable links (2026-12-18): the address bar always holds `?schools=<8-digit codes>&year=&group=&measure=&subject=&level=` (defaults left out), "Copy link to these schools" copies it, and a link's values win over the visitor's saved state. The scatter title's (i) button shows the first two paragraphs of About's "How to read the scatterplot", verbatim; keep them in step if that copy changes. About flows its sections in two columns (the first spans both). Source in `public/iowa-schools/` (page +
   `data.json`), pipeline in `tools/iowa-schools/` (README there), raw state spreadsheets in
   `private-data/iowa-schools/raw/` (committed, not served). `.github/workflows/iowa-schools.yml`
   checks the state's year list every Monday and, when a new reporting year appears, downloads,

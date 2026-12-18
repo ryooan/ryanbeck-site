@@ -64,7 +64,6 @@ header.band{background:var(--head);color:var(--ink);padding-bottom:22px;border-t
 .crumb{font-size:14px;margin-bottom:10px;color:var(--mute)}.crumb a{color:inherit}
 footer.site{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer.site a{color:inherit}
 header .lede{max-width:70ch;margin-top:10px;font-size:17px}
-header .find{margin-top:14px;font-size:18px;font-weight:600;max-width:72ch;padding-left:14px;border-left:3px solid var(--red)}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;align-items:end}
 .ctl{display:flex;flex-direction:column;gap:4px}
 .ctl>span{font-size:13px;color:var(--mute)}
@@ -94,6 +93,11 @@ nav.tabs div{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto
 nav.tabs a{flex:none;text-decoration:none;padding:12px 14px;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
 section[hidden]{display:none}
+.ttl{position:relative;display:flex;align-items:center;gap:10px}
+.info-btn{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ctl);background:var(--bg);color:var(--mute);font:italic 700 18px/1 Georgia,serif;cursor:pointer;padding:0}
+.info-btn:hover,.info-btn[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
+.info-pop{position:absolute;z-index:5;left:0;top:calc(100% + 8px);width:min(520px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 18px 16px}
+.info-pop h3{font-size:18px}.info-pop p{font-size:15px;margin-top:8px}
 .chartbox{position:relative}
 #v-trends svg g[data-k]:not([data-k=avg]){cursor:pointer}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:14px;line-height:1.35;max-width:260px;display:none;z-index:4}
@@ -131,8 +135,10 @@ th button[aria-sort]{color:var(--ink)}
 #year-tip .year{font-weight:700;margin-bottom:4px}
 .trend p{font-size:14px;color:var(--mute)}
 .trend .btn{min-height:36px;font-size:14px;padding:0 10px;flex:none}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 40px;margin-top:20px}
-.notes>div:first-child{grid-column:1/-1;max-width:84ch}
+/* Sections flow down two columns, so a short one never leaves a gap beside a long one. */
+.notes{columns:2 400px;column-gap:56px;margin-top:20px}
+.notes>div{break-inside:avoid;margin-bottom:30px}
+.notes>div:first-child{column-span:all;max-width:84ch;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .notes p{margin-top:8px}
 .notes p,.notes li{font-size:15px}
 .notes ul{margin:6px 0 0;padding-left:18px}
@@ -192,10 +198,8 @@ th button[aria-sort]{color:var(--ink)}
 <div class="wrap">
 <p class="crumb"><a href="/">Ryan Beck</a> · <a href="/projects.html">Projects</a></p>
 <h1>Iowa schools by family income</h1>
-<p class="lede">On their own, standardized test scores are a poor measure of school quality. Students from lower-income families <a href="https://ed.stanford.edu/news/no-rich-child-left-behind">tend to score lower on standardized tests</a>, so two schools can have very different proficiency rates even if they’re doing an equally good job.</p>
-<p class="lede">Search by school name, district, or town to see how a school compares with others serving a similar share of low-income students. You can also look at each income group separately. Iowa uses individual eligibility for free or reduced-price lunch as a rough measure of family income. Even at schools where everyone eats for free, <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks which students qualify individually</a>.</p>
+<p class="lede">On their own, standardized test scores are a poor measure of school quality. Students from lower-income families <a href="https://ed.stanford.edu/news/no-rich-child-left-behind">tend to score lower on standardized tests</a>, so two schools can have very different proficiency rates even if they’re doing an equally good job. Search by school name, district, or town to see how a school compares with others serving a similar share of low-income students.</p>
 <p class="cap">Have a question or see a mistake? <a href="mailto:ryanbeckauthor@gmail.com?subject=Iowa%20schools">Email Ryan Beck</a> or <a href="https://twitter.com/ryanbeck111">reach out on X</a>. If a result looks wrong, please include the school, year, and chart you were looking at.</p>
-<p class="find" id="find">Loading the state's school data…</p>
 <div class="controls">
 <label class="ctl"><span>Year</span><select id="year"></select></label>
 <div class="ctl"><span>Students</span><div class="seg" id="grp"><button data-v="frl">Low-income</button><button data-v="non">Not low-income</button><button data-v="all">All students</button></div></div>
@@ -209,12 +213,13 @@ th button[aria-sort]{color:var(--ink)}
 </header>
 
 <nav class="tabs" aria-label="Views"><div>
-<a href="#scatter">Scatter</a><a href="#trends">Trends</a><a href="#school">School detail</a><a href="#report" id="reptab">Report</a><a href="#about">About</a>
+<a href="#scatter">Scatter</a><a href="#trends">Trends</a><a href="#school">School detail</a><a href="#report" id="reptab">Custom report</a><a href="#about">About</a>
 </div></nav>
 
 <main>
 <section class="band" id="v-scatter"><div class="wrap">
-<h2 id="ctitle">Schools</h2>
+<div class="ttl"><h2 id="ctitle">Schools</h2><button class="info-btn" id="info-btn" aria-expanded="false" aria-controls="info-pop" aria-label="How to read the scatterplot">i</button>
+<div class="info-pop" id="info-pop" hidden><h3>How to read the scatterplot</h3><p>Each dot is a school. The farther right it is, the larger the share of students who qualify for free or reduced-price lunch. The higher it is, the higher the result for the group you picked. Bigger dots mean more students took the test.</p><p>Select a school to highlight it on the chart. The dots directly above and below it represent schools where about the same percentage of students qualify for free or reduced-price lunch. The line shows the general pattern across all the schools on the chart, giving more weight to schools with more students tested in the group you selected.</p></div></div>
 <p class="cap" id="ccap"></p>
 <div class="chartbox"><svg id="scatter" height="520" role="img" aria-label="Scatter chart of schools"></svg><div id="tip"></div></div>
 <div class="legend" id="sckey"></div>
@@ -240,7 +245,7 @@ th button[aria-sort]{color:var(--ink)}
 </div></section>
 
 <section class="band" id="v-report" hidden><div class="wrap">
-<h2>Report</h2>
+<h2>Custom report</h2>
 <p class="cap">Tick the charts you want. Charts with no data for the current settings aren't offered. Scatter charts use the year and level chosen at the top (<span id="rctx"></span>); trend charts use your picked schools.</p>
 <div class="rsettings">
 <label class="ctl"><span>Report title</span><input id="rtitle" type="text"></label>
@@ -267,33 +272,32 @@ th button[aria-sort]{color:var(--ink)}
 <p>In <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateSummary?y=2026">the 2025-2026 school year</a>, about 51% of students tested in math met grade-level expectations. Math proficiency tended to be lower at schools where more students qualified for free or reduced-price lunch, referred to in this tool as low income. At schools where 20% of students were low income, the math proficiency rate estimated by the trend line was 63%, well above average. At schools where 80% of students were low income, math proficiency was 29%, well below average.</p>
 <p>Consider a school where 80% of students are low income. If 45% of its students tested proficient in math, the school would be 6 percentage points below the statewide average of 51%. But it would be 16 percentage points above the trend line for schools with that share of low income students. That’s the comparison you’d miss if you looked only at the state average.</p>
 </div>
-<div><h3>What does lunch eligibility tell you about family income?</h3>
-<p>Researchers often use the term “socioeconomic status” to describe things like how much money a family makes, how much schooling the parents had, and what they do for a living. In a <a href="https://doi.org/10.7758/rsf.2019.5.2.03">national study of U.S. school districts</a>, Sean Reardon found that districts where families were better off tended to have higher average test scores by third grade. The relationship was much weaker when he looked at how much scores improved from third to eighth grade.</p>
-<p><a href="https://nces.ed.gov/learn/blog/free-or-reduced-price-lunch-proxy-poverty">Lunch eligibility</a> gives a rough indication of family income. It doesn’t tell you how much a family earns. A family just above the income cutoff and a family earning several times as much can fall into the same group.</p>
-<p>If a school consistently does better than others with a similar share of low-income students, it’s worth checking whether that holds up for the low-income students themselves. Neither comparison can tell you exactly how much of the difference is due to the school.</p>
+<div><h3>How to read the scatterplot</h3>
+<p>Each dot is a school. The farther right it is, the larger the share of students who qualify for free or reduced-price lunch. The higher it is, the higher the result for the group you picked. Bigger dots mean more students took the test.</p>
+<p>Select a school to highlight it on the chart. The dots directly above and below it represent schools where about the same percentage of students qualify for free or reduced-price lunch. The line shows the general pattern across all the schools on the chart, giving more weight to schools with more students tested in the group you selected.</p>
+<p>Tap a dot or hover over it to see how far the school falls above or below the line. It’s worth checking several years, especially for small schools. In a group of 20 kids, one more kid meeting the cutoff changes the proficiency rate by 5 percentage points.</p>
+<p>The ± number gives a rough sense of the uncertainty due to group size. The charts leave out groups with fewer than 20 students. When Iowa withholds results for students who qualify, there’s usually no way to calculate results for the other group either.</p></div>
+<div><h3>Proficiency and growth</h3>
+<p><strong>Proficiency</strong> is the percentage of students who met grade-level expectations on that year’s test.</p>
+<p><strong>Growth</strong> compares each student’s progress with that of other Iowa students who had similar scores on earlier tests. The chart shows the middle student’s growth percentile. A 50 means that student made about as much progress as a typical Iowa student with similar earlier scores.</p>
+<p>You can subtract counts, but you can’t subtract two medians to get the median for the remaining students. That’s why growth is only available for the two groups Iowa reports.</p>
 </div>
 <div><h3>Who qualifies for free or reduced-price lunch?</h3>
 <p>For a family of a given size, the income limit for free lunch is 130% of the federal poverty guideline. The limit for reduced-price lunch is 185%. <a href="https://www.fna.usda.gov/cn/fr-031325">USDA adjusts the dollar amounts each year for inflation</a>. In 2025–26, the limits for a family of four in Iowa were $41,795 and $59,478 a year, respectively. Some students qualify automatically through programs such as SNAP. Even if a school serves free lunch to everyone, only students who qualify individually count as low income in these charts.</p>
 </div>
+<div><h3>What does lunch eligibility tell you about family income?</h3>
+<p>Researchers often use the term “socioeconomic status” to describe things like how much money a family makes, how much schooling the parents had, and what they do for a living. In a <a href="https://doi.org/10.7758/rsf.2019.5.2.03">national study of U.S. school districts</a>, Sean Reardon found that districts where families were better off tended to have higher average test scores by third grade. The relationship was much weaker when he looked at how much scores improved from third to eighth grade.</p>
+<p><a href="https://nces.ed.gov/learn/blog/free-or-reduced-price-lunch-proxy-poverty">Lunch eligibility</a> gives a rough indication of family income. It doesn’t tell you how much a family earns. A family just above the income cutoff and a family earning several times as much can fall into the same group. This measure also doesn’t track who actually gets free lunch. Some schools serve free lunch to every student, but Iowa still collects which students qualify individually.</p>
+<p>If a school consistently does better than others with a similar share of low-income students, it’s worth checking whether that holds up for the low-income students themselves. Neither comparison can tell you exactly how much of the difference is due to the school.</p>
+</div>
 <div><h3>How to read changes in low-income enrollment</h3>
-<p>School detail shows the percentage of enrolled students Iowa identified as low-income each year. <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks individual eligibility</a> even when a school serves free lunch to everyone.</p>
+<p>The school detail tab of this tool shows the percentage of enrolled students Iowa identified as low-income each year for the selected school. <a href="https://educate.iowa.gov/media/6358/download?inline=">Iowa tracks individual eligibility</a> even when a school serves free lunch to everyone.</p>
 <p>That percentage can change if schools identify more eligible students through program records or if fewer families fill out income forms. In 2020–21 and 2021–22, a <a href="https://ers.usda.gov/publications/106914">temporary federal waiver</a> allowed schools nationwide to serve free meals to all students. Eligible schools can still do so through the <a href="https://educate.iowa.gov/pk-12/operation-support/nutrition-programs/school-meals/cep">Community Eligibility Provision</a>. A drop in reported eligibility doesn’t necessarily mean family incomes rose.</p>
 </div>
 <div><h3>Where the numbers come from</h3>
 <p>The charts use the <a href="https://www.iaschoolperformance.gov/ECP/StateDistrictSchool/StateDetails?DetailType=Datadownload">school results Iowa publishes each year</a>. “Low-income” means Iowa identified the student as individually eligible for free or reduced-price lunch. A school can serve free lunch to every student and still report that only 60% qualify individually. <a href="https://educate.iowa.gov/media/8703/download?inline=#page=32">Iowa’s reporting rules (PDF, pp. 32–33)</a> also count eligible students who bring lunch from home.</p>
 <p>Iowa reports how many students took the test and how many were proficient, both for the school as a whole and for students who qualify. Subtracting the second set of counts from the first gives the numbers for everyone else.</p>
 </div>
-<div><h3>Proficiency and growth</h3>
-<p><strong>Proficiency</strong> is the percentage of students who met grade-level expectations on that year’s test.</p>
-<p><strong>Growth</strong> compares each student’s progress with that of other Iowa students who had similar scores on earlier tests. The chart shows the middle student’s growth percentile. A 50 means that student made about as much progress as a typical Iowa student with similar earlier scores.</p>
-<p>You can subtract counts, but you can’t subtract two medians to get the median for the remaining students. That’s why growth is only available for the two groups Iowa reports.</p>
-</div>
-<div><h3>How to read the scatterplot</h3>
-<p>Each dot is a school. The farther right it is, the larger the share of students who qualify for free or reduced-price lunch. The higher it is, the higher the result for the group you picked. Bigger dots mean more students took the test.</p>
-<p>Select a school to highlight it on the chart. The dots directly above and below it represent schools where about the same percentage of students qualify for free or reduced-price lunch. The line shows the general pattern across all the schools on the chart, giving more weight to schools with more students tested in the group you selected.</p>
-<p>Tap a dot or hover over it to see how far the school falls above or below the line. It’s worth checking several years, especially for small schools. In a group of 20 kids, one more kid meeting the cutoff changes the proficiency rate by 5 percentage points.</p>
-<p>The ± number gives a rough sense of the uncertainty due to group size. The charts leave out groups with fewer than 20 students. When Iowa withholds results for students who qualify, there’s usually no way to calculate results for the other group either.</p></div>
-<p class="cap"><a class="state-report" href="https://www.iaschoolperformance.gov/ECP/Home/Index">Iowa’s state report</a> · <span id="built"></span></p>
 </div>
 </div></section>
 </main>
@@ -326,13 +330,40 @@ let D, S, byYear = {}, bySchool = {}, years = [], col = {}, codeIdx = {};
 let st = {year:null, grp:'frl', meas:'p', subj:'math', level:'A', picks:[], focus:null, sort:'r', dir:-1, page:0, hl:null};
 let tmpHl = null, DL = null;
 let report = {title: 'Iowa schools by family income', order: null, notes: {}};
+// A shared link (?schools=…&year=…&group=…&measure=…&subject=…&level=…) wins over what this
+// browser saved; anything it leaves out keeps the saved value.
+const URLK = {group: ['grp', ['frl', 'non', 'all']], measure: ['meas', ['p', 'g']], subject: ['subj', ['ela', 'math']], level: ['level', ['A', 'E', 'M', 'H']]};
+const DEF = {grp: 'frl', meas: 'p', subj: 'math', level: 'A'};
+let fromUrl = {};
+try {
+  const q = new URLSearchParams(location.search);
+  for (const [n, [k, ok]] of Object.entries(URLK)) if (ok.includes(q.get(n))) fromUrl[k] = q.get(n);
+  if (/^\d{4}$/.test(q.get('year') || '')) fromUrl.year = +q.get('year');
+  if (q.has('schools')) fromUrl.codes = q.get('schools').split(',').filter(c => /^\d{1,8}$/.test(c)).map(c => c.padStart(8, '0')).slice(0, MAX);
+} catch (e) {}
 // isic3 since the level filter became optional; isic2 picks carry over without its level.
 try { const s3 = localStorage.getItem('isic3'); if (s3) Object.assign(st, JSON.parse(s3)); else { const s2 = JSON.parse(localStorage.getItem('isic2') || '{}'); delete s2.level; Object.assign(st, s2); } } catch (e) {}
 // isic-report2: the report is a list of chart keys drawn from the current settings.
+if (fromUrl.codes) { st.picks = []; st.focus = null; st.hl = null; }
+Object.assign(st, fromUrl);
 try { Object.assign(report, JSON.parse(localStorage.getItem('isic-report2') || '{}')); } catch (e) {}
 // Ranked tables were removed on 2026-12-18: drop them from saved reports.
 if (report.order) report.order = report.order.filter(k => !k.startsWith('rk|'));
-const save = () => { try { localStorage.setItem('isic3', JSON.stringify({grp:st.grp, meas:st.meas, subj:st.subj, level:st.level, year:st.year, from:st.from, picks:st.picks.map(p => ({code:S[p.si][0], c:p.c})), focus:st.focus != null ? S[st.focus][0] : null})); } catch (e) {} };
+const save = () => { syncUrl(); try { localStorage.setItem('isic3', JSON.stringify({grp:st.grp, meas:st.meas, subj:st.subj, level:st.level, year:st.year, from:st.from, picks:st.picks.map(p => ({code:S[p.si][0], c:p.c})), focus:st.focus != null ? S[st.focus][0] : null})); } catch (e) {} };
+// The address bar always holds a link to the current view, so copying it shares these schools.
+function shareUrl() {
+  const q = [];
+  if (st.picks.length) q.push('schools=' + st.picks.map(p => S[p.si][0]).join(','));
+  if (years.length && +st.year !== years[years.length - 1]) q.push('year=' + st.year);
+  for (const [n, [k]] of Object.entries(URLK)) if (st[k] !== DEF[k]) q.push(n + '=' + st[k]);
+  return location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash;
+}
+const syncUrl = () => { try { if (S) history.replaceState(history.state, '', shareUrl()); } catch (e) {} };
+async function copyLink() {
+  const url = new URL(shareUrl(), location.href).href;
+  try { await navigator.clipboard.writeText(url); toast('Link copied. It opens with these schools and settings.'); }
+  catch (e) { window.prompt('Copy this link:', url); }
+}
 const saveReport = () => { try { localStorage.setItem('isic-report2', JSON.stringify(report)); } catch (e) {} };
 
 /* ---------- helpers ---------- */
@@ -388,7 +419,7 @@ const dotSw = (c, s) => `<svg viewBox="0 0 16 16" aria-hidden="true">${shape(s, 
 async function load() {
   const res = await fetch('data.json');
   const reader = res.body.getReader(); let got = 0; const parts = [];
-  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $('find').textContent = 'Loading the state’s school data… ' + (got / 1e6).toFixed(1) + ' MB'; }
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $('ccap').textContent = 'Loading the state’s school data… ' + (got / 1e6).toFixed(1) + ' MB'; }
   const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
   D = JSON.parse(new TextDecoder().decode(buf));
   S = D.schools;
@@ -405,7 +436,6 @@ async function load() {
   const fromCodes = saved.length ? saved : (st.codes || []).map(code => ({code}));
   for (const p of fromCodes) { const si = codeIdx[p.code]; if (si != null && bySchool[si] && st.picks.length < MAX) st.picks.push({si, c: p.c != null && !st.picks.some(x => x.c === p.c) ? p.c : freeColor()}); }
   st.focus = st.focus != null && codeIdx[st.focus] != null ? codeIdx[st.focus] : (st.picks[0]?.si ?? null);
-  $('built').textContent = 'Built ' + D.built + '; the site checks weekly for a newly published year.';
   $('rtitle').value = report.title;
   bind(); renderAll();
   // In a Claude artifact, downloads go through the host; on the website they are ordinary
@@ -725,13 +755,12 @@ function renderAll() {
   $('level').value = st.level;
   renderPicked();
   const V = viewNow(), data = dataFor(V);
-  renderFinding(V, data);
   const t = tab();
   for (const id of TABS) $('v-' + id).hidden = id !== t;
   for (const a of document.querySelectorAll('nav.tabs a')) { if (a.hash.slice(1) === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   renderFromSel();
   const nrep = (report.order || []).filter(hasData).length;
-  $('reptab').textContent = nrep ? `Report (${nrep})` : 'Report';
+  $('reptab').textContent = nrep ? `Custom report (${nrep})` : 'Custom report';
   if (t === 'scatter') renderScatter(V, data);
   if (t === 'trends') renderTrends(V);
   if (t === 'school') renderSchool();
@@ -741,26 +770,14 @@ function renderAll() {
 
 function renderPicked() {
   $('picked').innerHTML = st.picks.length
-    ? '<span>Picked</span>' + st.picks.map(p => `<span class="chip">${dotSw(`var(--c${p.c})`, p.c)}<b>${esc(S[p.si][1])}</b><button data-rm="${p.si}" aria-label="Remove ${esc(S[p.si][1])}">×</button></span>`).join('') + '<button class="clear" id="clear">Clear all</button>'
+    ? '<span>Picked</span>' + st.picks.map(p => `<span class="chip">${dotSw(`var(--c${p.c})`, p.c)}<b>${esc(S[p.si][1])}</b><button data-rm="${p.si}" aria-label="Remove ${esc(S[p.si][1])}">×</button></span>`).join('') + '<button class="clear" id="share">Copy link to these schools</button><button class="clear" id="clear">Clear all</button>'
     : '<span class="hint">No schools picked yet. Search above, or click dots on the scatter chart.</span>';
 }
 
 const noGrowth = 'Iowa doesn’t report growth separately for this group. You can still compare proficiency, or select “All students” or “Low-income” to see growth.';
-function renderFinding(V, data) {
-  if (V.meas === 'g' && V.grp === 'non') { $('find').textContent = noGrowth; return; }
-  if (data.length <= 4) { $('find').textContent = 'Too few schools report this group for this year and level.'; return; }
-  const mid = data.filter(d => d.x >= 30 && d.x <= 50).map(d => d.v);
-  const set = mid.length >= 8 ? mid : data.map(d => d.v);
-  const lo = q(set, .1), hi = q(set, .9);
-  const scope = V.level === 'A' ? 'schools' : LVS[V.level];
-  const comparison = mid.length >= 8 ? `Consider just the ${scope} where 30% to 50% of students qualify for free or reduced-price lunch. ` : '';
-  const group = V.grp === 'frl' ? 'students who qualify' : V.grp === 'non' ? 'students who don’t qualify' : 'all students';
-  const measure = V.meas === 'p' ? `${SL[V.subj]} proficiency` : `median growth percentiles in ${SL[V.subj]}`;
-  $('find').textContent = comparison + `Among ${group}, ${measure} ranged from ${fmt(V, lo)} to ${fmt(V, hi)} across the middle 80% of ${comparison ? 'those schools' : 'schools shown'}.`;
-}
 
 function scatterCap(V, data) {
-  if (V.meas === 'g' && V.grp === 'non') return '';
+  if (V.meas === 'g' && V.grp === 'non') return noGrowth;
   const missing = V.picks.filter(p => !data.some(d => d.si === p.si)).length;
   return `${yearLabel(V.year)}, ${LVS[V.level]}. ${data.length} schools with at least 20 students in the group; dot size is students tested. Weighted average ${fmt(V, data.avg)}.` + (V.meas === 'g' ? ' Growth of 50 is typical for Iowa.' : '') + (missing ? ` ${missing} picked school${missing > 1 ? 's are' : ' is'} not shown: ${V.level === 'A' ? 'too few students in this group' : 'another level, or too few students in this group'}.` : '');
 }
@@ -1102,9 +1119,23 @@ function bind() {
   for (const [id, k] of [['grp','grp'],['meas','meas'],['subj','subj']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[k] = b.dataset.v; st.page = 0; renderAll(); });
   $('year').addEventListener('change', e => { st.year = +e.target.value; st.page = 0; renderAll(); });
   $('level').addEventListener('change', e => { st.level = e.target.value; st.page = 0; renderAll(); });
-  $('picked').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'clear') { st.picks = []; st.focus = null; st.hl = null; renderAll(); } else if (b.dataset.rm) toggle(+b.dataset.rm); });
+  $('picked').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'share') copyLink(); else if (b.id === 'clear') { st.picks = []; st.focus = null; st.hl = null; renderAll(); } else if (b.dataset.rm) toggle(+b.dataset.rm); });
   $('spick').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; st.focus = +b.dataset.f; renderSchool(); save(); });
   addEventListener('hashchange', renderAll);
+  {
+    const btn = $('info-btn'), pop = $('info-pop'), wrap = btn.parentElement;
+    let pinned = false, t;
+    const set = (open, pin) => { pinned = open && pin; pop.hidden = !open; btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => set(!pinned, true));
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      for (const el of [btn, pop]) {
+        el.addEventListener('pointerenter', () => { clearTimeout(t); if (!pinned) set(true, false); });
+        el.addEventListener('pointerleave', () => { if (!pinned) t = setTimeout(() => set(false), 150); });
+      }
+    }
+    document.addEventListener('pointerdown', e => { if (!pop.hidden && !wrap.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
+  }
 
   // legend highlight on the trends tab
   $('tkey').addEventListener('click', e => { const b = e.target.closest('button.lg'); if (!b) return; const k = +b.dataset.k; st.hl = st.hl === k ? null : k; applyHl(); });
@@ -1251,7 +1282,7 @@ function bind() {
   addEventListener('claude:export', e => e.detail.setRows('#scatter', dataFor(viewNow()).slice().sort((a, b) => a.s[1].localeCompare(b.s[1])).map(d => ({School: d.s[1], District: d.s[2], 'Low-income share': Math.round(d.x) + '%', Result: fmt(viewNow(), d.v), '±': Math.round(d.moe), Students: d.n}))));
 }
 
-load().catch(err => { $('find').textContent = 'Could not load the data: ' + err.message; });
+load().catch(err => { $('ccap').textContent = 'Could not load the data: ' + err.message; });
 }
 </script>
 </body>
