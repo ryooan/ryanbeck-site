@@ -27,6 +27,10 @@ python tools/iowa-schools/update.py              # add new years
 
 ## When a new year fails the checks
 
+A year whose download page lists no schools is never marked `.complete` (the weekly run tries again),
+and `test_output.py` fails if any downloaded year other than 2020 (no spring test) is missing from
+the build, so an empty year can't be committed as "added".
+
 Usually the state changed a label or a test. 2026 is the example: "Percent Proficient"
 became "Meeting Grade-Level Expectations" when Iowa LEAD replaced ISASP. Fix
 `build_data.py`, and if a new test started, add a break in `panelOpts` in the page
