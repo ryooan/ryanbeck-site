@@ -357,7 +357,9 @@
     if (trend && !trend.suppressed && trendOn) {
       keys.push({ label: opt.trend.label || 'Trend', color: TREND, dash: true });
     }
-    if (opt.band && opt.band.label) {
+    /* Only when a shaded band is actually in the exported window: the 1Y
+       debt chart outside a suspension has none to explain. */
+    if (opt.band && opt.band.label && clone.querySelector('.plot-band')) {
       keys.push({ label: opt.band.label, color: null, band: true });
     }
 
@@ -676,7 +678,9 @@
       /* With the trend showing, the axis has to reach the projection or the
          forecast falls off the end. Turning it off refits to the data. */
       t1 = (trendOn && trend && trend.endT > fullT1) ? trend.endT : fullT1;
-      t0 = (r.d === Infinity) ? fullT0 : Math.max(fullT0, t1 - r.d * DAY);
+      /* The window is measured back from the last DATA point, not from the
+         projection's end: "1Y" means a year of data, plus the forecast. */
+      t0 = (r.d === Infinity) ? fullT0 : Math.max(fullT0, fullT1 - r.d * DAY);
 
       shown = series.map(function (s) {
         if (!s.on) return [];
@@ -750,6 +754,9 @@
     var tip = document.createElement('div');
     tip.className = 'plot-tip';
     tip.setAttribute('role', 'status');
+    /* Announced for keyboard use only; re-announcing on every pointermove
+       floods a screen reader. */
+    tip.setAttribute('aria-live', 'off');
     tip.hidden = true;
     host.appendChild(figure);
     host.appendChild(tip);
@@ -867,7 +874,8 @@
     }
 
     var fileName = slugify(opt.title || opt.slug);
-    var pageUrl = opt.slug
+    var pageUrl = opt.home ? location.origin + opt.home
+      : opt.slug
       ? location.origin + location.pathname + '#' + opt.slug
       : location.href;
     var embedUrl = opt.embed ? location.origin + opt.embed : null;
@@ -883,8 +891,11 @@
 
     if (embedUrl) {
       shareBtn('Embed', 'Copy an iframe for this chart', function () {
+        /* Tall enough for the chart as drawn here, plus the embed page's
+           own margins; a fixed 460 put the legend behind a scrollbar. */
+        var h = Math.max(480, Math.ceil(host.getBoundingClientRect().height) + 48);
         var snippet = '<iframe src="' + embedUrl + '" width="100%" '
-          + 'height="460" style="border:0" loading="lazy" '
+          + 'height="' + h + '" style="border:0" loading="lazy" '
           + 'title="' + (opt.title || 'Chart') + '"></iframe>';
         copyText(snippet, function (ok) {
           if (ok) return say('Embed code copied');
@@ -999,7 +1010,7 @@
         if (bx1 <= bx0) return;
         svg.appendChild(el('rect', {
           x: bx0, y: m.t, width: Math.max(1, bx1 - bx0), height: ih,
-          fill: pal.ink, opacity: 0.07
+          fill: pal.ink, opacity: 0.07, 'class': 'plot-band'
         }));
       });
 
@@ -1153,9 +1164,16 @@
       return lo;
     }
 
+    /* The first series still showing. drawn[0] is empty once its series is
+       hidden from the legend, which used to switch the readout off. */
+    function refSeries() {
+      for (var k = 0; k < drawn.length; k++) if (drawn[k] && drawn[k].length) return drawn[k];
+      return null;
+    }
+
     function show(t) {
-      if (!drawn.length || !drawn[0].length) return;
-      var ref = drawn[0];
+      var ref = refSeries();
+      if (!ref) return;
       var i = nearestIndex(ref, t);
       var at = ref[i].t;
       geom.cursor.setAttribute('x1', geom.sx(at));
@@ -1218,7 +1236,8 @@
     figure.addEventListener('focus', function () { show(host.__at || t1); });
     figure.addEventListener('blur', hide);
     figure.addEventListener('keydown', function (e) {
-      var ref = drawn[0];
+      tip.setAttribute('aria-live', 'polite');
+      var ref = refSeries();
       if (!ref || !ref.length) return;
       var i = nearestIndex(ref, host.__at || t1);
       if (e.key === 'ArrowRight') i = Math.min(ref.length - 1, i + 1);

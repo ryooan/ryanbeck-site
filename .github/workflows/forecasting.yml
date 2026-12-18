@@ -18,7 +18,7 @@ on:
     - cron: '17 11 * * *'          # daily        - debt limit
     - cron: '32 12 * * 2'          # Tuesdays     - flu, bird flu
     - cron: '47 13 3 * *'          # 3rd monthly  - refugees, semiconductors
-    - cron: '5 14 5 1,4,7,10 *'    # quarterly    - SEC revenues
+    - cron: '5 14 20 2,5,8,11 *'   # quarterly    - SEC revenues, after the 10-Q/10-K filings land
   workflow_dispatch:
     inputs:
       only:
@@ -59,7 +59,7 @@ jobs:
               '17 11 * * *')       list="debt_limit" ;;
               '32 12 * * 2')       list="flusight hpai covid_admissions" ;;
               '47 13 3 * *')       list="refugees semiconductors" ;;
-              '5 14 5 1,4,7,10 *') list="faamg" ;;
+              '5 14 20 2,5,8,11 *') list="faamg" ;;
               # Any other trigger (workflow_dispatch with no input) runs the
               # live set. The historical fetchers are deliberately absent from
               # every cron: their sources are frozen, so a schedule would burn
@@ -101,7 +101,13 @@ jobs:
             exit 0
           fi
           git commit -m "Forecasting data: refresh ${{ steps.pick.outputs.list }}"
-          git push
+          # Someone (Ryan, or the other data workflow) may have pushed since
+          # checkout; a plain push would then be rejected and the data lost.
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin master && git push; then break; fi
+            if [ "$i" = 4 ]; then echo "::error::push failed after 4 tries"; exit 1; fi
+            sleep $((i * 15))
+          done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # Surface a partial failure as a failed run, but only after the sources

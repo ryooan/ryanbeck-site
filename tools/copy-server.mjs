@@ -116,7 +116,9 @@ function writeEdits(edits) {
   for (const name of readdirSync(COPY)) {
     if (!name.endsWith('.md') || name === 'README.md') continue;
     const path = join(COPY, name);
-    const src = readFileSync(path, 'utf8');
+    /* CRLF stripped, or BLOCK_RE ("-->\n") never matches a Windows checkout
+       and the save reports "Nothing changed." */
+    const src = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
     let out = src;
     for (const [id, text] of Object.entries(edits)) {
       const m = BLOCK_RE(id).exec(out);
@@ -172,6 +174,24 @@ const server = createServer(async (req, res) => {
   if (!/^(::1|::ffff:127\.0\.0\.1|127\.0\.0\.1)$/.test(ip)) {
     res.writeHead(403).end('local only');
     return;
+  }
+  /* Loopback is not enough: any web page open in this browser can POST to
+     127.0.0.1, and DNS rebinding can make a foreign name resolve here. The
+     editor's own requests carry our Host, our Origin and a JSON body; a
+     cross-site "simple" request cannot send application/json without a
+     preflight, which this server never answers. */
+  if (req.url.startsWith('/__copy/') && req.method === 'POST') {
+    const host = req.headers.host || '';
+    const origin = req.headers.origin;
+    const okHost = new RegExp(`^(localhost|127\\.0\\.0\\.1):${PORT}$`);
+    if (!okHost.test(host)
+        || (origin && origin !== `http://${host}`)
+        || !/^application\/json\b/i.test(req.headers['content-type'] || '')) {
+      /* Drain the body first, or the socket can close before the 403 lands. */
+      req.resume();
+      req.on('end', () => res.writeHead(403).end('editor requests only'));
+      return;
+    }
   }
 
   if (req.url === '/__copy/editor.js') {

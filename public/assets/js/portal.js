@@ -35,6 +35,14 @@
     }, 3600);
   }
 
+  /* Keyboard focus stands the cycle down too, and lights only the focused
+     door: the clip-path crops away any focus outline, so the glow IS the
+     focus indicator, and a cycle still lighting other doors hid it. */
+  cycle.forEach(function (p, k) {
+    p.addEventListener('focus', function () { hovered = true; i = k; wake(k); });
+    p.addEventListener('blur', function () { hovered = false; });
+  });
+
   if (canHover) {
     cycle.forEach(function (p) {
       p.addEventListener('pointerenter', function () { hovered = true; wake(-1); });

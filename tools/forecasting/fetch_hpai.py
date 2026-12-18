@@ -74,7 +74,7 @@ def run():
             raise FetchError("column %r missing; the export view changed. "
                              "Columns seen: %s" % (col, list(rows[0])))
 
-    weeks = {}
+    weeks, unreadable = {}, 0
     for r in rows:
         raw = (r.get(DATE_COL) or "").strip()[:10]
         try:
@@ -82,6 +82,8 @@ def run():
         except ValueError:
             continue
         n = count(r.get(BIRDS_COL))
+        if n == 0 and (r.get(BIRDS_COL) or "").replace(",", "").strip() not in ("", "0"):
+            unreadable += 1
         # APHIS labels non-commercial flocks under WOAH categories; anything
         # not explicitly Commercial is counted as backyard, which is how the
         # old dashboard split them.
@@ -96,6 +98,11 @@ def run():
 
     if not weeks:
         raise FetchError("no parseable confirmation dates")
+    # Blank counts are normal; counts that are present but unreadable mean the
+    # export changed format (e.g. "231.4K"), and would chart as zero birds.
+    if unreadable > max(5, len(rows) // 50):
+        raise FetchError("%d of %d bird counts could not be read; the export's "
+                         "number format changed" % (unreadable, len(rows)))
 
     out, running = [], 0
     for wk in sorted(weeks):

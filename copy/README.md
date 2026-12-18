@@ -55,12 +55,12 @@ becomes what is on the site.
   can be added; they were left out to keep this a prose review.
 - **The blog's post titles from Substack.** Those come from the feed.
 
-## The two pages that must agree
+## The about page
 
-`05-about.md` and `06-about-plain.md` are the same words twice — the book
-version of the about page and the plain-HTML version linked from its
-colophon. **Nothing keeps them in sync.** Change a sentence in one and change
-it in the other.
+`05-about.md` is the book. The plain about page (`about-plain.html`) is
+generated from it by `tools/build-about-plain.mjs`, so it has no copy file of
+its own: edit the book and the plain page follows. (`06-about-plain.md` was a
+stale leftover from before that, and is gone since 2026-12-18.)
 
 ## If something goes wrong
 

@@ -7,9 +7,10 @@
  * WHY THIS EXISTS, AND WHY IT IS URGENT. Ryan is pointing ryanbeckauthor.com
  * at this site. The moment that DNS changes, the old site stops answering and
  * every inbound link to nineteen posts breaks. So the old site is captured
- * here first and served at the same paths under /ryanbeckauthor/, which means
- * /2021/08/27/Afghanistan-Uncertainty.html can be redirected to
- * /ryanbeckauthor/2021/08/27/Afghanistan-Uncertainty.html and keep working.
+ * here first and served at the same paths under /ryanbeckauthor/. Old dated
+ * post URLs (/2021/08/27/Afghanistan-Uncertainty.html) go to the modern
+ * /posts/ articles: tools/build-blog.py writes those rules, above this
+ * block's /20xx/* wildcards, which only catch whatever else was there.
  *
  * WHY IT CRAWLS RATHER THAN BUILDS. The Jekyll source is right here, in
  * projects/personal/forecasting-source (misleadingly named -- it is the whole
@@ -155,6 +156,17 @@ async function main() {
   console.log(`Seeding ${seeds.length} candidate paths from the Jekyll source`);
   queue.push(...seeds);
 
+  /* Once ryanbeckauthor.com points at THIS site, a crawl would capture the
+     new site (or nothing) after deleting the archive. GitHub Pages served the
+     old one; refuse to touch the archive unless that is still who answers. */
+  const probe = await fetch(BASE + '/', { redirect: 'follow' });
+  if (!/github/i.test(probe.headers.get('server') || '')) {
+    console.error(`${BASE} is no longer served by GitHub Pages `
+      + `(server: ${probe.headers.get('server')}); the old site is gone. `
+      + 'Not touching public/ryanbeckauthor/.');
+    process.exit(1);
+  }
+
   if (!DRY) {
     if (existsSync(OUT)) rmSync(OUT, { recursive: true });
     mkdirSync(OUT, { recursive: true });
@@ -227,9 +239,16 @@ async function main() {
      pages do. Emitted as a delimited block so re-running replaces it. */
   const rewrites = pages
     .filter((p) => !extname(p.path.split('?')[0]) || p.path.endsWith('/'))
-    .map((p) => {
+    .flatMap((p) => {
       const from = PREFIX + p.path.replace(/\/$/, '');
-      return `${(from || PREFIX).padEnd(58)} ${PREFIX}/${p.rel}   200`;
+      /* A folder's index page (vaccines/) uses RELATIVE links, so it has to
+         be served at the slash URL; the bare one 301s there. Served without
+         the slash, its styles.css resolved to the archive root's stylesheet. */
+      if (p.path.endsWith('/') && p.path !== '/') {
+        return [`${(from + '/').padEnd(58)} ${PREFIX}/${p.rel}   200`,
+                `${from.padEnd(58)} ${from}/   301`];
+      }
+      return [`${(from || PREFIX).padEnd(58)} ${PREFIX}/${p.rel}   200`];
     });
   rewrites.unshift(`${PREFIX.padEnd(58)} ${PREFIX}/index.html   200`);
 
@@ -246,6 +265,7 @@ async function main() {
      once per rule at boot -- forty lines of it. */
   const incoming = [
     pad('/works', `${PREFIX}/works.html   301`),
+    pad('/vaccines', `${PREFIX}/vaccines/   301`),
     ...pages
       .filter((p) => p.path.startsWith('/forecasting/')
                   && p.path.endsWith('.html'))

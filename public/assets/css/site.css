@@ -343,6 +343,9 @@ body.hall-page{
    the same color as the paper, so there's nothing to see out there anyway. */
 @media (max-width:760px) and (orientation:portrait){
   body.hall-page{overflow-x:hidden}
+  /* The body alone is not enough everywhere (older iOS Safari pans the
+     152%-wide artwork); clip at the root too. */
+  html:has(body.hall-page){overflow-x:clip}
   .hall{width:152%;margin-left:-26%}
   .hall-mark{width:84vw}
 }

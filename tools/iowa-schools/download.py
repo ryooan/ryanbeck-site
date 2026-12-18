@@ -94,6 +94,12 @@ def main(years):
         (out / "schools_page.html").write_text(page, encoding="utf-8")
         # Only selectedSchools inputs: the container's regex also reaches the measure checkboxes.
         schools = re.findall(r'name="selectedSchools\[\d+\]\.isSelected"[^>]*type="checkbox" value="(\d+)"', page)
+        if not schools:
+            # Never mark a year complete with nothing in it: the state may have
+            # changed its page markup, or listed the year before posting data.
+            # Without .complete the next weekly run simply tries again.
+            raise SystemExit(f"{year}: no schools found on the download page; "
+                             "the page markup may have changed. Nothing marked complete.")
         measures = labels_after_inputs(page, "checkboxesMeasures")
         # Labels differ across years (older years say "Proficiency"), so match by pattern.
         keys = [v for v, t in measures if WANTED_RE.search(t) and not SKIP_RE.search(t)]

@@ -113,6 +113,10 @@ def run():
         raise FetchError("no fiscal-year sheets in the workbook")
 
     report_date = as_of(wb[years[-1]])
+    if report_date is None:
+        # Without it the trailing unpublished months come through as zeros and
+        # draw admissions collapsing; fail rather than publish that.
+        raise FetchError("no 'as of' report date found in the %s sheet header" % years[-1])
     long_totals = cumulative_totals(wb)
 
     monthly, annual = [], []

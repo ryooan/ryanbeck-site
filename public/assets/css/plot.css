@@ -486,9 +486,9 @@ body.dash-page{ --maxw:1460px; }
     border-left:0;
     padding-bottom:10px;
     /* Let the row bleed to the screen edges so it reads as scrollable. */
-    margin:0 -20px;
-    padding-left:20px;
-    padding-right:20px;
+    margin:0 calc(-1 * clamp(18px,4vw,40px));
+    padding-left:clamp(18px,4vw,40px);
+    padding-right:clamp(18px,4vw,40px);
     scrollbar-width:thin;
   }
   .dash-nav li a{

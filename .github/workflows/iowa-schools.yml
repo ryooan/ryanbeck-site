@@ -76,7 +76,13 @@ jobs:
             exit 0
           fi
           git commit -m "Iowa schools data: add ${{ steps.update.outputs.years }}"
-          git push
+          # Someone (Ryan, or the other data workflow) may have pushed since
+          # checkout; a plain push would then be rejected and the data lost.
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin master && git push; then break; fi
+            if [ "$i" = 4 ]; then echo "::error::push failed after 4 tries"; exit 1; fi
+            sleep $((i * 15))
+          done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
   deploy:

@@ -76,8 +76,21 @@ def build():
                 if target:
                     resolved = target + ("#" + urlsplit(resolved).fragment if urlsplit(resolved).fragment else "")
                 element[attr] = resolved
+        # The page's <h1> is the post title. The old site rendered markdown
+        # headings inside the post as <h1> too (up to 8 per page), so every
+        # heading in the body moves down one level.
+        for level in range(5, 0, -1):
+            for h in body.find_all(f"h{level}"):
+                h.name = f"h{level + 1}"
+        # An iframe needs a title for screen readers.
+        for frame in body.find_all("iframe"):
+            if not frame.get("title"):
+                host = urlsplit(frame.get("src", "")).netloc or "another site"
+                frame["title"] = f"Embedded content from {host}"
         content = body.decode_contents()
-        description = re.sub(r"\s+", " ", body.get_text(" ", strip=True))[:180]
+        text = re.sub(r"\s+", " ", body.get_text(" ", strip=True))
+        # Cut at a word, not mid-word, for search snippets.
+        description = text if len(text) <= 180 else text[:180].rsplit(" ", 1)[0] + "…"
         neighbors = []
         if i + 1 < len(posts):
             neighbors.append(f'<a href="{posts[i+1]["route"]}">Older: {html.escape(posts[i+1]["title"])}</a>')
@@ -108,18 +121,31 @@ def build():
 
     path = PUBLIC / "_redirects"
     text = path.read_text(encoding="utf-8")
+    # Old dated URLs (as they arrive once ryanbeckauthor.com points here) go
+    # to the modern article. Plain rules, so they sit in this block, above the
+    # archive's /2019/* ... /2023/* wildcards, and win over them. Cloudflare
+    # matches the raw path, so each spelling needs its own line: the .html
+    # path, its percent-encoded form (' and parentheses), and the extensionless
+    # form GitHub Pages also answered. The prefixed /ryanbeckauthor/ copies are
+    # untouched, so the old site stays explorable.
+    incoming = []
     for post in posts:
-        incoming = post["old"].removeprefix("/ryanbeckauthor")
-        # Preserve prefixed archive URLs so the old site remains explorable.
-        for spelling in (incoming, quote(incoming, safe="/")):
-            text = re.sub(r'^' + re.escape(spelling) + r'\s+\S+\s+301$',
-                          spelling + ' ' + post["route"] + ' 301', text, flags=re.M)
+        old = post["old"].removeprefix("/ryanbeckauthor")
+        spellings = {old, quote(old, safe="/"), old.removesuffix(".html"),
+                     quote(old, safe="/").removesuffix(".html")}
+        for s in sorted(spellings):
+            incoming.append(f'{s} {post["route"]} 301')
     start, end = "# >>> migrated blog", "# <<< migrated blog"
-    block = start + "\n" + "\n".join(redirects) + "\n" + end
+    block = (start + "\n" + "\n".join(redirects)
+             + "\n# Old dated URLs from ryanbeckauthor.com\n" + "\n".join(incoming)
+             + "\n" + end)
     if start in text:
         text = text[:text.index(start)] + block + text[text.index(end) + len(end):]
     else:
-        text += "\n" + block + "\n"
+        # Before the archive block, whose wildcards must stay below every plain rule.
+        archive = "# >>> ryanbeckauthor archive"
+        at = text.index(archive) if archive in text else len(text)
+        text = text[:at] + block + "\n\n" + text[at:]
     path.write_text(text, encoding="utf-8")
     sitemap = PUBLIC / "sitemap.xml"
     xml = sitemap.read_text(encoding="utf-8")

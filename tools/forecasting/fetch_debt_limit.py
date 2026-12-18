@@ -80,6 +80,7 @@ def build(raw):
     subject = collections.defaultdict(float)
     limit = {}
     seen = collections.defaultdict(set)
+    unknown = collections.defaultdict(set)
 
     for r in raw:
         d, catg = r["record_date"], r["debt_catg"]
@@ -92,6 +93,18 @@ def build(raw):
             seen[d].add(catg)
         elif catg == LIMIT_CATG:
             limit[d] = v
+        else:
+            unknown[d].add(catg)
+
+    # An absent ceiling row is read as a suspension, so a RENAMED category
+    # would quietly turn every new day into "suspended". Any category we do not
+    # recognize in recent data stops the run instead. (Checked 2026-12-18: the
+    # last 60 days carry exactly the five known categories.)
+    recent = sorted(subject)[-60:]
+    strange = sorted({c for d in recent for c in unknown.get(d, ())})
+    if strange:
+        raise FetchError("unrecognized debt categories %s; Treasury renamed "
+                         "or added one" % strange)
 
     out = []
     for d in sorted(subject):

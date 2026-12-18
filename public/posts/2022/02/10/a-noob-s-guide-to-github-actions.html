@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Noob&#x27;s Guide to Github Actions · Ryan Beck</title>
-<meta name="description" content="I have a few Rmarkdown scripts that I’ve created to visualize data for forecasting. I host them on Github so they appear as html pages on my website . I’ve been looking for a way t">
+<meta name="description" content="I have a few Rmarkdown scripts that I’ve created to visualize data for forecasting. I host them on Github so they appear as html pages on my website . I’ve been looking for a way…">
 <link rel="canonical" href="https://ryanrobertbeck.com/posts/2022/02/10/a-noob-s-guide-to-github-actions">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A Noob&#x27;s Guide to Github Actions · Ryan Beck">
-<meta property="og:description" content="I have a few Rmarkdown scripts that I’ve created to visualize data for forecasting. I host them on Github so they appear as html pages on my website . I’ve been looking for a way t">
+<meta property="og:description" content="I have a few Rmarkdown scripts that I’ve created to visualize data for forecasting. I host them on Github so they appear as html pages on my website . I’ve been looking for a way…">
 <meta property="og:url" content="https://ryanrobertbeck.com/posts/2022/02/10/a-noob-s-guide-to-github-actions">
 <meta property="og:image" content="https://ryanrobertbeck.com/assets/og.jpg">
 <link rel="icon" href="/favicon.ico">
@@ -37,7 +37,7 @@
 
 
 <p>I have a few Rmarkdown scripts that I’ve created to visualize data for forecasting. I host them on Github so they appear as html <a href="/ryanbeckauthor/forecasting/Virginia_Vaccinations.html">pages</a> on my <a href="/ryanbeckauthor/forecasting/Virginia_Vaccinations.html">website</a>. I’ve been looking for a way to automatically render those Rmarkdown files every day instead of manually running and uploading the updated html file to Github, and someone suggested I try Github Actions. This turned out to be the perfect solution, but it took a lot of head scratching and confusion on my part to get it going. So here I’m documenting in detail everything I learned from the perspective of a novice muddling through it. There are other guides out there from people who have more knowledge of Github, Github Actions, and R, but as I looked at these guides I felt that there were gaps where they were either discussing things above my level of understanding or things didn’t apply to my situation. I’m hoping that by documenting what I’ve learned here it will help other noobs learn and setup their own Github Actions more quickly, and also that I’ll be able to use this guide myself when I inevitably forget how my setup works.</p>
-<h1 id="references-and-helpful-sources">References and Helpful Sources</h1>
+<h2 id="references-and-helpful-sources">References and Helpful Sources</h2>
 <p>Before digging in, a few things are worth mentioning and linking up front so they can be referred to. First are the guides I used to piece this all together. I’ve included a TL;DR as well, if the TL;DR sounds like it fits perfectly with what you need to do feel free to jump on over and ignore everything else I have to say.</p>
 <ul>
 <li>Source: <a href="https://blog--simonpcouch.netlify.app/blog/r-github-actions-commit/">Running R Scripts on a Schedule with GitHub Actions</a>
@@ -85,7 +85,7 @@
 <li><a href="https://github.com/ryooan/ryooan.github.io/tree/master/.github/workflows">My Github workflows</a>. That’s a link to my Workflows folder containing the .yaml files that are my Github Actions. This may be handy if you want to follow along with an existing example.<br/>
 <br/></li>
 </ul>
-<h1 id="first-step---making-a-simple-package">First Step - Making a Simple Package</h1>
+<h2 id="first-step---making-a-simple-package">First Step - Making a Simple Package</h2>
 <p>Once you have an R file you want to regularly run using Github Actions, whether it’s a script or an Rmarkdown document, the first thing you need to do is make a package. This is simpler than it might sound. There are <a href="https://r-pkgs.org/package-structure-state.html">several different package formats</a>, but we only care about the simplest one. It’s essentially your R file placed in a folder with a few other basic files nearby. You make a folder, name it what you want your package name to be, and the inside of that folder will end up looking like this:</p>
 <figure>
 <img alt="Package Folder Structure" src="/ryanbeckauthor/assets/github-1.png" style="width:50%; margin:auto; display:block"/>
@@ -102,9 +102,9 @@
 <p>Once you’re done editing the DESCRIPTION file you can save it as a .txt file and then rename it to delete the .txt extension. The NAMESPACE file in my packages just contains this: exportPattern(“^[[:alpha:]]+”). I don’t know what that means or what that does. <a href="https://methodsblog.com/2015/11/30/building-your-first-r-package/#:~:text=The%20NAMESPACE%20file%20allows%20R,use%20them%20in%20your%20code.">According to this</a> it’s just something that helps R packages talk to each other. The text in that file was just what was there when I generated a package in RStudio. I don’t think we really need the file, but it doesn’t seem to be hurting anything either so I left it there.</p>
 <p>Side note: When creating a typical R package for others to use, you’re generally <a href="https://stackoverflow.com/questions/64737686/why-library-or-require-should-not-be-used-in-a-r-package">not supposed to leave library() calls in your R script</a>. It sounds like this can create errors for package users. However, I don’t think we care about this because our intent isn’t to distribute the package for others to use, we just want to put our R file in a package so it will be run automatically. If you intend to create a more traditional R package for distribution and others to use you probably need to take a deeper look at whether you’re following the appropriate best practices.</p>
 <p>Once the files are edited, your package folder is named appropriately, and your R file is placed in the “R” folder the next step is to upload the package to Github. Just place it wherever in your Github repository you like.</p>
-<h1 id="create-a-githubworkflows-directory">Create a .Github/Workflows Directory</h1>
+<h2 id="create-a-githubworkflows-directory">Create a .Github/Workflows Directory</h2>
 <p>Make a new folder called “.Github” in the root directory of your repository. It has to be in the root, otherwise it won’t work. Then in the “.Github” folder make a folder called “Workflows”. This is where the .yaml files that define the workflows to be completed automatically will go. You can see the .Github/Workflows directory in <a href="https://github.com/ryooan/ryooan.github.io">my repository</a> for an example.</p>
-<h1 id="create-a-github-action">Create a Github Action</h1>
+<h2 id="create-a-github-action">Create a Github Action</h2>
 <p>Next we’ll create the .yaml file that will define the Github Action. I’ll walk line by line through mine and try to explain my understanding of what each is doing.</p>
 <figure>
 <img alt="Github Action Lines 1 through 16" src="/ryanbeckauthor/assets/github-3.png" style="width:95%; margin:auto; display:block"/>
@@ -160,7 +160,7 @@
 <figcaption>Github Action Lines 82 through 88</figcaption>
 </figure>
 <p>Finally, the last step starting on line 82 just creates some session info logging for us. Not entirely sure how it works and I don’t think I’ve really used it, but might be helpful for anyone trying to troubleshoot stuff.</p>
-<h1 id="monitoring-and-troubleshooting">Monitoring and Troubleshooting</h1>
+<h2 id="monitoring-and-troubleshooting">Monitoring and Troubleshooting</h2>
 <p>That’s pretty much the breakdown of the Github actions. The last useful thing to know is that Github logs each step of your action as it executes, and you can look through that to see where things went wrong. The top menu on Github has an “Actions” tab that you can look at to see the status of your actions.</p>
 <figure>
 <img alt="Github Actions Tab" src="/ryanbeckauthor/assets/github-8.png" style="width:95%; margin:auto; display:block"/>
@@ -177,7 +177,7 @@
 <figcaption>Github Workflow Log</figcaption>
 </figure>
 <p>You can expand each step and see a log of what happened. If your Github action failed you can check out the first one that shows up with a red X and try to diagnose why from that. If you’re having trouble I suggest making changes and then setting a cron schedule to run the action every 10 minutes so the action will trigger again soon and you can see if your changes have managed to fix things.</p>
-<h1 id="okay-bye">Okay Bye</h1>
+<h2 id="okay-bye">Okay Bye</h2>
 <p>That’s pretty much everything I’ve managed to figure out when trying to make a working Github Action. So far it’s been successful, I have two Github Actions in my “workflows” folder and they run without errors once per day on their own. If you’ve made it this far I hope this has helped you!</p>
 </div>
     <nav class="article-neighbors" aria-label="Other posts"><a href="/posts/2021/08/27/afghanistan-uncertainty">Older: Afghanistan Uncertainty</a>
@@ -191,6 +191,7 @@
     <span><a href="/">← back to the hall</a></span>
     <span><a href="mailto:ryanbeckauthor@gmail.com">ryanbeckauthor@gmail.com</a></span>
   </div>
+<div class="wrap"><a href="/privacy">Privacy</a></div>
 </footer>
 </body>
 </html>

@@ -86,8 +86,12 @@ def raw_entries(cik):
     for tag in TAGS:
         try:
             d = get_json(URL % (cik, tag))
-        except FetchError:
-            continue                    # company never used this tag
+        except FetchError as e:
+            # Only a 404 means "this company never used this tag". A timeout
+            # or 5xx falling through here silently swapped in a fallback tag.
+            if "HTTP 404" not in str(e):
+                raise
+            continue
         for x in d.get("units", {}).get("USD", []):
             s_, e_ = x.get("start"), x.get("end")
             if not s_ or not e_:
@@ -134,8 +138,10 @@ def full_years(cik, tag):
     """{fiscal_year: (end_date, value)} for one company and one tag."""
     try:
         d = get_json(URL % (cik, tag))
-    except FetchError:
-        return {}                       # company never used this tag
+    except FetchError as e:
+        if "HTTP 404" not in str(e):     # only a 404 means "never used this tag"
+            raise
+        return {}
     out = {}
     for x in d.get("units", {}).get("USD", []):
         if x.get("form") != "10-K" or x.get("fp") != "FY":

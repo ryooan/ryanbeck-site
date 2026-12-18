@@ -168,6 +168,9 @@
               ? 'No copy fields were found for this dashboard page. '
                 + 'Page introductions and chart titles should be editable; '
                 + 'data dates, status words and row counts are computed.'
+              : /^\/(about-plain|posts\/)/.test(location.pathname)
+              ? 'This page is generated (the plain about page from the book, '
+                + 'posts from the archived originals), so it is not edited here.'
               : 'If you can see copy on this page, that is a bug \u2014 say so.')
           + '</p>';
         return;

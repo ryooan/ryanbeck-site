@@ -17,9 +17,23 @@ const ROOT = resolve('public');
    walked. Links INTO it from the live pages are still checked, because those
    are ours. */
 const ARCHIVE = 'ryanbeckauthor';
-const SERVICE_ROUTES = new Set(['/mtg-cheat-sheet/', '/march-madness/']);
-/* Answered by worker/index.js, not a file: Igor's tagged install and Lab links (2026-12-08). */
-const WORKER_PATHS = new Set(['/igor/add', '/igor/me', '/igor/discord']);
+/* Paths the Worker answers (Igor's links, the app routes, /api/*), read from
+   wrangler.toml's run_worker_first rather than kept by hand: a hand list here
+   once passed a link to /igor/me one deploy before the Worker routed it. */
+const WORKER_FIRST = (readFileSync(resolve('wrangler.toml'), 'utf8')
+  .match(/run_worker_first\s*=\s*\[([^\]]*)\]/) || [, ''])[1]
+  .match(/"[^"]+"/g)?.map((s) => s.slice(1, -1)) || [];
+const workerAnswers = (path) => WORKER_FIRST.some((p) => p.endsWith('/*')
+  ? path.startsWith(p.slice(0, -1)) : path === p);
+
+/* html_handling = "none": a URL that is not a file is served only if a plain
+   _redirects rule names it exactly. A directory on disk is NOT enough (that
+   passed /ryanbeckauthor/vaccines/, a live 404), nor is a pretty URL whose
+   .html exists but has no rule. */
+const RULES = new Set(readFileSync(join(ROOT, '_redirects'), 'utf8').split(/\r?\n/)
+  .map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+  .map((l) => l.split(/\s+/)[0]).filter((s) => !/[*:]/.test(s)));
+const isFile = (p) => { try { return statSync(p).isFile(); } catch { return false; } };
 
 function walk(dir) {
   const out = [];
@@ -38,10 +52,9 @@ for (const page of pages) {
   const html = readFileSync(join(ROOT, page), 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   for (const ref of refs) {
-    if (SERVICE_ROUTES.has(ref)) continue;
-    if (/^(https?:|mailto:|data:|#|\/api\/)/.test(ref)) continue;
+    if (/^(https?:|mailto:|data:|#)/.test(ref)) continue;
     let clean = ref.split('#')[0].split('?')[0];
-    if (!clean || WORKER_PATHS.has(clean)) continue;
+    if (!clean) continue;
     /* A relative href resolves against the page's own directory, not the
        root. Treating them all as root-relative passed subdirectory links
        that would 404 in a browser. */
@@ -50,11 +63,12 @@ for (const page of pages) {
        literal comparison called every one of them broken. The server itself
        redirects the encoded form to the decoded one and serves it. */
     try { clean = decodeURIComponent(clean); } catch { /* leave as-is */ }
-    const target = clean.startsWith('/')
-      ? join(ROOT, clean)
-      : join(ROOT, dirname(page), clean);
-    const pretty = ['', '.html'].some((ext) => existsSync(target + ext));
-    if (!pretty) problems.push(`${page} -> ${ref}`);
+    const urlPath = clean.startsWith('/')
+      ? clean
+      : '/' + join(dirname(page), clean).split('\\').join('/').replace(/^\.\//, '');
+    const target = join(ROOT, urlPath);
+    const ok = isFile(target) || RULES.has(urlPath) || workerAnswers(urlPath);
+    if (!ok) problems.push(`${page} -> ${ref}`);
   }
 }
 

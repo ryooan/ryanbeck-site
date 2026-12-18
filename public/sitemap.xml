@@ -16,6 +16,11 @@
   <url><loc>https://ryanrobertbeck.com/iowa-schools/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ryanrobertbeck.com/park-guides</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ryanrobertbeck.com/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ryanrobertbeck.com/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ryanrobertbeck.com/igor/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ryanrobertbeck.com/igor/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ryanrobertbeck.com/igor/doink.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ryanrobertbeck.com/igor/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://ryanrobertbeck.com/posts/2023/04/10/the-library-of-congress-tells-me-about-corporal-punishment</loc><changefreq>yearly</changefreq></url>
   <url><loc>https://ryanrobertbeck.com/posts/2022/02/10/a-noob-s-guide-to-github-actions</loc><changefreq>yearly</changefreq></url>
   <url><loc>https://ryanrobertbeck.com/posts/2021/08/27/afghanistan-uncertainty</loc><changefreq>yearly</changefreq></url>
@@ -35,9 +40,4 @@
   <url><loc>https://ryanrobertbeck.com/posts/2019/10/03/uploading-the-brain</loc><changefreq>yearly</changefreq></url>
   <url><loc>https://ryanrobertbeck.com/posts/2019/09/25/not-human-cover-breakdown</loc><changefreq>yearly</changefreq></url>
   <url><loc>https://ryanrobertbeck.com/posts/2019/09/14/welcome-to-my-website</loc><changefreq>yearly</changefreq></url>
-  <url><loc>https://ryanrobertbeck.com/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ryanrobertbeck.com/igor/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ryanrobertbeck.com/igor/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ryanrobertbeck.com/igor/doink.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://ryanrobertbeck.com/igor/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

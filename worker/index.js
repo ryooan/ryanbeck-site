@@ -21,8 +21,8 @@ export default {
     if (url.pathname === '/mtg-cheat-sheet' || url.pathname.startsWith('/mtg-cheat-sheet/')) return env.MTG.fetch(request);
     if (url.pathname === '/march-madness' || url.pathname.startsWith('/march-madness/')) return env.MARCH_MADNESS.fetch(request);
 
-    // Igor's homepage. _redirects is at Cloudflare's 100-rewrite limit, so the clean
-    // address lives here: /igor -> /igor/, which serves public/igor/index.html.
+    // Igor's homepage: /igor -> /igor/, which serves public/igor/index.html. (Done
+    // here when _redirects was at its rule limit; that was fixed 2026-12-18.)
     if (url.pathname === '/igor') {
       url.pathname = '/igor/';
       return Response.redirect(url.href, 308);

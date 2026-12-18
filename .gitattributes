@@ -3,3 +3,5 @@
 # Windows-made copies had been normalized to LF.
 * text=auto
 *.gz binary
+# Copy files are parsed line by line; keep them LF on every checkout.
+copy/*.md text eol=lf

@@ -46,6 +46,15 @@ def main():
         thin = per[per < 900]
         if len(thin) or set(per.index) != set(d.ry.unique()):
             problems.append(f"{col}: too few schools in years {dict(thin)}")
+    # Every downloaded year must reach the page. build_data skips a year with no
+    # assessment data (right for 2020, when there was no spring test), so a new
+    # year that downloaded empty would otherwise be committed as "added" while
+    # the page never shows it. Reporting year = folder name.
+    raw = ROOT / "private-data" / "iowa-schools" / "raw"
+    done = {int(f.parent.name) for f in raw.glob("*/.complete")}
+    missing = sorted(done - {2020} - set(int(y) for y in d.ry.unique()))
+    if missing:
+        problems.append(f"downloaded years with no rows in the build: {missing}")
     if problems:
         raise SystemExit("FAIL\n" + "\n".join(problems))
     print("OK")

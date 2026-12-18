@@ -2,7 +2,14 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=31536000
+
+# The chart embeds exist to be iframed on other sites (plot.js's Embed
+# button); SAMEORIGIN above made every copied snippet a refused frame.
+/forecasting/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
 
 # Nothing here has a content hash in its filename, so "immutable" would pin
 # a returning visitor to year-old assets after every deploy.

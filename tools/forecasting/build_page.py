@@ -339,11 +339,11 @@ EXPECT_DAYS = {
     "flu-hospitalizations": 60,             # FluSight target data, weekly
     "flu-hospitalizations-states": 60,
     "hpai-depopulations": 120,              # sporadic; fetch_hpai STALE_AFTER_DAYS
-    "refugee-admissions": 100,              # monthly, a few weeks behind
-    "refugee-admissions-annual": 430,       # one row per fiscal year
-    "faamg-revenues-quarterly": 200,        # quarters by midpoint, 10-Q lag
-    "faamg-revenues": 800,                  # calendar years, complete after Q4 filings
-    "semiconductors-us-exports-china": 120, # Comtrade monthly, ~2 months behind
+    "refugee-admissions": 130,              # monthly, ~2 months behind; one late month allowed
+    "refugee-admissions-annual": 470,       # one row per fiscal year, first seen Dec/Jan
+    "faamg-revenues-quarterly": 200,        # quarters by midpoint; fetched ~50 days after quarter end
+    "faamg-revenues": 830,                  # calendar years, complete after the February 10-Ks
+    "semiconductors-us-exports-china": 165, # Comtrade monthly; 84-125 days behind at fetch, plus a month
     "semiconductors-china-imports": 1100,   # Comtrade annual, China reports late
 }
 
@@ -555,7 +555,7 @@ def section_html(sec, meta):
     <div class="plot-mount" data-plot='%(cfg)s'></div>
     %(note)s
     <p class="series-source"><span class="status is-%(status)s"%(fresh)s>%(word)s</span>
-      %(rows)s rows, latest <span data-age-of="%(last)s">%(age)s</span> &middot;
+      %(rows)s rows, latest %(age)s &middot;
       source: <a href="%(surl)s" rel="noopener">%(source)s</a> &middot;
       download: %(dl)s</p>
   </section>
@@ -572,7 +572,12 @@ def section_html(sec, meta):
         "note": ('<p class="series-note">%s</p>' % sec["note"]
                  if str(sec["note"]).strip() else ""),
         "cfg": cfg,
-        "rows": format(info["rows"], ","), "age": e(age_phrase(info["last_date"])),
+        "rows": format(info["rows"], ","),
+        # A series dated to a period START (fiscal or calendar years) reads as
+        # "about 2.0 years ago" for last year's complete figures; name the
+        # period instead, and leave the age to series dated by observation.
+        "age": (e(label) if label else '<span data-age-of="%s">%s</span>' % (
+            e(info["last_date"][:10]), e(age_phrase(info["last_date"])))),
         "surl": e(sec["source_url"]), "source": e(sec["source"]),
         "dl": " &middot; ".join(downloads),
     }
@@ -721,6 +726,11 @@ def write_embeds(outdir, meta):
         plot["credit"] = HOST + "/forecasting"
         plot["sourceUrl"] = sec["source_url"]
         plot["title"] = sec["title"]
+        # The Link button on an embed points at the dashboard section, not at
+        # the bare embed page. A chart on no page links the overview instead.
+        home = ("/forecasting/%s#%s" % (group_of(sec["slug"]), sec["slug"])
+                if group_of(sec["slug"]) else "/forecasting/")
+        plot["home"] = home
         plot["subtitle"] = "%s · data to %s" % (
             sec["source"], period_label(sec, info) or human(info["last_date"]))
         with open(os.path.join(edir, sec["slug"] + ".html"), "w",
@@ -729,8 +739,7 @@ def write_embeds(outdir, meta):
                 "host": e(HOST),
                 "title": e(sec["title"]),
                 "cfg": e(json.dumps(plot, separators=(",", ":"))),
-                "home": "/forecasting/%s#%s" % (
-                    group_of(sec["slug"]), sec["slug"]),
+                "home": home,
             })
         out.append(sec["slug"])
     return out
