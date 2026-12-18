@@ -135,6 +135,8 @@ th button[aria-sort]{color:var(--ink)}
 #year-tip .year{font-weight:700;margin-bottom:4px}
 .trend p{font-size:14px;color:var(--mute)}
 .trend .btn{min-height:36px;font-size:14px;padding:0 10px;flex:none}
+.btn.copy{min-height:36px;font-size:14px;padding:0 10px;flex:none;white-space:nowrap}.btn.copy.end{margin-left:auto}.btn.copy[hidden]{display:none}
+.head .tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 /* Sections flow down two columns, so a short one never leaves a gap beside a long one. */
 .notes{columns:2 400px;column-gap:56px;margin-top:20px}
 .notes>div{break-inside:avoid;margin-bottom:30px}
@@ -218,7 +220,7 @@ th button[aria-sort]{color:var(--ink)}
 
 <main>
 <section class="band" id="v-scatter"><div class="wrap">
-<div class="ttl"><h2 id="ctitle">Schools</h2><button class="info-btn" id="info-btn" aria-expanded="false" aria-controls="info-pop" aria-label="How to read the scatterplot">i</button>
+<div class="ttl"><h2 id="ctitle">Schools</h2><button class="info-btn" id="info-btn" aria-expanded="false" aria-controls="info-pop" aria-label="How to read the scatterplot">i</button><button class="btn copy end" data-copy="scatter">Copy PNG</button>
 <div class="info-pop" id="info-pop" hidden><h3>How to read the scatterplot</h3><p>Each dot is a school. The farther right it is, the larger the share of students who qualify for free or reduced-price lunch. The higher it is, the higher the result for the group you picked. Bigger dots mean more students took the test.</p><p>Select a school to highlight it on the chart. The dots directly above and below it represent schools where about the same percentage of students qualify for free or reduced-price lunch. The line shows the general pattern across all the schools on the chart, giving more weight to schools with more students tested in the group you selected.</p></div></div>
 <p class="cap" id="ccap"></p>
 <div class="chartbox"><svg id="scatter" height="520" role="img" aria-label="Scatter chart of schools"></svg><div id="tip"></div></div>
@@ -227,7 +229,7 @@ th button[aria-sort]{color:var(--ink)}
 </div></section>
 
 <section class="band" id="v-trends" hidden><div class="wrap">
-<div class="head"><h2 id="ttitle">Trends</h2><label class="fromctl">Start year <select class="fromsel"></select></label></div>
+<div class="head"><h2 id="ttitle">Trends</h2><span class="tools"><label class="fromctl">Start year <select class="fromsel"></select></label><button class="btn copy" data-copy="tbig">Copy PNG</button></span></div>
 <p class="cap">Use <strong>School detail</strong> to see one school’s math and reading results by income group alongside changes in low-income enrollment over time. To compare several schools side by side, select up to 10 and open <strong>Trends</strong>. Hover or press anywhere on a chart to see that year’s results and the Iowa average. Select a school’s line or name to highlight it across charts. The level filter changes the Iowa average. Use Start year to choose how far back to look.</p>
 <div class="legend" id="tkey"></div>
 <div class="trend big" style="margin-top:8px"><svg id="tbig" height="400"></svg><p class="empty" id="tbigempty" hidden></p></div>
@@ -442,7 +444,7 @@ async function load() {
   // browser downloads.
   if (window.claude?.use) window.claude.use('downloads').then(d => { DL = d; renderReportBar(); }).catch(() => {});
   else DL = {save: async ({filename, data}) => {
-    const url = URL.createObjectURL(new Blob([data], {type: /\.pdf$/i.test(filename) ? 'application/pdf' : 'text/html'}));
+    const url = URL.createObjectURL(new Blob([data], {type: /\.pdf$/i.test(filename) ? 'application/pdf' : /\.png$/i.test(filename) ? 'image/png' : 'text/html'}));
     const a = Object.assign(document.createElement('a'), {href: url, download: filename});
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
   }};
@@ -801,14 +803,15 @@ function renderTrends(V) {
   hideYear();
   $('ttitle').textContent = labelOf(V);
   const mk = V.meas + '_' + V.subj;
-  if (!V.picks.length) { $('tbig').innerHTML = ''; $('tbig').style.display = 'none'; $('tbigempty').hidden = true; $('tkey').innerHTML = '<span class="cap">Pick schools with the search above, or by clicking dots on the scatter chart.</span>'; $('tsmall').innerHTML = ''; return; }
+  if (!V.picks.length) { document.querySelector('[data-copy=tbig]').hidden = true; $('tbig').innerHTML = ''; $('tbig').style.display = 'none'; $('tbigempty').hidden = true; $('tkey').innerHTML = '<span class="cap">Pick schools with the search above, or by clicking dots on the scatter chart.</span>'; $('tsmall').innerHTML = ''; return; }
   $('tkey').innerHTML = pickLegend(V, true);
   const bigOk = trendHas(V, mk);
   $('tbig').style.display = bigOk ? '' : 'none'; $('tbigempty').hidden = bigOk;
   $('tbigempty').textContent = notAvail(mk, V.grp) ? noGrowth : `None of the picked schools report this from ${syLabel(fromY())} on.`;
+  document.querySelector('[data-copy=tbig]').hidden = !bigOk;
   if (bigOk) drawTrend($('tbig'), V, mk, true);
   const rest = PANELS.filter(p => p.k !== mk && trendHas(V, p.k));
-  $('tsmall').innerHTML = rest.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${p.idx ? (V.grp === 'all' ? 'Percent of possible accountability points.' : 'Score for low-income students alone.') : GN[V.grp] + '.'}</p><svg id="ts${i}" height="230"></svg></div>`).join('');
+  $('tsmall').innerHTML = rest.map((p, i) => `<div class="trend"><div class="th"><h3>${p.t}</h3><button class="btn copy" data-copy="tr|${V.grp}|${p.k}">Copy PNG</button></div><p>${p.idx ? (V.grp === 'all' ? 'Percent of possible accountability points.' : 'Score for low-income students alone.') : GN[V.grp] + '.'}</p><svg id="ts${i}" height="230"></svg></div>`).join('');
   rest.forEach((p, i) => drawTrend($('ts' + i), V, p.k, false));
   applyHl();
 }
@@ -829,7 +832,7 @@ function renderSchool() {
     + fact(last[col.index] != null ? Math.round(last[col.index]) : '–', 'overall score, % of points earned');
   $('skey').innerHTML = schoolLegend() + '<span class="cap">Hover or press a chart to see that year’s values.</span>';
   const shown = SCHOOL_PANELS.filter(p => schoolHas(si, p.k));
-  $('strends').innerHTML = shown.map((p, i) => `<div class="trend"><h3>${p.t}</h3><p>${schoolPanelNote(p, si)}</p><svg id="sd${i}" height="230"></svg></div>`).join('') || `<p class="empty">No results reported from ${syLabel(fromY())} on.</p>`;
+  $('strends').innerHTML = shown.map((p, i) => `<div class="trend"><div class="th"><h3>${p.t}</h3><button class="btn copy" data-copy="sd|${S[si][0]}|${p.k}">Copy PNG</button></div><p>${schoolPanelNote(p, si)}</p><svg id="sd${i}" height="230"></svg></div>`).join('') || `<p class="empty">No results reported from ${syLabel(fromY())} on.</p>`;
   shown.forEach((p, i) => drawSchool($('sd' + i), si, p.k, false));
 }
 function schoolPanelNote(p, si) {
@@ -1072,6 +1075,56 @@ function pdfSvg(key) {
   }
   return {el, W, H};
 }
+// One chart as a PNG on the clipboard: title and caption above, credit below, always in light
+// colors so it pastes cleanly anywhere. Falls back to a download where images can't be copied.
+function wrapText(ctx, s, w) {
+  const out = []; let line = '';
+  for (const word of String(s).split(/\s+/)) { const t = line ? line + ' ' + word : word; if (line && ctx.measureText(t).width > w) { out.push(line); line = word; } else line = t; }
+  if (line) out.push(line); return out;
+}
+async function chartPng(key) {
+  const {el, H} = pdfSvg(key), W = 734;
+  // The last x-axis label overhangs the plot's right edge; widen the canvas so it isn't clipped.
+  el.setAttribute('width', W); el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const svgText = new XMLSerializer().serializeToString(el); $('offscreen').innerHTML = '';
+  const url = URL.createObjectURL(new Blob([svgText], {type: 'image/svg+xml'}));
+  const img = new Image(); img.src = url;
+  try { await img.decode(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  const vars = pdfVars || (pdfVars = lightVars()), K = 2, PAD = 28, CW = W;
+  const TF = '800 26px "Sofia Sans Condensed", Arial, sans-serif', SF = '400 14px "Instrument Sans", Arial, sans-serif', FF = '400 12px "Instrument Sans", Arial, sans-serif';
+  await Promise.all([TF, SF].map(f => document.fonts?.load(f).catch(() => {})));
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = TF; const tl = wrapText(m, titleOf(key), CW);
+  m.font = SF; const sl = wrapText(m, subOf(key), CW);
+  const credit = `${location.host}${location.pathname.replace(/\/$/, '')} \u00b7 Data: Iowa School Performance Profiles`;
+  const th = tl.length * 30, sh = sl.length * 20, h = PAD + th + 6 + sh + 12 + H + 16 + 16 + PAD;
+  const c = document.createElement('canvas'); c.width = (CW + 2 * PAD) * K; c.height = h * K;
+  const ctx = c.getContext('2d'); ctx.scale(K, K);
+  ctx.fillStyle = vars.bg || '#ffffff'; ctx.fillRect(0, 0, CW + 2 * PAD, h);
+  let y = PAD; ctx.textBaseline = 'top';
+  ctx.font = TF; ctx.fillStyle = vars.ink || '#111111'; for (const l of tl) { ctx.fillText(l, PAD, y); y += 30; }
+  y += 6; ctx.font = SF; ctx.fillStyle = vars.mute || '#5d5d5d'; for (const l of sl) { ctx.fillText(l, PAD, y); y += 20; }
+  y += 12; ctx.drawImage(img, PAD, y, W, H); y += H + 16;
+  ctx.font = FF; ctx.fillText(credit, PAD, y);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('no image')), 'image/png'));
+}
+async function copyChart(btn) {
+  let key = btn.dataset.copy;
+  if (key === 'scatter') key = `sc|${st.grp}|${st.meas}|${st.subj}`;
+  if (key === 'tbig') key = `tr|${st.grp}|${st.meas}_${st.subj}`;
+  const name = titleOf(key).replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 80) + '.png';
+  const blob = chartPng(key);
+  try {
+    if (!window.ClipboardItem || !navigator.clipboard?.write) throw new Error('no image clipboard');
+    // The blob is passed as a promise so Safari still counts this as part of the click.
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    toast('Chart copied as an image. Paste it anywhere.');
+    const was = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = was, 1600);
+  } catch (e) {
+    try { await DL.save({filename: name, data: await (await blob).arrayBuffer()}); toast('This browser can\u2019t copy images, so the chart was downloaded instead.'); }
+    catch (err) { toast('Couldn\u2019t copy the chart: ' + (err.message || err)); }
+  }
+}
 async function buildPdf(onStep) {
   await loadPdf();
   const {jsPDF} = window.jspdf, doc = new jsPDF({unit: 'pt', format: 'letter', compress: true});
@@ -1122,6 +1175,7 @@ function bind() {
   $('picked').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'share') copyLink(); else if (b.id === 'clear') { st.picks = []; st.focus = null; st.hl = null; renderAll(); } else if (b.dataset.rm) toggle(+b.dataset.rm); });
   $('spick').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; st.focus = +b.dataset.f; renderSchool(); save(); });
   addEventListener('hashchange', renderAll);
+  document.addEventListener('click', e => { const b = e.target.closest('button[data-copy]'); if (b) copyChart(b); });
   {
     const btn = $('info-btn'), pop = $('info-pop'), wrap = btn.parentElement;
     let pinned = false, t;
