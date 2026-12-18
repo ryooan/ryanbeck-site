@@ -22,7 +22,7 @@
 <style id="basecss">
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5d5d5d,#b3a8a2);
---line:light-dark(#e4e4e4,#3a2e29);--soft:light-dark(#f5f5f5,#1d1512);
+--line:light-dark(#e4e4e4,#3a2e29);--soft:light-dark(#f5f5f5,#1d1512);--head:light-dark(#fbf5f1,#1a1310);--ctl:light-dark(#9b8b82,#7a675e);
 --red:light-dark(#e8431a,#ff5a2e);--teal:light-dark(#11707f,#4fc3d1);--dot:light-dark(rgba(17,17,17,.22),rgba(243,236,232,.24));
 --c0:light-dark(#e8431a,#ff6a3d);--c1:light-dark(#1f5fd1,#6f9dff);--c2:light-dark(#0f7d6e,#3fd0b8);--c3:light-dark(#7b3fe4,#b18cff);--c4:light-dark(#b07800,#f2c040);
 --c5:light-dark(#c2185b,#ff6fa8);--c6:light-dark(#2e7d32,#7fd283);--c7:light-dark(#6d4c41,#c9a08f);--c8:light-dark(#0288d1,#5fc8ff);--c9:light-dark(#444444,#cfcfcf)}
@@ -60,20 +60,20 @@ span.lg{cursor:default}
 <style>
 .band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--red);color:#fff;padding-bottom:22px}
-.crumb{font-size:14px;margin-bottom:10px;opacity:.92}.crumb a{color:#fff}
+header.band{background:var(--head);color:var(--ink);padding-bottom:22px;border-top:5px solid var(--red);border-bottom:1px solid var(--line)}
+.crumb{font-size:14px;margin-bottom:10px;color:var(--mute)}.crumb a{color:inherit}
 footer.site{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer.site a{color:inherit}
 header .lede{max-width:70ch;margin-top:10px;font-size:17px}
-header .find{margin-top:14px;font-size:18px;font-weight:600;max-width:72ch}
+header .find{margin-top:14px;font-size:18px;font-weight:600;max-width:72ch;padding-left:14px;border-left:3px solid var(--red)}
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;align-items:end}
 .ctl{display:flex;flex-direction:column;gap:4px}
-.ctl>span{font-size:13px;opacity:.9}
-.seg{display:flex;flex-wrap:wrap;border:2px solid #fff;border-radius:8px;overflow:hidden}
-.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:transparent;color:#fff;cursor:pointer}
-.seg button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
-select,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid #fff;background:#fff;color:#111;padding:0 10px}
+.ctl>span{font-size:13px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ctl);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+select,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--ctl);background:var(--bg);color:var(--ink);padding:0 10px}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-header button:focus-visible,header select:focus-visible,header input:focus-visible{outline-color:#111}
 .search{position:relative;flex:1 1 260px;max-width:420px}
 .search input{width:100%}
 #hits{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:320px;overflow:auto}
@@ -81,14 +81,14 @@ header button:focus-visible,header select:focus-visible,header input:focus-visib
 #hits li button:hover,#hits li button:focus{background:var(--soft)}
 #hits small{color:var(--mute)}
 .picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
-.picked>span{font-size:13px;opacity:.9;margin-right:4px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border-radius:999px;padding:4px 4px 4px 10px;font-size:14px;font-weight:500;max-width:100%}
+.picked>span{font-size:13px;color:var(--mute);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);color:var(--ink);border:1px solid var(--ctl);border-radius:999px;padding:4px 4px 4px 10px;font-size:14px;font-weight:500;max-width:100%}
 .chip svg{width:16px;height:16px;flex:none}
 .chip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip button{font:inherit;border:0;background:none;color:#555;cursor:pointer;width:32px;height:32px;border-radius:50%;flex:none;font-size:18px;line-height:1}
-.chip button:hover{background:#eee}
-.picked .clear{font:inherit;font-size:14px;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:36px}
-.hint{font-size:14px;opacity:.9}
+.chip button{font:inherit;border:0;background:none;color:var(--mute);cursor:pointer;width:32px;height:32px;border-radius:50%;flex:none;font-size:18px;line-height:1}
+.chip button:hover{background:var(--soft)}
+.picked .clear{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:36px}
+.hint{font-size:14px;color:var(--mute)}
 nav.tabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav.tabs div{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
 nav.tabs a{flex:none;text-decoration:none;padding:12px 14px;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
