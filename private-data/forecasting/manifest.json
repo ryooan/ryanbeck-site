@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T15:54:10Z",
+  "generated": "2026-12-20T16:08:16Z",
   "series": {
     "covid-hospitalizations": {
       "fetched": "2026-08-24T03:05:10Z",
@@ -34,7 +34,7 @@
       "status": "historical"
     },
     "debt-limit": {
-      "fetched": "2026-12-19T15:54:10Z",
+      "fetched": "2026-12-20T16:08:16Z",
       "last_date": "2026-12-17",
       "note": "Millions of dollars. Ceiling is blank while suspended.",
       "rows": 5327,
