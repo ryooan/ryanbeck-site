@@ -1380,7 +1380,14 @@ versions. Each article links its original version; Blog also has an
 original site's design and navigation. `/ryanbeckauthor/` now explicitly
 rewrites to its index, fixing Home links that previously returned 404.
 Run the blog builder after re-mirroring the old site to restore modern dated
-redirects. `tools/site-url.mjs` includes generated posts in domain checks.
+redirects.
+
+**Search (2026-12-20).** The builder also writes a block in `public/_headers`:
+everything under `/ryanbeckauthor` is `X-Robots-Tag: noindex`, and each archived
+post instead carries `Link: <modern article>; rel="canonical"`. Search Console
+had reported the archived posts as "Duplicate without user-selected canonical"
+beside their modern versions. Headers, not tags, so the mirror stays untouched;
+the archive is still fully browsable, it just isn't what search engines index. `tools/site-url.mjs` includes generated posts in domain checks.
 
 `public/ryanbeckauthor/` is the whole old site, captured live and served at
 the same paths under a prefix. Regenerate with:
