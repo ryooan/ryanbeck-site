@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T17:58:16Z",
+  "generated": "2026-12-22T19:34:47Z",
   "series": {
     "covid-hospitalizations": {
       "fetched": "2026-08-24T03:05:10Z",
@@ -18,10 +18,10 @@
       "status": "historical"
     },
     "covid-weekly-admissions": {
-      "fetched": "2026-12-16T06:04:47Z",
-      "last_date": "2026-12-05",
+      "fetched": "2026-12-22T19:34:47Z",
+      "last_date": "2026-12-12",
       "note": "Weekly new hospital admissions with a laboratory-confirmed diagnosis, national. Carries the share of hospitals reporting each week, which is not constant.",
-      "rows": 331,
+      "rows": 332,
       "source": "CDC NHSN Hospital Respiratory Data",
       "status": "live"
     },
@@ -58,23 +58,23 @@
       "status": "live"
     },
     "flu-hospitalizations": {
-      "fetched": "2026-12-16T06:04:45Z",
-      "last_date": "2026-12-05",
+      "fetched": "2026-12-22T19:34:42Z",
+      "last_date": "2026-12-12",
       "note": "Weekly hospital admissions with a confirmed influenza diagnosis.",
-      "rows": 253,
+      "rows": 254,
       "source": "CDC FluSight forecast hub",
       "status": "live"
     },
     "flu-hospitalizations-states": {
-      "fetched": "2026-12-16T06:04:45Z",
-      "last_date": "2026-12-05",
+      "fetched": "2026-12-22T19:34:42Z",
+      "last_date": "2026-12-12",
       "note": "Weekly admissions by state.",
-      "rows": 13120,
+      "rows": 13172,
       "source": "CDC FluSight forecast hub",
       "status": "live"
     },
     "hpai-depopulations": {
-      "fetched": "2026-12-18T14:52:40Z",
+      "fetched": "2026-12-22T19:34:43Z",
       "last_date": "2026-12-14",
       "note": "Birds killed in confirmed commercial and backyard flocks, from the full detection export behind the APHIS dashboard.",
       "rows": 219,
