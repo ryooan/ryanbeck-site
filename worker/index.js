@@ -216,7 +216,7 @@ function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
 // Short venue names for bare links: /igor/<name>. The value is the src label launch-stats counts.
 const IGOR_VENUES = {
   na: 'na-forum', pve: 'pve', eu: 'eu-pvp',
-  friends: 'friends', doink: 'doink',
+  friends: 'friends', github: 'doink', // not "doink": that's the setup guide's name
   reddit: 'r-wowforever', wow: 'r-wow', discordapp: 'r-discordapp', sideproject: 'r-sideproject', wowaddons: 'r-wowaddons',
 };
 
