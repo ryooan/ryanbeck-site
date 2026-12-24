@@ -41,13 +41,20 @@ export default {
     if (url.pathname === '/igor/add') return igorAdd(request, env, ctx, url);
     // Igor added to a person's own Discord account (2026-12-14): /wow card, claim and mine in any server or DM.
     if (url.pathname === '/igor/me') return igorMe(request, env, ctx, url);
+    // "Try it now": the box at the top of the homepage. /igor/tried is its beacon: a card was drawn (never whose).
+    if (url.pathname === '/igor/try') return Response.redirect(new URL('/igor/' + (igorSrc(url.searchParams.get('src')) ? '?src=' + igorSrc(url.searchParams.get('src')) : '') + '#try', url).href, 302);
+    if (url.pathname === '/igor/tried') {
+      if (request.method === 'POST') logIgorLink(request, env, ctx, 'try', url.searchParams.get('src'));
+      return new Response(null, { status: 204 });
+    }
     // Venue paths for places that show links bare (Discord): /igor/na, /igor/na/add, /igor/na/lab
     // count like ?src=na-forum without a query string in the post.
-    const venue = url.pathname.match(/^\/igor\/([a-z]+)(\/add|\/lab|\/me)?\/?$/);
+    const venue = url.pathname.match(/^\/igor\/([a-z]+)(\/add|\/lab|\/me|\/try)?\/?$/);
     if (venue && IGOR_VENUES[venue[1]]) {
       const src = IGOR_VENUES[venue[1]];
       if (venue[2] === '/add') return igorAdd(request, env, ctx, url, src);
       if (venue[2] === '/me') return igorMe(request, env, ctx, url, src);
+      if (venue[2] === '/try') return Response.redirect(new URL('/igor/' + venue[1] + '#try', url).href, 302);
       if (venue[2] === '/lab') {
         logIgorLink(request, env, ctx, 'lab', src);
         return Response.redirect('https://discord.gg/J7T2jFNheB', 302);
@@ -176,7 +183,7 @@ async function subscribe(request, env) {
  * Igor launch links (2026-12-08): which post a visit or install came from.
  *
  * Each link in a launch post carries ?src=<venue>. Kinds: visit, lab, add (to a server), me (to a
- * person's own account), installed, cancelled. The Worker writes one KV
+ * person's own account), try (a card drawn in the homepage's box), installed, cancelled. The Worker writes one KV
  * key per click: "<kind>:<src>:<ISO time>:<random>", with the Discord server
  * ID as metadata for an install. Nothing about the visitor is kept: no IP, no
  * browser details, no cookie. Keys expire after 180 days. Link-preview bots
@@ -209,6 +216,7 @@ function logIgorLink(request, env, ctx, kind, rawSrc, meta) {
 // Short venue names for bare links: /igor/<name>. The value is the src label launch-stats counts.
 const IGOR_VENUES = {
   na: 'na-forum', pve: 'pve', eu: 'eu-pvp',
+  friends: 'friends', doink: 'doink',
   reddit: 'r-wowforever', wow: 'r-wow', discordapp: 'r-discordapp', sideproject: 'r-sideproject', wowaddons: 'r-wowaddons',
 };
 
